@@ -1,264 +1,185 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  ChevronLeft, Share2, MoreHorizontal, Users, Flame, Gem,
-  Mic, MicOff, Crown, Gift, Smile, Music, Gamepad2, Plus,
-  Megaphone, ChevronRight, Heart,
+  Share2, Power, Trophy, Users, Lock, Home, Pencil,
+  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: VoiceRoom,
 });
 
-const seed = (i: number) => `https://i.pravatar.cc/150?img=${i}`;
-
-type SeatData = {
-  n: number;
-  role: "super-left" | "owner" | "super-right" | "audience";
-  user?: { name: string; img: string; muted: boolean; speaking?: boolean };
-};
-
 function VoiceRoom() {
-  // 3 top seats
-  const topSeats: SeatData[] = [
-    { n: 1, role: "super-left", user: { name: "Aria", img: seed(47), muted: false, speaking: true } },
-    { n: 2, role: "owner", user: { name: "Kairo", img: seed(12), muted: false, speaking: true } },
-    { n: 3, role: "super-right", user: { name: "Lina", img: seed(45), muted: true } },
-  ];
-
-  // 20 audience seats (5 x 4)
-  const audience: SeatData[] = Array.from({ length: 20 }, (_, i) => {
-    const occupied = [0, 1, 3, 4, 6, 9, 11, 14, 17].includes(i);
-    return {
-      n: i + 4,
-      role: "audience" as const,
-      user: occupied
-        ? {
-            name: `U${i + 4}`,
-            img: seed(((i * 5 + 13) % 70) + 1),
-            muted: i % 2 === 0,
-            speaking: i === 3 || i === 11,
-          }
-        : undefined,
-    };
-  });
+  const seats = Array.from({ length: 8 }, (_, i) => i + 1);
 
   return (
-    <div className="min-h-screen bg-room font-body text-foreground">
-      {/* ambient blobs */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-primary/30 blur-3xl" />
-        <div className="absolute top-40 -right-10 h-72 w-72 rounded-full bg-pink/20 blur-3xl" />
-        <div className="absolute bottom-20 left-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+    <div className="relative min-h-screen overflow-hidden font-body text-foreground">
+      {/* Castle / sky background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.55_0.18_350)] via-[oklch(0.45_0.16_340)] to-[oklch(0.32_0.12_330)]" />
+      <div
+        className="absolute inset-0 opacity-70 mix-blend-screen"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 50% 40%, oklch(0.78 0.18 350 / 0.5), transparent 60%), radial-gradient(ellipse at 80% 10%, oklch(0.85 0.15 30 / 0.35), transparent 50%)",
+        }}
+      />
+      {/* floating hearts */}
+      <div className="pointer-events-none absolute inset-0">
+        {[...Array(8)].map((_, i) => (
+          <Sparkles
+            key={i}
+            className="absolute text-pink/50"
+            style={{
+              top: `${(i * 53) % 90}%`,
+              left: `${(i * 37 + 10) % 92}%`,
+              width: `${10 + (i % 3) * 4}px`,
+              height: `${10 + (i % 3) * 4}px`,
+            }}
+          />
+        ))}
       </div>
 
-      <div className="relative mx-auto max-w-md px-3 pb-32 pt-3">
+      <div className="relative mx-auto max-w-md px-3 pb-24 pt-2">
         {/* Header */}
         <header className="flex items-center gap-2">
-          <button className="grid h-9 w-9 place-items-center rounded-full bg-card/70 backdrop-blur-md border border-border/60">
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          <div className="flex items-center gap-2 rounded-full bg-card/60 backdrop-blur-md border border-border/60 pl-1 pr-3 py-1">
-            <img src={seed(12)} alt="room" className="h-7 w-7 rounded-full object-cover" />
-            <div className="leading-tight">
-              <div className="text-[13px] font-semibold">FT Meeting Room</div>
-              <div className="text-[10px] text-muted-foreground">ID: 20240520</div>
+          <div className="flex items-center gap-2 rounded-2xl bg-black/30 backdrop-blur-md border border-white/10 pl-1 pr-2.5 py-1">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center">
+              <div>
+                THIS IS<br/>SHAKIL<br/>THE<br/>PUBLIC<br/>FIGURE
+              </div>
             </div>
-            <button className="ml-1 rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-semibold text-primary-foreground shadow-glow">
-              + Follow
-            </button>
+            <div className="leading-tight">
+              <div className="flex items-center gap-1 text-[12px] font-bold tracking-wide">
+                <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
+                <span className="text-amber-100">AGENT SQUAD</span>
+                <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
+              </div>
+              <div className="flex items-center gap-1 text-[10px] text-white/80">
+                <span>ID:10580549</span>
+                <Users className="h-2.5 w-2.5" />
+                <span>1</span>
+              </div>
+            </div>
+            <div className="ml-1 grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-b from-red-500 to-red-700 text-[12px] font-black text-white border border-amber-300/60 shadow-[0_0_8px_oklch(0.7_0.2_30/0.6)]">
+              9
+            </div>
           </div>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <div className="flex items-center gap-1 rounded-full bg-card/60 backdrop-blur-md border border-border/60 px-2 py-1">
-              <Users className="h-3 w-3 text-cyan" />
-              <span className="text-[11px] font-semibold">128</span>
-            </div>
-            <button className="grid h-8 w-8 place-items-center rounded-full bg-card/60 backdrop-blur-md border border-border/60">
-              <Share2 className="h-3.5 w-3.5" />
-            </button>
-            <button className="grid h-8 w-8 place-items-center rounded-full bg-card/60 backdrop-blur-md border border-border/60">
-              <MoreHorizontal className="h-3.5 w-3.5" />
-            </button>
+            <IconBtn><Home className="h-4 w-4" /></IconBtn>
+            <IconBtn><Share2 className="h-4 w-4" /></IconBtn>
+            <IconBtn><Power className="h-4 w-4" /></IconBtn>
           </div>
         </header>
 
-        {/* Stats strip */}
-        <div className="mt-3 flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded-full bg-card/60 backdrop-blur-md px-2.5 py-1 border border-border/60">
-            <Flame className="h-3 w-3 text-destructive" />
-            <span className="text-[11px] font-semibold">22.8K</span>
+        {/* trophy + badge */}
+        <div className="mt-2 flex items-center gap-2">
+          <div className="flex items-center gap-1 rounded-full bg-black/30 backdrop-blur-md border border-white/10 px-2 py-0.5">
+            <Trophy className="h-3.5 w-3.5 text-amber-300" />
+            <span className="text-[12px] font-bold text-amber-200">27M</span>
+            <span className="text-amber-200">›</span>
           </div>
-          <div className="flex items-center gap-1 rounded-full bg-card/60 backdrop-blur-md px-2.5 py-1 border border-border/60">
-            <Gem className="h-3 w-3 text-accent" />
-            <span className="text-[11px] font-semibold">3.2M</span>
+          <div className="relative flex items-center gap-1 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-900 border-2 border-amber-300 px-3 py-0.5 shadow-[0_0_10px_oklch(0.7_0.2_140/0.5)]">
+            <div className="absolute -left-2 grid h-5 w-5 place-items-center rounded-full bg-gradient-to-b from-emerald-400 to-emerald-700 border border-amber-300 text-[10px] font-black text-white">2</div>
+            <span className="ml-3 text-[11px] font-black tracking-wider text-amber-200" style={{ fontFamily: "serif" }}>AGENT SQUAD</span>
           </div>
-          <button className="ml-auto flex items-center gap-1 rounded-full bg-card/60 backdrop-blur-md px-2.5 py-1 border border-border/60 text-[11px]">
-            Room Notice <ChevronRight className="h-3 w-3" />
-          </button>
+          <div className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-900 border border-fuchsia-300/60 shadow-pink">
+            <div className="h-6 w-6 rounded-full bg-gradient-to-br from-fuchsia-200 to-purple-700" />
+          </div>
         </div>
 
-        {/* Top row: 3 seats — Super | Owner | Super */}
-        <section className="mt-6 grid grid-cols-3 gap-3 place-items-center">
-          {topSeats.map((s) => (
-            <SeatCell key={s.n} seat={s} />
-          ))}
-        </section>
-
-        {/* Audience: 5 x 4 = 20 seats */}
-        <section className="mt-6 grid grid-cols-5 gap-y-5 gap-x-2 place-items-center">
-          {audience.map((s) => (
-            <SeatCell key={s.n} seat={s} />
-          ))}
-        </section>
-
-        {/* Welcome banner */}
-        <div className="mt-6 relative overflow-hidden rounded-2xl bg-notice border border-accent/30 px-3 py-2.5 backdrop-blur-md">
-          <div className="flex items-center gap-2.5">
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent/20 border border-accent/40">
-              <Megaphone className="h-3.5 w-3.5 text-accent" />
+        {/* Owner seat */}
+        <div className="mt-5 grid place-items-center">
+          <div className="relative">
+            <div className="absolute -inset-10 bg-[radial-gradient(ellipse_at_center,oklch(0.85_0.15_350/0.6),transparent_60%)] blur-xl" />
+            {/* wings illustration via gradient */}
+            <div className="relative grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 shadow-[0_0_30px_oklch(0.75_0.2_340/0.7)] border-2 border-white/30">
+              <Home className="h-6 w-6 text-white/90" />
             </div>
-            <p className="text-[12px] text-foreground/90">
-              Welcome to <span className="font-semibold text-accent">Fun Together</span>! Please be respectful to all users.
+          </div>
+          <div className="mt-2 text-[13px] font-semibold text-white drop-shadow">Owner</div>
+        </div>
+
+        {/* Seats row 1: No.1-4 */}
+        <div className="mt-4 grid grid-cols-4 gap-2 place-items-center">
+          {seats.slice(0, 4).map((n) => <LockedSeat key={n} n={n} />)}
+        </div>
+        {/* Seats row 2: No.5-8 */}
+        <div className="mt-3 grid grid-cols-4 gap-2 place-items-center">
+          {seats.slice(4, 8).map((n) => <LockedSeat key={n} n={n} />)}
+        </div>
+
+        {/* Notices */}
+        <div className="mt-4 space-y-2">
+          <div className="rounded-xl bg-black/40 backdrop-blur-md border border-white/10 px-3 py-2">
+            <p className="text-[12px] leading-snug text-cyan">
+              Welcome to <span className="font-bold">Hapi</span>! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.
             </p>
           </div>
+          <div className="rounded-xl bg-black/40 backdrop-blur-md border border-white/10 px-3 py-2 text-[12px] text-white/95">
+            Welcome <span className="font-bold text-cyan">SHAKIL</span> ✌️ enterd room
+          </div>
+          <div className="rounded-xl bg-black/40 backdrop-blur-md border border-white/10 px-3 py-2 text-[12px] text-white/95">
+            <div className="flex items-center gap-1 mb-0.5">
+              <span>Announcement:</span>
+              <Pencil className="h-3 w-3" />
+            </div>
+            <div>Hello Dear.</div>
+            <div className="mt-1.5">Always Remember Your Behaviour Your Identity... So Give Respect And Take Respect... Thank You.</div>
+          </div>
         </div>
-
-        {/* Chat */}
-        <section className="mt-4 space-y-2.5">
-          <ChatRow name="Mahiya" img={seed(20)} msg="Hi everyone! 👋" level={30} vip color="text-pink" />
-          <ChatRow name="Rifat" img={seed(13)} msg="Nice to meet you all 😊" level={20} color="text-cyan" />
-          <ChatRow name="Nusrat" img={seed(48)} msg="Great to be here! ✨" level={15} color="text-primary" />
-        </section>
       </div>
 
-      {/* Lucky Draw floating */}
-      <div className="fixed bottom-24 right-3 z-20 w-24 rounded-2xl bg-gradient-to-b from-pink/40 to-primary/30 p-2 backdrop-blur-xl border border-pink/40 shadow-pink">
-        <div className="grid place-items-center">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-gift shadow-glow">
-            <Gift className="h-5 w-5 text-foreground" />
-          </div>
-          <div className="mt-1 text-[10px] font-bold">Lucky Draw</div>
-          <div className="text-[9px] font-mono text-accent">23:59:59</div>
+      {/* Side floating banners */}
+      <div className="absolute right-2 top-[230px] w-[68px] space-y-2">
+        <div className="rounded-lg bg-gradient-to-b from-amber-500 to-amber-800 border border-amber-300 p-1.5 text-center shadow-gold">
+          <div className="text-[8px] font-black leading-tight text-white">Permanent gift<br/>Medal discount</div>
+          <div className="mt-0.5 text-[10px] font-black text-amber-100">75% off</div>
+        </div>
+        <div className="rounded-lg bg-gradient-to-b from-sky-400 to-sky-700 border border-sky-200 p-2 grid place-items-center">
+          <div className="h-10 w-10 rounded-md bg-white/80 grid place-items-center text-lg">🐻</div>
         </div>
       </div>
 
       {/* Bottom dock */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-card/80 backdrop-blur-xl">
+      <nav className="fixed inset-x-0 bottom-0 z-30 bg-black/50 backdrop-blur-xl border-t border-white/10">
         <div className="mx-auto flex max-w-md items-center gap-2 px-3 py-2">
-          <button className="flex h-9 flex-1 items-center justify-between rounded-full bg-input/60 px-3 text-[11px] text-muted-foreground border border-border">
-            Say something…
-            <Smile className="h-3.5 w-3.5" />
+          <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
+            <Volume2 className="h-4 w-4" />
           </button>
-          <DockBtn icon={Mic} />
-          <DockBtn icon={Heart} />
-          <DockBtn icon={Gift} highlight />
-          <DockBtn icon={Music} />
-          <DockBtn icon={Gamepad2} />
-          <DockBtn icon={Plus} />
+          <button className="flex h-9 flex-1 items-center gap-2 rounded-full bg-white/10 border border-white/10 px-3 text-[12px] text-white/70">
+            <MessageCircle className="h-3.5 w-3.5" />
+            Say hi...
+          </button>
+          <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
+            <MessageCircle className="h-4 w-4" />
+          </button>
+          <button className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-amber-300 via-pink to-fuchsia-600 shadow-pink border-2 border-amber-200">
+            <Gift className="h-5 w-5 text-white" />
+          </button>
+          <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
+            <LayoutGrid className="h-4 w-4" />
+          </button>
         </div>
       </nav>
     </div>
   );
 }
 
-function SeatCell({ seat }: { seat: SeatData }) {
-  const { n, role, user } = seat;
-  const isOwner = role === "owner";
-  const isSuper = role === "super-left" || role === "super-right";
-
-  const labelText =
-    role === "owner" ? "Owner" :
-    role === "super-left" || role === "super-right" ? "Super" :
-    `${n}`;
-
-  const ringClass = user?.speaking
-    ? "ring-host"
-    : isOwner
-    ? "bg-gradient-to-br from-accent to-pink"
-    : isSuper
-    ? "bg-gradient-to-br from-primary to-cyan"
-    : "bg-border";
-
+function IconBtn({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-1.5">
-      <div className="relative h-14 w-14">
-        {isOwner && (
-          <Crown
-            className="absolute -top-4 left-1/2 -translate-x-1/2 h-4 w-4 text-accent drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]"
-            fill="currentColor"
-          />
-        )}
-        {user?.speaking && (
-          <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-primary to-pink opacity-50 blur-md" />
-        )}
-        <div className={`relative h-full w-full rounded-full p-[2px] ${ringClass}`}>
-          {user ? (
-            <img
-              src={user.img}
-              alt={user.name}
-              className="h-full w-full rounded-full object-cover border border-background"
-            />
-          ) : (
-            <div className="grid h-full w-full place-items-center rounded-full bg-card/60 border border-dashed border-border">
-              <Plus className="h-4 w-4 text-muted-foreground" />
-            </div>
-          )}
-        </div>
-
-        {user && (
-          <div
-            className={`absolute -bottom-0.5 -right-0.5 grid h-5 w-5 place-items-center rounded-full border-2 border-background ${
-              user.muted ? "bg-muted" : "bg-primary shadow-glow"
-            }`}
-          >
-            {user.muted ? <MicOff className="h-2.5 w-2.5" /> : <Mic className="h-2.5 w-2.5" />}
-          </div>
-        )}
-      </div>
-
-      <div
-        className={`text-[10px] leading-none truncate max-w-[60px] text-center ${
-          isOwner ? "text-accent font-semibold" : isSuper ? "text-primary font-semibold" : "text-muted-foreground"
-        }`}
-      >
-        {user?.name ?? labelText}
-      </div>
-      {(isOwner || isSuper) && (
-        <div className="text-[9px] -mt-1 uppercase tracking-wider text-muted-foreground/80">
-          {labelText}
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ChatRow({
-  name, img, msg, level, vip, color,
-}: { name: string; img: string; msg: string; level: number; vip?: boolean; color: string }) {
-  return (
-    <div className="flex items-start gap-2">
-      <img src={img} alt={name} className="h-7 w-7 rounded-full object-cover border border-border" />
-      <div className="flex-1">
-        <div className="flex items-center gap-1.5">
-          <span className="rounded bg-primary/20 px-1.5 py-0.5 text-[9px] text-primary border border-primary/30">Lv.{level}</span>
-          {vip && <span className="rounded bg-gold px-1.5 py-0.5 text-[9px] font-bold text-accent-foreground">VIP</span>}
-          <span className={`text-[12px] font-semibold ${color}`}>{name}</span>
-        </div>
-        <div className="text-[12px] text-foreground/85">{msg}</div>
-      </div>
-    </div>
-  );
-}
-
-function DockBtn({ icon: Icon, highlight }: { icon: React.ComponentType<{ className?: string }>; highlight?: boolean }) {
-  return (
-    <button
-      className={`grid h-9 w-9 place-items-center rounded-full border ${
-        highlight ? "bg-gift border-pink/60 shadow-pink" : "bg-card/80 border-border/70"
-      }`}
-    >
-      <Icon className="h-4 w-4 text-foreground/90" />
+    <button className="grid h-9 w-9 place-items-center rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-white/90">
+      {children}
     </button>
+  );
+}
+
+function LockedSeat({ n }: { n: number }) {
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <div className="grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur-md border border-white/25">
+        <Lock className="h-5 w-5 text-white/80" />
+      </div>
+      <div className="text-[11px] font-medium text-white/90 drop-shadow">No.{n}</div>
+    </div>
   );
 }
