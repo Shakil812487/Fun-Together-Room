@@ -10,7 +10,6 @@ export const Route = createFileRoute("/")({
 });
 
 const seed = (i: number) => `https://i.pravatar.cc/200?img=${i}`;
-];
 
 function VoiceRoom() {
   const hostSeats = [
