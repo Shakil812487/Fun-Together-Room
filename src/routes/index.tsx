@@ -177,8 +177,9 @@ function IconBtn({ children }: { children: React.ReactNode }) {
 function LockedSeat({ n }: { n: number }) {
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className="grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur-md border border-white/25">
-        <Lock className="h-5 w-5 text-white/80" />
+      <div className="relative h-16 w-16 rounded-full bg-gradient-to-br from-[oklch(0.35_0.08_140)] to-[oklch(0.18_0.06_140)] border-2 border-amber-300/80 shadow-[0_0_12px_oklch(0.7_0.18_85/0.5),inset_0_0_8px_oklch(0.2_0.05_140/0.8)] grid place-items-center overflow-hidden">
+        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 50% 50%, oklch(0.6 0.12 85 / 0.4), transparent 70%)" }} />
+        <img src={seatSkin} alt="" loading="lazy" width={1024} height={1024} className="relative h-11 w-11 object-contain drop-shadow" />
       </div>
       <div className="text-[11px] font-medium text-white/90 drop-shadow">No.{n}</div>
     </div>
