@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
-  Share2, Power, Trophy, Users, Pencil,
+  Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
+  X, Plus, ChevronRight, Coins, Flame,
 } from "lucide-react";
 import seatSkin from "@/assets/seat-skin.png";
 
@@ -9,139 +11,249 @@ export const Route = createFileRoute("/")({
   component: VoiceRoom,
 });
 
+// ============ Types ============
+type Seat = {
+  n: number;
+  role: "owner" | "seat";
+  user?: { name: string; muted: boolean; speaking?: boolean; level: number };
+};
+
+type GiftItem = {
+  id: string;
+  name: string;
+  icon: string;
+  price: number;
+  tier: "common" | "rare" | "epic" | "legendary";
+  category: "popular" | "luxury" | "vip" | "lucky";
+};
+
+// ============ Data ============
+const SEATS: Seat[] = [
+  { n: 0, role: "owner", user: { name: "Shakil", muted: false, speaking: true, level: 38 } },
+  { n: 1, role: "seat", user: { name: "Aria", muted: false, speaking: true, level: 24 } },
+  { n: 2, role: "seat" },
+  { n: 3, role: "seat", user: { name: "Kairo", muted: true, level: 17 } },
+  { n: 4, role: "seat" },
+  { n: 5, role: "seat", user: { name: "Lina", muted: false, level: 12 } },
+  { n: 6, role: "seat" },
+  { n: 7, role: "seat", user: { name: "Noor", muted: false, speaking: true, level: 9 } },
+  { n: 8, role: "seat" },
+];
+
+const GIFTS: GiftItem[] = [
+  { id: "rose",    name: "Rose",        icon: "🌹", price: 10,     tier: "common",    category: "popular" },
+  { id: "heart",   name: "Heart",       icon: "💖", price: 50,     tier: "common",    category: "popular" },
+  { id: "kiss",    name: "Kiss",        icon: "💋", price: 99,     tier: "common",    category: "popular" },
+  { id: "cake",    name: "Cake",        icon: "🎂", price: 199,    tier: "rare",      category: "popular" },
+  { id: "ring",    name: "Diamond",     icon: "💍", price: 520,    tier: "rare",      category: "popular" },
+  { id: "fire",    name: "Fire",        icon: "🔥", price: 88,     tier: "common",    category: "popular" },
+  { id: "crown",   name: "Crown",       icon: "👑", price: 999,    tier: "epic",      category: "luxury" },
+  { id: "yacht",   name: "Yacht",       icon: "🛥️", price: 1999,   tier: "epic",      category: "luxury" },
+  { id: "ferrari", name: "Ferrari",     icon: "🏎️", price: 5200,   tier: "legendary", category: "luxury" },
+  { id: "castle",  name: "Castle",      icon: "🏰", price: 13140,  tier: "legendary", category: "luxury" },
+  { id: "rocket",  name: "Rocket",      icon: "🚀", price: 8800,   tier: "legendary", category: "luxury" },
+  { id: "galaxy",  name: "Galaxy",      icon: "🌌", price: 19999,  tier: "legendary", category: "vip" },
+  { id: "dragon",  name: "Dragon",      icon: "🐉", price: 25888,  tier: "legendary", category: "vip" },
+  { id: "phoenix", name: "Phoenix",     icon: "🔮", price: 33333,  tier: "legendary", category: "vip" },
+  { id: "clover",  name: "Lucky Clover",icon: "🍀", price: 66,     tier: "rare",      category: "lucky" },
+  { id: "dice",    name: "Lucky Dice",  icon: "🎲", price: 188,    tier: "rare",      category: "lucky" },
+  { id: "star",    name: "Lucky Star",  icon: "⭐", price: 520,    tier: "epic",      category: "lucky" },
+  { id: "gem",     name: "Lucky Gem",   icon: "💎", price: 1314,   tier: "epic",      category: "lucky" },
+];
+
+const QUICK_QTY = [1, 10, 66, 188, 520, 1314];
+
+const TIER_RING: Record<GiftItem["tier"], string> = {
+  common:    "from-sky-400/40 to-sky-700/40 border-sky-300/50",
+  rare:      "from-violet-400/50 to-fuchsia-700/50 border-violet-300/60",
+  epic:      "from-amber-300/60 to-orange-600/60 border-amber-300/70",
+  legendary: "from-rose-400/70 via-amber-300/70 to-fuchsia-500/70 border-amber-200",
+};
+
+// ============ Page ============
 function VoiceRoom() {
+  const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
+  const [giftOpen, setGiftOpen] = useState(false);
+  const [giftCat, setGiftCat] = useState<GiftItem["category"]>("popular");
+  const [selectedGift, setSelectedGift] = useState<string>("rose");
+  const [qty, setQty] = useState(1);
+  const [coins, setCoins] = useState(86420);
+
+  const occupiedSeats = SEATS.filter((s) => s.user);
+  const targetSeat = selectedSeat !== null ? SEATS[selectedSeat] : null;
+  const visibleGifts = GIFTS.filter((g) => g.category === giftCat);
+  const activeGift = GIFTS.find((g) => g.id === selectedGift)!;
+  const totalCost = activeGift.price * qty;
+
+  const openGiftFor = (n?: number) => {
+    if (typeof n === "number") setSelectedSeat(n);
+    setGiftOpen(true);
+  };
+
+  const handleSend = () => {
+    if (totalCost > coins) return;
+    setCoins((c) => c - totalCost);
+    setGiftOpen(false);
+  };
+
   return (
     <div className="relative min-h-screen overflow-hidden font-body text-foreground">
-      {/* Castle / sky background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.55_0.18_350)] via-[oklch(0.45_0.16_340)] to-[oklch(0.32_0.12_330)]" />
+      {/* Background — deep cinematic */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,oklch(0.32_0.14_320),oklch(0.14_0.06_290)_55%,oklch(0.08_0.03_280))]" />
       <div
-        className="absolute inset-0 opacity-70 mix-blend-screen"
+        className="absolute inset-0 opacity-60 mix-blend-screen"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse at 50% 40%, oklch(0.78 0.18 350 / 0.5), transparent 60%), radial-gradient(ellipse at 80% 10%, oklch(0.85 0.15 30 / 0.35), transparent 50%)",
+            "radial-gradient(ellipse at 50% 30%, oklch(0.72 0.2 340 / 0.45), transparent 55%), radial-gradient(ellipse at 85% 5%, oklch(0.82 0.15 60 / 0.3), transparent 50%), radial-gradient(ellipse at 10% 90%, oklch(0.65 0.2 240 / 0.25), transparent 55%)",
         }}
       />
-      {/* floating hearts */}
       <div className="pointer-events-none absolute inset-0">
-        {[...Array(8)].map((_, i) => (
+        {[...Array(14)].map((_, i) => (
           <Sparkles
             key={i}
-            className="absolute text-pink/50"
+            className="absolute text-amber-200/30 animate-pulse"
             style={{
-              top: `${(i * 53) % 90}%`,
-              left: `${(i * 37 + 10) % 92}%`,
-              width: `${10 + (i % 3) * 4}px`,
-              height: `${10 + (i % 3) * 4}px`,
+              top: `${(i * 53) % 95}%`,
+              left: `${(i * 37 + 7) % 95}%`,
+              width: `${8 + (i % 4) * 3}px`,
+              height: `${8 + (i % 4) * 3}px`,
+              animationDelay: `${i * 0.3}s`,
             }}
           />
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-md px-3 pb-24 pt-2">
+      <div className="relative mx-auto max-w-md px-3 pb-28 pt-2">
         {/* Header */}
         <header className="flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-2xl bg-black/30 backdrop-blur-md border border-white/10 pl-1 pr-2.5 py-1">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center">
-              <div>
-                THIS IS<br/>SHAKIL<br/>THE<br/>PUBLIC<br/>FIGURE
-              </div>
+          <div className="flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-amber-300/30 pl-1 pr-2.5 py-1">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
+              <div>SHAKIL<br/>OFFICIAL</div>
             </div>
             <div className="leading-tight">
               <div className="flex items-center gap-1 text-[12px] font-bold tracking-wide">
                 <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
-                <span className="text-amber-100">AGENT SQUAD</span>
+                <span className="bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 bg-clip-text text-transparent">AGENT SQUAD</span>
                 <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
               </div>
               <div className="flex items-center gap-1 text-[10px] text-white/80">
                 <span>ID:10580549</span>
                 <Users className="h-2.5 w-2.5" />
-                <span>1</span>
+                <span className="text-emerald-300 font-semibold">{occupiedSeats.length}</span>
               </div>
-            </div>
-            <div className="ml-1 grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-b from-red-500 to-red-700 text-[12px] font-black text-white border border-amber-300/60 shadow-[0_0_8px_oklch(0.7_0.2_30/0.6)]">
-              9
             </div>
           </div>
 
           <div className="ml-auto flex items-center gap-1.5">
             <IconBtn><Home className="h-4 w-4" /></IconBtn>
             <IconBtn><Share2 className="h-4 w-4" /></IconBtn>
-            <IconBtn><Power className="h-4 w-4" /></IconBtn>
+            <IconBtn><Power className="h-4 w-4 text-rose-300" /></IconBtn>
           </div>
         </header>
 
-        {/* trophy + badge */}
-        <div className="mt-2 flex items-center gap-2">
-          <div className="flex items-center gap-1 rounded-full bg-black/30 backdrop-blur-md border border-white/10 px-2 py-0.5">
-            <Trophy className="h-3.5 w-3.5 text-amber-300" />
-            <span className="text-[12px] font-bold text-amber-200">27M</span>
-            <span className="text-amber-200">›</span>
+        {/* Top Gifters strip */}
+        <div className="mt-2 flex items-center gap-2 rounded-full bg-black/35 backdrop-blur-md border border-white/10 px-2 py-1">
+          <div className="flex items-center gap-1 text-[11px] font-bold text-amber-200">
+            <Trophy className="h-3.5 w-3.5" />
+            <span>Top</span>
           </div>
-          <div className="relative flex items-center gap-1 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-900 border-2 border-amber-300 px-3 py-0.5 shadow-[0_0_10px_oklch(0.7_0.2_140/0.5)]">
-            <div className="absolute -left-2 grid h-5 w-5 place-items-center rounded-full bg-gradient-to-b from-emerald-400 to-emerald-700 border border-amber-300 text-[10px] font-black text-white">2</div>
-            <span className="ml-3 text-[11px] font-black tracking-wider text-amber-200" style={{ fontFamily: "serif" }}>AGENT SQUAD</span>
+          <div className="flex -space-x-2">
+            {[1, 2, 3].map((rank) => (
+              <div key={rank} className="relative">
+                <div
+                  className={`grid h-7 w-7 place-items-center rounded-full border-2 text-[10px] font-bold ${
+                    rank === 1 ? "border-amber-300 bg-amber-500/30 text-amber-100" :
+                    rank === 2 ? "border-slate-200 bg-slate-400/30 text-white" :
+                                 "border-orange-400 bg-orange-700/30 text-orange-100"
+                  }`}
+                >
+                  {rank}
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="ml-auto grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-fuchsia-500 to-purple-900 border border-fuchsia-300/60 shadow-pink">
-            <div className="h-6 w-6 rounded-full bg-gradient-to-br from-fuchsia-200 to-purple-700" />
+          <div className="ml-auto flex items-center gap-1 text-[11px] font-bold text-rose-200">
+            <Flame className="h-3 w-3 text-rose-400" />
+            <span>27.4M</span>
           </div>
+          <ChevronRight className="h-3.5 w-3.5 text-white/60" />
         </div>
 
         {/* Owner seat */}
         <div className="mt-5 grid place-items-center">
-          <div className="relative">
-            <div className="absolute -inset-10 bg-[radial-gradient(ellipse_at_center,oklch(0.85_0.15_350/0.6),transparent_60%)] blur-xl" />
-            {/* wings illustration via gradient */}
-            <div className="relative">
-              <Crown className="absolute -top-4 left-1/2 -translate-x-1/2 z-10 h-6 w-6 text-amber-300 drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]" fill="currentColor" />
-              <img src={seatSkin} alt="" loading="lazy" width={1024} height={1024} className="h-24 w-24 object-contain drop-shadow-[0_6px_22px_oklch(0.7_0.18_85/0.7)]" />
-            </div>
-          </div>
-          <div className="mt-2 text-[13px] font-semibold text-white drop-shadow">Owner</div>
+          <SeatSlot
+            seat={SEATS[0]}
+            size="lg"
+            selected={selectedSeat === 0}
+            onSelect={() => setSelectedSeat(0)}
+            onGift={() => openGiftFor(0)}
+          />
         </div>
 
-        {/* Seats top row: 5-8 */}
+        {/* Seats top row: 5–8 */}
         <div className="mt-4 grid grid-cols-4 gap-2 place-items-center">
-          {[5, 6, 7, 8].map((n) => <LockedSeat key={n} n={n} />)}
+          {[5, 6, 7, 8].map((n) => (
+            <SeatSlot
+              key={n}
+              seat={SEATS[n]}
+              selected={selectedSeat === n}
+              onSelect={() => setSelectedSeat(n)}
+              onGift={() => openGiftFor(n)}
+            />
+          ))}
         </div>
-        {/* Seats bottom row: 1-4 */}
+        {/* Seats bottom row: 1–4 */}
         <div className="mt-3 grid grid-cols-4 gap-2 place-items-center">
-          {[1, 2, 3, 4].map((n) => <LockedSeat key={n} n={n} />)}
+          {[1, 2, 3, 4].map((n) => (
+            <SeatSlot
+              key={n}
+              seat={SEATS[n]}
+              selected={selectedSeat === n}
+              onSelect={() => setSelectedSeat(n)}
+              onGift={() => openGiftFor(n)}
+            />
+          ))}
         </div>
 
-        {/* Notices */}
-        <div className="mt-4 space-y-2">
-          <div className="rounded-xl bg-black/40 backdrop-blur-md border border-white/10 px-3 py-2">
+        {/* Entry effect banner (animated) */}
+        <div className="mt-4 relative overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
+          <div className="relative flex items-center gap-2 text-[12px]">
+            <Crown className="h-4 w-4 text-amber-300" fill="currentColor" />
+            <span className="font-bold text-amber-100">VIP</span>
+            <span className="text-white/95">Noor entered with</span>
+            <span className="font-bold text-rose-200">🐉 Dragon</span>
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 animate-[shimmer_2.5s_linear_infinite]" />
+        </div>
+
+        {/* Chat / Notices */}
+        <div className="mt-3 space-y-2">
+          <div className="rounded-xl bg-black/45 backdrop-blur-md border border-white/10 px-3 py-2">
             <p className="text-[12px] leading-snug text-cyan">
-              Welcome to <span className="font-bold">Hapi</span>! Please respect each other and talk politely. Abusing, third-party advertising, fake official information and politically sensitive topics are strictly prohibited. Please report if you find these situations.
+              Welcome to <span className="font-bold">Hapi</span>! Please respect each other and follow community rules.
             </p>
           </div>
-          <div className="rounded-xl bg-black/40 backdrop-blur-md border border-white/10 px-3 py-2 text-[12px] text-white/95">
-            Welcome <span className="font-bold text-cyan">SHAKIL</span> ✌️ enterd room
-          </div>
-          <div className="rounded-xl bg-black/40 backdrop-blur-md border border-white/10 px-3 py-2 text-[12px] text-white/95">
-            <div className="flex items-center gap-1 mb-0.5">
-              <span>Announcement:</span>
-              <Pencil className="h-3 w-3" />
-            </div>
-            <div>Hello Dear.</div>
-            <div className="mt-1.5">Always Remember Your Behaviour Your Identity... So Give Respect And Take Respect... Thank You.</div>
-          </div>
+          <ChatBubble level={24} name="Aria" color="text-pink" msg="Hi everyone 👋" />
+          <ChatBubble level={17} name="Kairo" color="text-cyan" vip msg="Let's start the music 🎶" />
+          <ChatBubble level={9}  name="Noor" color="text-amber-200" msg="Thanks for the gift 💖" />
         </div>
       </div>
 
-      {/* Side floating banners */}
-      <div className="absolute right-2 top-[230px] w-[68px] space-y-2">
-        <div className="rounded-lg bg-gradient-to-b from-amber-500 to-amber-800 border border-amber-300 p-1.5 text-center shadow-gold">
+      {/* Floating side promos */}
+      <div className="absolute right-2 top-[230px] w-[64px] space-y-2">
+        <div className="rounded-xl bg-gradient-to-b from-amber-500 to-amber-800 border border-amber-300 p-1.5 text-center shadow-gold">
           <div className="text-[8px] font-black leading-tight text-white">Permanent gift<br/>Medal discount</div>
           <div className="mt-0.5 text-[10px] font-black text-amber-100">75% off</div>
         </div>
-        <div className="rounded-lg bg-gradient-to-b from-sky-400 to-sky-700 border border-sky-200 p-2 grid place-items-center">
-          <div className="h-10 w-10 rounded-md bg-white/80 grid place-items-center text-lg">🐻</div>
+        <div className="relative rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-900 border border-fuchsia-300/50 p-2 grid place-items-center shadow-pink">
+          <div className="text-2xl">🎁</div>
+          <div className="mt-0.5 text-[9px] font-bold text-white">Lucky Draw</div>
+          <div className="text-[8px] font-mono text-amber-200">23:59</div>
         </div>
       </div>
 
       {/* Bottom dock */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 bg-black/50 backdrop-blur-xl border-t border-white/10">
+      <nav className="fixed inset-x-0 bottom-0 z-30 bg-black/60 backdrop-blur-xl border-t border-white/10">
         <div className="mx-auto flex max-w-md items-center gap-2 px-3 py-2">
           <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
             <Volume2 className="h-4 w-4" />
@@ -153,14 +265,118 @@ function VoiceRoom() {
           <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
             <MessageCircle className="h-4 w-4" />
           </button>
-          <button className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-amber-300 via-pink to-fuchsia-600 shadow-pink border-2 border-amber-200">
+          <button
+            onClick={() => openGiftFor()}
+            className="relative grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-amber-300 via-rose-400 to-fuchsia-600 shadow-[0_0_20px_oklch(0.7_0.22_350/0.7)] border-2 border-amber-200 hover:scale-105 transition-transform"
+          >
             <Gift className="h-5 w-5 text-white" />
+            <span className="absolute -top-1 -right-1 grid h-4 min-w-4 px-1 place-items-center rounded-full bg-rose-500 text-[9px] font-bold border border-white">3</span>
           </button>
           <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
             <LayoutGrid className="h-4 w-4" />
           </button>
         </div>
       </nav>
+
+      {/* ============ Gift Sheet ============ */}
+      {giftOpen && (
+        <GiftSheet
+          onClose={() => setGiftOpen(false)}
+          seats={occupiedSeats}
+          selectedSeat={selectedSeat}
+          onSelectSeat={setSelectedSeat}
+          targetSeat={targetSeat}
+          category={giftCat}
+          onCategory={setGiftCat}
+          gifts={visibleGifts}
+          selectedGift={selectedGift}
+          onSelectGift={setSelectedGift}
+          qty={qty}
+          onQty={setQty}
+          coins={coins}
+          totalCost={totalCost}
+          onSend={handleSend}
+        />
+      )}
+    </div>
+  );
+}
+
+// ============ Seat Slot ============
+function SeatSlot({
+  seat, size = "md", selected, onSelect, onGift,
+}: {
+  seat: Seat;
+  size?: "md" | "lg";
+  selected: boolean;
+  onSelect: () => void;
+  onGift: () => void;
+}) {
+  const isOwner = seat.role === "owner";
+  const dim = size === "lg" ? "h-24 w-24" : "h-16 w-16";
+  const speaking = seat.user?.speaking;
+
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <button onClick={onSelect} className="relative group">
+        {isOwner && (
+          <Crown
+            className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 h-6 w-6 text-amber-300 drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]"
+            fill="currentColor"
+          />
+        )}
+        {/* Speaking pulse */}
+        {speaking && (
+          <>
+            <span className="absolute inset-0 rounded-full bg-emerald-400/30 animate-ping" />
+            <span className="absolute -inset-1 rounded-full ring-2 ring-emerald-400/70" />
+          </>
+        )}
+        {/* Selection ring */}
+        {selected && (
+          <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
+        )}
+        {/* Seat skin */}
+        <img
+          src={seatSkin}
+          alt=""
+          loading="lazy"
+          width={1024}
+          height={1024}
+          className={`relative ${dim} object-contain drop-shadow-[0_4px_14px_oklch(0.7_0.18_85/0.5)] transition-transform group-hover:scale-105`}
+        />
+        {/* User avatar overlay */}
+        {seat.user && (
+          <div
+            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${
+              size === "lg" ? "h-12 w-12" : "h-8 w-8"
+            } rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-amber-200 grid place-items-center text-[11px] font-bold text-white shadow-md`}
+          >
+            {seat.user.name[0]}
+          </div>
+        )}
+        {/* Mic indicator */}
+        {seat.user && (
+          <div
+            className={`absolute -bottom-0 -right-0 grid h-5 w-5 place-items-center rounded-full border-2 border-black/40 ${
+              seat.user.muted ? "bg-muted" : "bg-emerald-500"
+            }`}
+          >
+            {seat.user.muted ? <MicOff className="h-2.5 w-2.5" /> : <Mic className="h-2.5 w-2.5" />}
+          </div>
+        )}
+      </button>
+
+      <div className="flex items-center gap-1 text-[11px] font-medium text-white/95 drop-shadow">
+        {seat.user ? (
+          <>
+            <span className="rounded bg-fuchsia-500/40 px-1 text-[8px] font-bold border border-fuchsia-300/40">Lv{seat.user.level}</span>
+            <span className="truncate max-w-[55px]">{seat.user.name}</span>
+          </>
+        ) : (
+          <span className="text-white/70">No.{seat.n}</span>
+        )}
+      </div>
     </div>
   );
 }
@@ -173,18 +389,190 @@ function IconBtn({ children }: { children: React.ReactNode }) {
   );
 }
 
-function LockedSeat({ n }: { n: number }) {
+function ChatBubble({ name, msg, level, color, vip }: { name: string; msg: string; level: number; color: string; vip?: boolean }) {
   return (
-    <div className="flex flex-col items-center gap-1">
-      <img
-        src={seatSkin}
-        alt=""
-        loading="lazy"
-        width={1024}
-        height={1024}
-        className="h-16 w-16 object-contain drop-shadow-[0_4px_14px_oklch(0.7_0.18_85/0.5)]"
+    <div className="rounded-2xl bg-black/35 backdrop-blur-md border border-white/10 px-2.5 py-1.5">
+      <div className="flex items-center gap-1.5 text-[11px]">
+        <span className="rounded bg-fuchsia-500/30 px-1 py-0.5 text-[9px] font-bold text-fuchsia-100 border border-fuchsia-400/40">Lv.{level}</span>
+        {vip && <span className="rounded bg-gradient-to-r from-amber-300 to-orange-500 px-1 py-0.5 text-[9px] font-black text-black">VIP</span>}
+        <span className={`font-bold ${color}`}>{name}:</span>
+        <span className="text-white/90 truncate">{msg}</span>
+      </div>
+    </div>
+  );
+}
+
+// ============ Gift Sheet ============
+function GiftSheet({
+  onClose, seats, selectedSeat, onSelectSeat, targetSeat,
+  category, onCategory, gifts, selectedGift, onSelectGift,
+  qty, onQty, coins, totalCost, onSend,
+}: {
+  onClose: () => void;
+  seats: Seat[];
+  selectedSeat: number | null;
+  onSelectSeat: (n: number) => void;
+  targetSeat: Seat | null;
+  category: GiftItem["category"];
+  onCategory: (c: GiftItem["category"]) => void;
+  gifts: GiftItem[];
+  selectedGift: string;
+  onSelectGift: (id: string) => void;
+  qty: number;
+  onQty: (q: number) => void;
+  coins: number;
+  totalCost: number;
+  onSend: () => void;
+}) {
+  const cats: { id: GiftItem["category"]; label: string }[] = [
+    { id: "popular", label: "Popular" },
+    { id: "luxury",  label: "Luxury" },
+    { id: "vip",     label: "VIP" },
+    { id: "lucky",   label: "Lucky" },
+  ];
+  const enough = coins >= totalCost && targetSeat !== null;
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center">
+      <button
+        onClick={onClose}
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
+        aria-label="Close"
       />
-      <div className="text-[11px] font-medium text-white/95 drop-shadow">No.{n}</div>
+      <div className="relative w-full max-w-md rounded-t-3xl bg-gradient-to-b from-[oklch(0.22_0.08_300)] to-[oklch(0.12_0.05_290)] border-t border-x border-amber-300/30 shadow-[0_-10px_40px_oklch(0.6_0.2_320/0.4)] animate-scale-in">
+        {/* Handle */}
+        <div className="flex justify-center pt-2">
+          <div className="h-1 w-12 rounded-full bg-white/30" />
+        </div>
+
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 pt-2 pb-3">
+          <div className="text-[14px] font-bold text-white">Send Gift</div>
+          <button onClick={onClose} className="grid h-7 w-7 place-items-center rounded-full bg-white/10">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Recipient strip */}
+        <div className="px-4">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-white/60 mb-1.5">To</div>
+          <div className="flex gap-1.5 overflow-x-auto pb-1.5 -mx-1 px-1 scrollbar-none">
+            <button className="shrink-0 rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-[11px] font-semibold text-white/80">
+              All
+            </button>
+            {seats.map((s) => {
+              const active = selectedSeat === s.n;
+              return (
+                <button
+                  key={s.n}
+                  onClick={() => onSelectSeat(s.n)}
+                  className={`shrink-0 flex items-center gap-1.5 rounded-full px-1 py-0.5 border ${
+                    active
+                      ? "bg-gradient-to-r from-amber-300/30 to-fuchsia-500/30 border-amber-300"
+                      : "bg-white/5 border-white/10"
+                  }`}
+                >
+                  <div className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 text-[10px] font-bold">
+                    {s.user!.name[0]}
+                  </div>
+                  <span className="pr-2 text-[11px] font-medium text-white/90">{s.user!.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Category tabs */}
+        <div className="mt-2 flex items-center gap-1 px-4">
+          {cats.map((c) => (
+            <button
+              key={c.id}
+              onClick={() => onCategory(c.id)}
+              className={`relative px-3 py-1.5 text-[12px] font-semibold transition ${
+                category === c.id ? "text-amber-200" : "text-white/55"
+              }`}
+            >
+              {c.label}
+              {category === c.id && (
+                <span className="absolute left-1/2 -bottom-0.5 h-0.5 w-6 -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-300 to-rose-400" />
+              )}
+            </button>
+          ))}
+        </div>
+
+        {/* Gift grid */}
+        <div className="mt-1 grid grid-cols-4 gap-2 px-3 pb-2 max-h-[260px] overflow-y-auto">
+          {gifts.map((g) => {
+            const active = selectedGift === g.id;
+            return (
+              <button
+                key={g.id}
+                onClick={() => onSelectGift(g.id)}
+                className={`relative flex flex-col items-center gap-0.5 rounded-xl p-2 border transition ${
+                  active
+                    ? `bg-gradient-to-br ${TIER_RING[g.tier]} scale-[1.02] shadow-[0_0_16px_oklch(0.75_0.2_60/0.4)]`
+                    : "bg-white/5 border-white/10"
+                }`}
+              >
+                {g.tier === "legendary" && (
+                  <span className="absolute -top-1 -right-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 px-1 py-0.5 text-[8px] font-black text-white border border-white/40">
+                    SSR
+                  </span>
+                )}
+                <div className="text-[28px] leading-none drop-shadow-[0_2px_8px_oklch(0.7_0.18_60/0.6)]">{g.icon}</div>
+                <div className="text-[10px] font-semibold text-white/90 truncate w-full text-center">{g.name}</div>
+                <div className="flex items-center gap-0.5 text-[10px] font-bold text-amber-200">
+                  <Coins className="h-2.5 w-2.5" />
+                  {g.price >= 1000 ? `${(g.price / 1000).toFixed(g.price % 1000 === 0 ? 0 : 1)}K` : g.price}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Quantity selector */}
+        <div className="px-4 pt-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            {QUICK_QTY.map((q) => (
+              <button
+                key={q}
+                onClick={() => onQty(q)}
+                className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold border transition ${
+                  qty === q
+                    ? "bg-gradient-to-r from-amber-300 to-rose-400 text-black border-amber-200"
+                    : "bg-white/5 text-white/80 border-white/10"
+                }`}
+              >
+                ×{q}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer: balance + send */}
+        <div className="mt-2 flex items-center gap-2 px-4 pb-5 pt-3 border-t border-white/10 bg-black/30">
+          <div className="flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1.5 border border-white/10">
+            <Coins className="h-3.5 w-3.5 text-amber-300" />
+            <span className="text-[12px] font-bold text-amber-100">{coins.toLocaleString()}</span>
+            <button className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-black">
+              <Plus className="h-3 w-3" strokeWidth={3} />
+            </button>
+          </div>
+          <button
+            disabled={!enough}
+            onClick={onSend}
+            className={`ml-auto flex items-center gap-1.5 rounded-full px-5 py-2 text-[13px] font-black transition ${
+              enough
+                ? "bg-gradient-to-r from-amber-300 via-rose-400 to-fuchsia-500 text-white shadow-[0_0_20px_oklch(0.7_0.22_350/0.6)] hover:scale-105"
+                : "bg-white/10 text-white/40 cursor-not-allowed"
+            }`}
+          >
+            <Gift className="h-4 w-4" />
+            Send
+            <span className="rounded-full bg-black/30 px-2 py-0.5 text-[11px]">{totalCost.toLocaleString()}</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
