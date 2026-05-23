@@ -1,16 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Share2, Power, Trophy, Users, Lock, Home, Pencil,
-  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles,
+  Share2, Power, Trophy, Users, Pencil,
+  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
 } from "lucide-react";
+import seatSkin from "@/assets/seat-skin.png";
 
 export const Route = createFileRoute("/")({
   component: VoiceRoom,
 });
 
 function VoiceRoom() {
-  const seats = Array.from({ length: 8 }, (_, i) => i + 1);
-
   return (
     <div className="relative min-h-screen overflow-hidden font-body text-foreground">
       {/* Castle / sky background */}
@@ -92,20 +91,21 @@ function VoiceRoom() {
           <div className="relative">
             <div className="absolute -inset-10 bg-[radial-gradient(ellipse_at_center,oklch(0.85_0.15_350/0.6),transparent_60%)] blur-xl" />
             {/* wings illustration via gradient */}
-            <div className="relative grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 shadow-[0_0_30px_oklch(0.75_0.2_340/0.7)] border-2 border-white/30">
-              <Home className="h-6 w-6 text-white/90" />
+            <div className="relative grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[oklch(0.4_0.1_140)] to-[oklch(0.18_0.06_140)] border-2 border-amber-300 shadow-[0_0_30px_oklch(0.82_0.16_85/0.7)] overflow-hidden">
+              <Crown className="absolute -top-3 left-1/2 -translate-x-1/2 h-5 w-5 text-amber-300" fill="currentColor" />
+              <img src={seatSkin} alt="" loading="lazy" width={1024} height={1024} className="relative h-14 w-14 object-contain drop-shadow" />
             </div>
           </div>
           <div className="mt-2 text-[13px] font-semibold text-white drop-shadow">Owner</div>
         </div>
 
-        {/* Seats row 1: No.1-4 */}
+        {/* Seats top row: 5-8 */}
         <div className="mt-4 grid grid-cols-4 gap-2 place-items-center">
-          {seats.slice(0, 4).map((n) => <LockedSeat key={n} n={n} />)}
+          {[5, 6, 7, 8].map((n) => <LockedSeat key={n} n={n} />)}
         </div>
-        {/* Seats row 2: No.5-8 */}
+        {/* Seats bottom row: 1-4 */}
         <div className="mt-3 grid grid-cols-4 gap-2 place-items-center">
-          {seats.slice(4, 8).map((n) => <LockedSeat key={n} n={n} />)}
+          {[1, 2, 3, 4].map((n) => <LockedSeat key={n} n={n} />)}
         </div>
 
         {/* Notices */}
@@ -176,8 +176,9 @@ function IconBtn({ children }: { children: React.ReactNode }) {
 function LockedSeat({ n }: { n: number }) {
   return (
     <div className="flex flex-col items-center gap-1">
-      <div className="grid h-14 w-14 place-items-center rounded-full bg-white/15 backdrop-blur-md border border-white/25">
-        <Lock className="h-5 w-5 text-white/80" />
+      <div className="relative h-16 w-16 rounded-full bg-gradient-to-br from-[oklch(0.35_0.08_140)] to-[oklch(0.18_0.06_140)] border-2 border-amber-300/80 shadow-[0_0_12px_oklch(0.7_0.18_85/0.5),inset_0_0_8px_oklch(0.2_0.05_140/0.8)] grid place-items-center overflow-hidden">
+        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 50% 50%, oklch(0.6 0.12 85 / 0.4), transparent 70%)" }} />
+        <img src={seatSkin} alt="" loading="lazy" width={1024} height={1024} className="relative h-11 w-11 object-contain drop-shadow" />
       </div>
       <div className="text-[11px] font-medium text-white/90 drop-shadow">No.{n}</div>
     </div>
