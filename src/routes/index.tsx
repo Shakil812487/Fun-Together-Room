@@ -100,13 +100,13 @@ function VoiceRoom() {
           <div className="mt-2 text-[13px] font-semibold text-white drop-shadow">Owner</div>
         </div>
 
-        {/* Seats row 1: No.1-4 */}
+        {/* Seats top row: 5-8 */}
         <div className="mt-4 grid grid-cols-4 gap-2 place-items-center">
-          {seats.slice(0, 4).map((n) => <LockedSeat key={n} n={n} />)}
+          {[5, 6, 7, 8].map((n) => <LockedSeat key={n} n={n} />)}
         </div>
-        {/* Seats row 2: No.5-8 */}
+        {/* Seats bottom row: 1-4 */}
         <div className="mt-3 grid grid-cols-4 gap-2 place-items-center">
-          {seats.slice(4, 8).map((n) => <LockedSeat key={n} n={n} />)}
+          {[1, 2, 3, 4].map((n) => <LockedSeat key={n} n={n} />)}
         </div>
 
         {/* Notices */}
