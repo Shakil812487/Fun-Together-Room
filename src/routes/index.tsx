@@ -10,8 +10,6 @@ export const Route = createFileRoute("/")({
 });
 
 function VoiceRoom() {
-  const seats = Array.from({ length: 8 }, (_, i) => i + 1);
-
   return (
     <div className="relative min-h-screen overflow-hidden font-body text-foreground">
       {/* Castle / sky background */}
