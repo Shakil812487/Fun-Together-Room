@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Share2, Power, Trophy, Users, Lock, Home, Pencil,
-  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles,
+  Share2, Power, Trophy, Users, Pencil,
+  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
 } from "lucide-react";
+import seatSkin from "@/assets/seat-skin.png";
 
 export const Route = createFileRoute("/")({
   component: VoiceRoom,
