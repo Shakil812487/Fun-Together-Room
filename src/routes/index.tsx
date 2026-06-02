@@ -13,8 +13,9 @@ export const Route = createFileRoute("/")({
 
 // ============ Types ============
 type Seat = {
-  n: number;
-  role: "owner" | "seat";
+  n: number; // 0 = owner; -1, -2 = supers; 1..20 = numbered seats
+  role: "owner" | "super" | "seat";
+  label: string; // display label under empty seat
   user?: { name: string; muted: boolean; speaking?: boolean; level: number };
 };
 
@@ -28,16 +29,32 @@ type GiftItem = {
 };
 
 // ============ Data ============
+// Top row: Super | Owner | Super
+// Bottom: 20 seats in 5 columns × 4 rows (numbered 1..20)
 const SEATS: Seat[] = [
-  { n: 0, role: "owner", user: { name: "Shakil", muted: false, speaking: true, level: 38 } },
-  { n: 1, role: "seat", user: { name: "Aria", muted: false, speaking: true, level: 24 } },
-  { n: 2, role: "seat" },
-  { n: 3, role: "seat", user: { name: "Kairo", muted: true, level: 17 } },
-  { n: 4, role: "seat" },
-  { n: 5, role: "seat", user: { name: "Lina", muted: false, level: 12 } },
-  { n: 6, role: "seat" },
-  { n: 7, role: "seat", user: { name: "Noor", muted: false, speaking: true, level: 9 } },
-  { n: 8, role: "seat" },
+  { n: -1, role: "super", label: "Super", user: { name: "Aria", muted: false, speaking: true, level: 31 } },
+  { n: 0,  role: "owner", label: "Owner", user: { name: "Shakil", muted: false, speaking: true, level: 38 } },
+  { n: -2, role: "super", label: "Super" },
+  { n: 1,  role: "seat",  label: "1", user: { name: "Kairo", muted: true, level: 17 } },
+  { n: 2,  role: "seat",  label: "2" },
+  { n: 3,  role: "seat",  label: "3", user: { name: "Lina", muted: false, level: 12 } },
+  { n: 4,  role: "seat",  label: "4" },
+  { n: 5,  role: "seat",  label: "5", user: { name: "Noor", muted: false, speaking: true, level: 9 } },
+  { n: 6,  role: "seat",  label: "6" },
+  { n: 7,  role: "seat",  label: "7" },
+  { n: 8,  role: "seat",  label: "8", user: { name: "Tara", muted: false, level: 5 } },
+  { n: 9,  role: "seat",  label: "9" },
+  { n: 10, role: "seat",  label: "10" },
+  { n: 11, role: "seat",  label: "11" },
+  { n: 12, role: "seat",  label: "12" },
+  { n: 13, role: "seat",  label: "13" },
+  { n: 14, role: "seat",  label: "14" },
+  { n: 15, role: "seat",  label: "15" },
+  { n: 16, role: "seat",  label: "16" },
+  { n: 17, role: "seat",  label: "17" },
+  { n: 18, role: "seat",  label: "18" },
+  { n: 19, role: "seat",  label: "19" },
+  { n: 20, role: "seat",  label: "20" },
 ];
 
 const GIFTS: GiftItem[] = [
@@ -80,7 +97,7 @@ function VoiceRoom() {
   const [coins, setCoins] = useState(86420);
 
   const occupiedSeats = SEATS.filter((s) => s.user);
-  const targetSeat = selectedSeat !== null ? SEATS[selectedSeat] : null;
+  const targetSeat = selectedSeat !== null ? SEATS.find((s) => s.n === selectedSeat) ?? null : null;
   const visibleGifts = GIFTS.filter((g) => g.category === giftCat);
   const activeGift = GIFTS.find((g) => g.id === selectedGift)!;
   const totalCost = activeGift.price * qty;
@@ -179,40 +196,38 @@ function VoiceRoom() {
           <ChevronRight className="h-3.5 w-3.5 text-white/60" />
         </div>
 
-        {/* Owner seat */}
-        <div className="mt-5 grid place-items-center">
-          <SeatSlot
-            seat={SEATS[0]}
-            size="lg"
-            selected={selectedSeat === 0}
-            onSelect={() => setSelectedSeat(0)}
-            onGift={() => openGiftFor(0)}
-          />
+        {/* Top row: Super | Owner | Super */}
+        <div className="mt-5 grid grid-cols-3 place-items-center gap-3">
+          {[-1, 0, -2].map((n) => {
+            const seat = SEATS.find((s) => s.n === n)!;
+            return (
+              <SeatSlot
+                key={n}
+                seat={seat}
+                size={n === 0 ? "lg" : "md"}
+                selected={selectedSeat === n}
+                onSelect={() => setSelectedSeat(n)}
+                onGift={() => openGiftFor(n)}
+              />
+            );
+          })}
         </div>
 
-        {/* Seats top row: 5–8 */}
-        <div className="mt-4 grid grid-cols-4 gap-2 place-items-center">
-          {[5, 6, 7, 8].map((n) => (
-            <SeatSlot
-              key={n}
-              seat={SEATS[n]}
-              selected={selectedSeat === n}
-              onSelect={() => setSelectedSeat(n)}
-              onGift={() => openGiftFor(n)}
-            />
-          ))}
-        </div>
-        {/* Seats bottom row: 1–4 */}
-        <div className="mt-3 grid grid-cols-4 gap-2 place-items-center">
-          {[1, 2, 3, 4].map((n) => (
-            <SeatSlot
-              key={n}
-              seat={SEATS[n]}
-              selected={selectedSeat === n}
-              onSelect={() => setSelectedSeat(n)}
-              onGift={() => openGiftFor(n)}
-            />
-          ))}
+        {/* Bottom: 20 seats — 5 columns × 4 rows */}
+        <div className="mt-4 grid grid-cols-5 gap-x-2 gap-y-3 place-items-center">
+          {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
+            const seat = SEATS.find((s) => s.n === n)!;
+            return (
+              <SeatSlot
+                key={n}
+                seat={seat}
+                size="sm"
+                selected={selectedSeat === n}
+                onSelect={() => setSelectedSeat(n)}
+                onGift={() => openGiftFor(n)}
+              />
+            );
+          })}
         </div>
 
         {/* Entry effect banner (animated) */}
@@ -304,16 +319,24 @@ function VoiceRoom() {
 
 // ============ Seat Slot ============
 function SeatSlot({
-  seat, size = "md", selected, onSelect, onGift,
+  seat, size = "md", selected, onSelect,
 }: {
   seat: Seat;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   selected: boolean;
   onSelect: () => void;
   onGift: () => void;
 }) {
   const isOwner = seat.role === "owner";
-  const dim = size === "lg" ? "h-24 w-24" : "h-16 w-16";
+  const isSuper = seat.role === "super";
+  const dim =
+    size === "lg" ? "h-20 w-20" :
+    size === "sm" ? "h-12 w-12" :
+                    "h-16 w-16";
+  const avatarDim =
+    size === "lg" ? "h-11 w-11" :
+    size === "sm" ? "h-7 w-7" :
+                    "h-9 w-9";
   const speaking = seat.user?.speaking;
 
   return (
@@ -321,22 +344,24 @@ function SeatSlot({
       <button onClick={onSelect} className="relative group">
         {isOwner && (
           <Crown
-            className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 h-6 w-6 text-amber-300 drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]"
+            className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 h-5 w-5 text-amber-300 drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]"
             fill="currentColor"
           />
         )}
-        {/* Speaking pulse */}
+        {isSuper && (
+          <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 px-1.5 py-[1px] text-[8px] font-bold text-white border border-fuchsia-200/60 shadow">
+            ★
+          </span>
+        )}
         {speaking && (
           <>
             <span className="absolute inset-0 rounded-full bg-emerald-400/30 animate-ping" />
             <span className="absolute -inset-1 rounded-full ring-2 ring-emerald-400/70" />
           </>
         )}
-        {/* Selection ring */}
         {selected && (
           <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
         )}
-        {/* Seat skin */}
         <img
           src={seatSkin}
           alt=""
@@ -345,36 +370,34 @@ function SeatSlot({
           height={1024}
           className={`relative ${dim} object-contain drop-shadow-[0_4px_14px_oklch(0.7_0.18_85/0.5)] transition-transform group-hover:scale-105`}
         />
-        {/* User avatar overlay */}
         {seat.user && (
           <div
-            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${
-              size === "lg" ? "h-12 w-12" : "h-8 w-8"
-            } rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-amber-200 grid place-items-center text-[11px] font-bold text-white shadow-md`}
+            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${avatarDim} rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-amber-200 grid place-items-center text-[10px] font-bold text-white shadow-md`}
           >
             {seat.user.name[0]}
           </div>
         )}
-        {/* Mic indicator */}
         {seat.user && (
           <div
-            className={`absolute -bottom-0 -right-0 grid h-5 w-5 place-items-center rounded-full border-2 border-black/40 ${
+            className={`absolute -bottom-0 -right-0 grid ${
+              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
+            } place-items-center rounded-full border border-black/50 ${
               seat.user.muted ? "bg-muted" : "bg-emerald-500"
             }`}
           >
-            {seat.user.muted ? <MicOff className="h-2.5 w-2.5" /> : <Mic className="h-2.5 w-2.5" />}
+            {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
           </div>
         )}
       </button>
 
-      <div className="flex items-center gap-1 text-[11px] font-medium text-white/95 drop-shadow">
+      <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
         {seat.user ? (
           <>
-            <span className="rounded bg-fuchsia-500/40 px-1 text-[8px] font-bold border border-fuchsia-300/40">Lv{seat.user.level}</span>
-            <span className="truncate max-w-[55px]">{seat.user.name}</span>
+            <span className={`rounded bg-fuchsia-500/40 ${size === "sm" ? "px-0.5 text-[7px]" : "px-1 text-[8px]"} font-bold border border-fuchsia-300/40`}>Lv{seat.user.level}</span>
+            <span className={`truncate ${size === "sm" ? "max-w-[40px]" : "max-w-[55px]"}`}>{seat.user.name}</span>
           </>
         ) : (
-          <span className="text-white/70">No.{seat.n}</span>
+          <span className="text-white/70">{seat.label}</span>
         )}
       </div>
     </div>
