@@ -97,7 +97,7 @@ function VoiceRoom() {
   const [coins, setCoins] = useState(86420);
 
   const occupiedSeats = SEATS.filter((s) => s.user);
-  const targetSeat = selectedSeat !== null ? SEATS[selectedSeat] : null;
+  const targetSeat = selectedSeat !== null ? SEATS.find((s) => s.n === selectedSeat) ?? null : null;
   const visibleGifts = GIFTS.filter((g) => g.category === giftCat);
   const activeGift = GIFTS.find((g) => g.id === selectedGift)!;
   const totalCost = activeGift.price * qty;
