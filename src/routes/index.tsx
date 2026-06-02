@@ -196,40 +196,38 @@ function VoiceRoom() {
           <ChevronRight className="h-3.5 w-3.5 text-white/60" />
         </div>
 
-        {/* Owner seat */}
-        <div className="mt-5 grid place-items-center">
-          <SeatSlot
-            seat={SEATS[0]}
-            size="lg"
-            selected={selectedSeat === 0}
-            onSelect={() => setSelectedSeat(0)}
-            onGift={() => openGiftFor(0)}
-          />
+        {/* Top row: Super | Owner | Super */}
+        <div className="mt-5 grid grid-cols-3 place-items-center gap-3">
+          {[-1, 0, -2].map((n) => {
+            const seat = SEATS.find((s) => s.n === n)!;
+            return (
+              <SeatSlot
+                key={n}
+                seat={seat}
+                size={n === 0 ? "lg" : "md"}
+                selected={selectedSeat === n}
+                onSelect={() => setSelectedSeat(n)}
+                onGift={() => openGiftFor(n)}
+              />
+            );
+          })}
         </div>
 
-        {/* Seats top row: 5–8 */}
-        <div className="mt-4 grid grid-cols-4 gap-2 place-items-center">
-          {[5, 6, 7, 8].map((n) => (
-            <SeatSlot
-              key={n}
-              seat={SEATS[n]}
-              selected={selectedSeat === n}
-              onSelect={() => setSelectedSeat(n)}
-              onGift={() => openGiftFor(n)}
-            />
-          ))}
-        </div>
-        {/* Seats bottom row: 1–4 */}
-        <div className="mt-3 grid grid-cols-4 gap-2 place-items-center">
-          {[1, 2, 3, 4].map((n) => (
-            <SeatSlot
-              key={n}
-              seat={SEATS[n]}
-              selected={selectedSeat === n}
-              onSelect={() => setSelectedSeat(n)}
-              onGift={() => openGiftFor(n)}
-            />
-          ))}
+        {/* Bottom: 20 seats — 5 columns × 4 rows */}
+        <div className="mt-4 grid grid-cols-5 gap-x-2 gap-y-3 place-items-center">
+          {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
+            const seat = SEATS.find((s) => s.n === n)!;
+            return (
+              <SeatSlot
+                key={n}
+                seat={seat}
+                size="sm"
+                selected={selectedSeat === n}
+                onSelect={() => setSelectedSeat(n)}
+                onGift={() => openGiftFor(n)}
+              />
+            );
+          })}
         </div>
 
         {/* Entry effect banner (animated) */}
