@@ -319,16 +319,24 @@ function VoiceRoom() {
 
 // ============ Seat Slot ============
 function SeatSlot({
-  seat, size = "md", selected, onSelect, onGift,
+  seat, size = "md", selected, onSelect,
 }: {
   seat: Seat;
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
   selected: boolean;
   onSelect: () => void;
   onGift: () => void;
 }) {
   const isOwner = seat.role === "owner";
-  const dim = size === "lg" ? "h-24 w-24" : "h-16 w-16";
+  const isSuper = seat.role === "super";
+  const dim =
+    size === "lg" ? "h-20 w-20" :
+    size === "sm" ? "h-12 w-12" :
+                    "h-16 w-16";
+  const avatarDim =
+    size === "lg" ? "h-11 w-11" :
+    size === "sm" ? "h-7 w-7" :
+                    "h-9 w-9";
   const speaking = seat.user?.speaking;
 
   return (
@@ -336,22 +344,24 @@ function SeatSlot({
       <button onClick={onSelect} className="relative group">
         {isOwner && (
           <Crown
-            className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 h-6 w-6 text-amber-300 drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]"
+            className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 h-5 w-5 text-amber-300 drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]"
             fill="currentColor"
           />
         )}
-        {/* Speaking pulse */}
+        {isSuper && (
+          <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 px-1.5 py-[1px] text-[8px] font-bold text-white border border-fuchsia-200/60 shadow">
+            ★
+          </span>
+        )}
         {speaking && (
           <>
             <span className="absolute inset-0 rounded-full bg-emerald-400/30 animate-ping" />
             <span className="absolute -inset-1 rounded-full ring-2 ring-emerald-400/70" />
           </>
         )}
-        {/* Selection ring */}
         {selected && (
           <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
         )}
-        {/* Seat skin */}
         <img
           src={seatSkin}
           alt=""
@@ -360,36 +370,34 @@ function SeatSlot({
           height={1024}
           className={`relative ${dim} object-contain drop-shadow-[0_4px_14px_oklch(0.7_0.18_85/0.5)] transition-transform group-hover:scale-105`}
         />
-        {/* User avatar overlay */}
         {seat.user && (
           <div
-            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${
-              size === "lg" ? "h-12 w-12" : "h-8 w-8"
-            } rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-amber-200 grid place-items-center text-[11px] font-bold text-white shadow-md`}
+            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${avatarDim} rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-amber-200 grid place-items-center text-[10px] font-bold text-white shadow-md`}
           >
             {seat.user.name[0]}
           </div>
         )}
-        {/* Mic indicator */}
         {seat.user && (
           <div
-            className={`absolute -bottom-0 -right-0 grid h-5 w-5 place-items-center rounded-full border-2 border-black/40 ${
+            className={`absolute -bottom-0 -right-0 grid ${
+              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
+            } place-items-center rounded-full border border-black/50 ${
               seat.user.muted ? "bg-muted" : "bg-emerald-500"
             }`}
           >
-            {seat.user.muted ? <MicOff className="h-2.5 w-2.5" /> : <Mic className="h-2.5 w-2.5" />}
+            {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
           </div>
         )}
       </button>
 
-      <div className="flex items-center gap-1 text-[11px] font-medium text-white/95 drop-shadow">
+      <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
         {seat.user ? (
           <>
-            <span className="rounded bg-fuchsia-500/40 px-1 text-[8px] font-bold border border-fuchsia-300/40">Lv{seat.user.level}</span>
-            <span className="truncate max-w-[55px]">{seat.user.name}</span>
+            <span className={`rounded bg-fuchsia-500/40 ${size === "sm" ? "px-0.5 text-[7px]" : "px-1 text-[8px]"} font-bold border border-fuchsia-300/40`}>Lv{seat.user.level}</span>
+            <span className={`truncate ${size === "sm" ? "max-w-[40px]" : "max-w-[55px]"}`}>{seat.user.name}</span>
           </>
         ) : (
-          <span className="text-white/70">No.{seat.n}</span>
+          <span className="text-white/70">{seat.label}</span>
         )}
       </div>
     </div>
