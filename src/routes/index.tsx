@@ -13,8 +13,9 @@ export const Route = createFileRoute("/")({
 
 // ============ Types ============
 type Seat = {
-  n: number;
-  role: "owner" | "seat";
+  n: number; // 0 = owner; -1, -2 = supers; 1..20 = numbered seats
+  role: "owner" | "super" | "seat";
+  label: string; // display label under empty seat
   user?: { name: string; muted: boolean; speaking?: boolean; level: number };
 };
 
@@ -28,16 +29,32 @@ type GiftItem = {
 };
 
 // ============ Data ============
+// Top row: Super | Owner | Super
+// Bottom: 20 seats in 5 columns × 4 rows (numbered 1..20)
 const SEATS: Seat[] = [
-  { n: 0, role: "owner", user: { name: "Shakil", muted: false, speaking: true, level: 38 } },
-  { n: 1, role: "seat", user: { name: "Aria", muted: false, speaking: true, level: 24 } },
-  { n: 2, role: "seat" },
-  { n: 3, role: "seat", user: { name: "Kairo", muted: true, level: 17 } },
-  { n: 4, role: "seat" },
-  { n: 5, role: "seat", user: { name: "Lina", muted: false, level: 12 } },
-  { n: 6, role: "seat" },
-  { n: 7, role: "seat", user: { name: "Noor", muted: false, speaking: true, level: 9 } },
-  { n: 8, role: "seat" },
+  { n: -1, role: "super", label: "Super", user: { name: "Aria", muted: false, speaking: true, level: 31 } },
+  { n: 0,  role: "owner", label: "Owner", user: { name: "Shakil", muted: false, speaking: true, level: 38 } },
+  { n: -2, role: "super", label: "Super" },
+  { n: 1,  role: "seat",  label: "1", user: { name: "Kairo", muted: true, level: 17 } },
+  { n: 2,  role: "seat",  label: "2" },
+  { n: 3,  role: "seat",  label: "3", user: { name: "Lina", muted: false, level: 12 } },
+  { n: 4,  role: "seat",  label: "4" },
+  { n: 5,  role: "seat",  label: "5", user: { name: "Noor", muted: false, speaking: true, level: 9 } },
+  { n: 6,  role: "seat",  label: "6" },
+  { n: 7,  role: "seat",  label: "7" },
+  { n: 8,  role: "seat",  label: "8", user: { name: "Tara", muted: false, level: 5 } },
+  { n: 9,  role: "seat",  label: "9" },
+  { n: 10, role: "seat",  label: "10" },
+  { n: 11, role: "seat",  label: "11" },
+  { n: 12, role: "seat",  label: "12" },
+  { n: 13, role: "seat",  label: "13" },
+  { n: 14, role: "seat",  label: "14" },
+  { n: 15, role: "seat",  label: "15" },
+  { n: 16, role: "seat",  label: "16" },
+  { n: 17, role: "seat",  label: "17" },
+  { n: 18, role: "seat",  label: "18" },
+  { n: 19, role: "seat",  label: "19" },
+  { n: 20, role: "seat",  label: "20" },
 ];
 
 const GIFTS: GiftItem[] = [
