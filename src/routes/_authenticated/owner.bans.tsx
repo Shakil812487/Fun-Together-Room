@@ -26,7 +26,7 @@ function BansPage() {
   const { data: bans = [], isLoading } = useQuery({
     queryKey: ["bans"],
     queryFn: async () => {
-      const { data } = await supabase.from("bans").select("*, profiles!bans_user_id_fkey(email,display_name)").order("created_at", { ascending: false });
+      const { data } = await supabase.from("bans").select("*").order("created_at", { ascending: false });
       return data ?? [];
     },
   });
@@ -98,7 +98,7 @@ function BansPage() {
             <TableBody>
               {bans.map((b: any) => (
                 <TableRow key={b.id}>
-                  <TableCell className="font-mono text-xs">{b.profiles?.email || b.user_id.slice(0, 8)}</TableCell>
+                  <TableCell className="font-mono text-xs">{b.user_id.slice(0, 8)}</TableCell>
                   <TableCell>{b.reason}</TableCell>
                   <TableCell><Badge variant={b.ban_type === "permanent" ? "destructive" : "secondary"}>{b.ban_type}</Badge></TableCell>
                   <TableCell className="text-xs">{b.expires_at ? new Date(b.expires_at).toLocaleDateString() : "—"}</TableCell>
