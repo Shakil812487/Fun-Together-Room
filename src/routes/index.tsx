@@ -162,7 +162,7 @@ function VoiceRoom() {
           </div>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <Link to="/owner" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20 backdrop-blur transition" title="Owner Panel">
+            <Link to="/panel" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20 backdrop-blur transition" title="Panel Hub">
               <Crown className="h-4 w-4 text-amber-300" />
             </Link>
             <IconBtn><Share2 className="h-4 w-4" /></IconBtn>
