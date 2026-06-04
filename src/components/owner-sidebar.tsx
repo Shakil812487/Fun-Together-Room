@@ -1,5 +1,9 @@
 import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, Users, Crown, Building2, Coins, ShieldCheck, LogOut, Home } from "lucide-react";
+import {
+  LayoutDashboard, Users, Crown, Building2, Coins, ShieldCheck, LogOut, Home,
+  Mic2, Gift, Receipt, Megaphone, Ban, ScrollText, LifeBuoy, BarChart3, Settings,
+  Globe2, UserCog, Wallet,
+} from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
@@ -7,13 +11,62 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const navItems = [
-  { title: "Overview", url: "/owner", icon: LayoutDashboard, exact: true },
-  { title: "Users & Roles", url: "/owner/users", icon: Users },
-  { title: "Rooms", url: "/owner/rooms", icon: Home, disabled: true },
-  { title: "Agencies", url: "/owner/agencies", icon: Building2, disabled: true },
-  { title: "Coins & Gifts", url: "/owner/coins", icon: Coins, disabled: true },
-  { title: "Security", url: "/owner/security", icon: ShieldCheck, disabled: true },
+type Item = { title: string; url: string; icon: any; exact?: boolean };
+
+const groups: { label: string; items: Item[] }[] = [
+  {
+    label: "Overview",
+    items: [
+      { title: "Dashboard", url: "/owner", icon: LayoutDashboard, exact: true },
+      { title: "Analytics", url: "/owner/analytics", icon: BarChart3 },
+    ],
+  },
+  {
+    label: "People",
+    items: [
+      { title: "Users", url: "/owner/users", icon: Users },
+      { title: "Roles & Staff", url: "/owner/staff", icon: UserCog },
+      { title: "Hosts", url: "/owner/hosts", icon: Mic2 },
+      { title: "Country Managers", url: "/owner/countries", icon: Globe2 },
+    ],
+  },
+  {
+    label: "Business",
+    items: [
+      { title: "Agencies", url: "/owner/agencies", icon: Building2 },
+      { title: "Rooms", url: "/owner/rooms", icon: Home },
+    ],
+  },
+  {
+    label: "Economy",
+    items: [
+      { title: "Coin Packages", url: "/owner/coins", icon: Coins },
+      { title: "Gifts Catalog", url: "/owner/gifts", icon: Gift },
+      { title: "Transactions", url: "/owner/transactions", icon: Receipt },
+      { title: "Payouts", url: "/owner/payouts", icon: Wallet },
+    ],
+  },
+  {
+    label: "Moderation",
+    items: [
+      { title: "Bans", url: "/owner/bans", icon: Ban },
+      { title: "Security", url: "/owner/security", icon: ShieldCheck },
+      { title: "Audit Logs", url: "/owner/audit", icon: ScrollText },
+    ],
+  },
+  {
+    label: "Communication",
+    items: [
+      { title: "Announcements", url: "/owner/announcements", icon: Megaphone },
+      { title: "Support Tickets", url: "/owner/support", icon: LifeBuoy },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      { title: "Settings", url: "/owner/settings", icon: Settings },
+    ],
+  },
 ];
 
 export function OwnerSidebar() {
@@ -48,36 +101,25 @@ export function OwnerSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Management</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton
-                    asChild={!item.disabled}
-                    isActive={isActive(item.url, item.exact)}
-                    disabled={item.disabled}
-                    tooltip={item.title}
-                  >
-                    {item.disabled ? (
-                      <div className="flex items-center gap-2 opacity-50 cursor-not-allowed">
-                        <item.icon className="h-4 w-4" />
-                        {!collapsed && <span>{item.title}</span>}
-                        {!collapsed && <span className="ml-auto text-[10px] text-muted-foreground">soon</span>}
-                      </div>
-                    ) : (
+        {groups.map((g) => (
+          <SidebarGroup key={g.label}>
+            <SidebarGroupLabel>{g.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {g.items.map((item) => (
+                  <SidebarMenuItem key={item.url}>
+                    <SidebarMenuButton asChild isActive={isActive(item.url, item.exact)} tooltip={item.title}>
                       <Link to={item.url} className="flex items-center gap-2">
                         <item.icon className="h-4 w-4" />
                         {!collapsed && <span>{item.title}</span>}
                       </Link>
-                    )}
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
 
       <SidebarFooter className="border-t">
