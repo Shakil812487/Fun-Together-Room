@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
@@ -162,7 +162,9 @@ function VoiceRoom() {
           </div>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <IconBtn><Home className="h-4 w-4" /></IconBtn>
+            <Link to="/owner" className="grid h-9 w-9 place-items-center rounded-full bg-white/10 hover:bg-white/20 backdrop-blur transition" title="Owner Panel">
+              <Crown className="h-4 w-4 text-amber-300" />
+            </Link>
             <IconBtn><Share2 className="h-4 w-4" /></IconBtn>
             <IconBtn><Power className="h-4 w-4 text-rose-300" /></IconBtn>
           </div>
