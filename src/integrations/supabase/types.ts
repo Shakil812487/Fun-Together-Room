@@ -14,6 +14,251 @@ export type Database = {
   }
   public: {
     Tables: {
+      agencies: {
+        Row: {
+          code: string | null
+          commission_rate: number | null
+          country: string | null
+          created_at: string
+          id: string
+          name: string
+          notes: string | null
+          owner_user_id: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          code?: string | null
+          commission_rate?: number | null
+          country?: string | null
+          created_at?: string
+          id?: string
+          name: string
+          notes?: string | null
+          owner_user_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string | null
+          commission_rate?: number | null
+          country?: string | null
+          created_at?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          owner_user_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      announcements: {
+        Row: {
+          audience: string
+          body: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_published: boolean
+          scope_country: string | null
+          title: string
+        }
+        Insert: {
+          audience?: string
+          body: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          scope_country?: string | null
+          title: string
+        }
+        Update: {
+          audience?: string
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          scope_country?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      audit_logs: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          entity_id: string | null
+          entity_type: string | null
+          id: string
+          meta: Json | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          entity_id?: string | null
+          entity_type?: string | null
+          id?: string
+          meta?: Json | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          entity_id?: string | null
+          entity_type?: string | null
+          id?: string
+          meta?: Json | null
+        }
+        Relationships: []
+      }
+      bans: {
+        Row: {
+          ban_type: string
+          banned_by: string | null
+          created_at: string
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          reason: string | null
+          user_id: string
+        }
+        Insert: {
+          ban_type?: string
+          banned_by?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          reason?: string | null
+          user_id: string
+        }
+        Update: {
+          ban_type?: string
+          banned_by?: string | null
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          reason?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      coin_packages: {
+        Row: {
+          bonus_coins: number | null
+          coins: number
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          price_usd: number
+          sort_order: number | null
+        }
+        Insert: {
+          bonus_coins?: number | null
+          coins: number
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          price_usd: number
+          sort_order?: number | null
+        }
+        Update: {
+          bonus_coins?: number | null
+          coins?: number
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          price_usd?: number
+          sort_order?: number | null
+        }
+        Relationships: []
+      }
+      gifts: {
+        Row: {
+          category: string | null
+          cost_coins: number
+          created_at: string
+          emoji: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean
+          name: string
+        }
+        Insert: {
+          category?: string | null
+          cost_coins?: number
+          created_at?: string
+          emoji?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name: string
+        }
+        Update: {
+          category?: string | null
+          cost_coins?: number
+          created_at?: string
+          emoji?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          name?: string
+        }
+        Relationships: []
+      }
+      hosts: {
+        Row: {
+          agency_id: string | null
+          id: string
+          joined_at: string
+          monthly_earnings: number | null
+          monthly_target: number | null
+          status: string
+          tier: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          agency_id?: string | null
+          id?: string
+          joined_at?: string
+          monthly_earnings?: number | null
+          monthly_target?: number | null
+          status?: string
+          tier?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          agency_id?: string | null
+          id?: string
+          joined_at?: string
+          monthly_earnings?: number | null
+          monthly_target?: number | null
+          status?: string
+          tier?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "hosts_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "agencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -35,6 +280,137 @@ export type Database = {
           display_name?: string | null
           email?: string | null
           id?: string
+        }
+        Relationships: []
+      }
+      rooms: {
+        Row: {
+          agency_id: string | null
+          country: string | null
+          cover_url: string | null
+          created_at: string
+          description: string | null
+          id: string
+          is_featured: boolean
+          is_live: boolean
+          language: string | null
+          member_count: number
+          name: string
+          owner_user_id: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          agency_id?: string | null
+          country?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_featured?: boolean
+          is_live?: boolean
+          language?: string | null
+          member_count?: number
+          name: string
+          owner_user_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          agency_id?: string | null
+          country?: string | null
+          cover_url?: string | null
+          created_at?: string
+          description?: string | null
+          id?: string
+          is_featured?: boolean
+          is_live?: boolean
+          language?: string | null
+          member_count?: number
+          name?: string
+          owner_user_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rooms_agency_id_fkey"
+            columns: ["agency_id"]
+            isOneToOne: false
+            referencedRelation: "agencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_tickets: {
+        Row: {
+          assigned_to: string | null
+          body: string
+          created_at: string
+          id: string
+          priority: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          assigned_to?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          priority?: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          priority?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount_coins: number
+          amount_usd: number | null
+          created_at: string
+          id: string
+          meta: Json | null
+          reference_id: string | null
+          status: string
+          type: string
+          user_id: string | null
+        }
+        Insert: {
+          amount_coins?: number
+          amount_usd?: number | null
+          created_at?: string
+          id?: string
+          meta?: Json | null
+          reference_id?: string | null
+          status?: string
+          type: string
+          user_id?: string | null
+        }
+        Update: {
+          amount_coins?: number
+          amount_usd?: number | null
+          created_at?: string
+          id?: string
+          meta?: Json | null
+          reference_id?: string | null
+          status?: string
+          type?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -88,6 +464,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_staff: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
       app_role:
