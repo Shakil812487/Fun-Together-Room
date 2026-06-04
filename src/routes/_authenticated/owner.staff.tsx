@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/owner/staff")({
 const STAFF_ROLES = [
   "owner", "owner_assistant", "global_team", "security_team",
   "country_manager", "super_admin", "bd_admin", "cs_lead", "cs_agent",
-];
+] as const;
 
 function StaffPage() {
   const { data: staff = [], isLoading } = useQuery({

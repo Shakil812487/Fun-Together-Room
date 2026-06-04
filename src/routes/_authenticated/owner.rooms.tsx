@@ -49,7 +49,8 @@ function RoomsPage() {
   };
 
   const toggle = async (id: string, field: "is_featured" | "is_live" | "status", value: any) => {
-    const { error } = await supabase.from("rooms").update({ [field]: value }).eq("id", id);
+    const patch: any = { [field]: value };
+    const { error } = await supabase.from("rooms").update(patch).eq("id", id);
     if (error) return toast.error(error.message);
     qc.invalidateQueries({ queryKey: ["rooms-admin"] });
   };
