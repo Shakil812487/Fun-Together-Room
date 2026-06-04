@@ -14,16 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          email: string | null
+          id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          assigned_at: string
+          assigned_by: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          scope_agency_id: string | null
+          scope_country: string | null
+          user_id: string
+        }
+        Insert: {
+          assigned_at?: string
+          assigned_by?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          scope_agency_id?: string | null
+          scope_country?: string | null
+          user_id: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          scope_agency_id?: string | null
+          scope_country?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_my_roles: {
+        Args: never
+        Returns: {
+          role: Database["public"]["Enums"]["app_role"]
+          scope_agency_id: string
+          scope_country: string
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role:
+        | "owner"
+        | "owner_assistant"
+        | "global_team"
+        | "security_team"
+        | "country_manager"
+        | "super_admin"
+        | "bd_admin"
+        | "coin_reseller"
+        | "agency"
+        | "host"
+        | "cs_lead"
+        | "cs_agent"
+        | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +230,22 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: [
+        "owner",
+        "owner_assistant",
+        "global_team",
+        "security_team",
+        "country_manager",
+        "super_admin",
+        "bd_admin",
+        "coin_reseller",
+        "agency",
+        "host",
+        "cs_lead",
+        "cs_agent",
+        "user",
+      ],
+    },
   },
 } as const
