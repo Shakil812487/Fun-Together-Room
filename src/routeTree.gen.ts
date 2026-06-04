@@ -16,6 +16,22 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedOwnerRouteImport } from './routes/_authenticated/owner'
 import { Route as AuthenticatedOwnerIndexRouteImport } from './routes/_authenticated/owner.index'
 import { Route as AuthenticatedOwnerUsersRouteImport } from './routes/_authenticated/owner.users'
+import { Route as AuthenticatedOwnerTransactionsRouteImport } from './routes/_authenticated/owner.transactions'
+import { Route as AuthenticatedOwnerSupportRouteImport } from './routes/_authenticated/owner.support'
+import { Route as AuthenticatedOwnerStaffRouteImport } from './routes/_authenticated/owner.staff'
+import { Route as AuthenticatedOwnerSettingsRouteImport } from './routes/_authenticated/owner.settings'
+import { Route as AuthenticatedOwnerSecurityRouteImport } from './routes/_authenticated/owner.security'
+import { Route as AuthenticatedOwnerRoomsRouteImport } from './routes/_authenticated/owner.rooms'
+import { Route as AuthenticatedOwnerPayoutsRouteImport } from './routes/_authenticated/owner.payouts'
+import { Route as AuthenticatedOwnerHostsRouteImport } from './routes/_authenticated/owner.hosts'
+import { Route as AuthenticatedOwnerGiftsRouteImport } from './routes/_authenticated/owner.gifts'
+import { Route as AuthenticatedOwnerCountriesRouteImport } from './routes/_authenticated/owner.countries'
+import { Route as AuthenticatedOwnerCoinsRouteImport } from './routes/_authenticated/owner.coins'
+import { Route as AuthenticatedOwnerBansRouteImport } from './routes/_authenticated/owner.bans'
+import { Route as AuthenticatedOwnerAuditRouteImport } from './routes/_authenticated/owner.audit'
+import { Route as AuthenticatedOwnerAnnouncementsRouteImport } from './routes/_authenticated/owner.announcements'
+import { Route as AuthenticatedOwnerAnalyticsRouteImport } from './routes/_authenticated/owner.analytics'
+import { Route as AuthenticatedOwnerAgenciesRouteImport } from './routes/_authenticated/owner.agencies'
 
 const PanelRoute = PanelRouteImport.update({
   id: '/panel',
@@ -51,12 +67,117 @@ const AuthenticatedOwnerUsersRoute = AuthenticatedOwnerUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedOwnerRoute,
 } as any)
+const AuthenticatedOwnerTransactionsRoute =
+  AuthenticatedOwnerTransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerSupportRoute =
+  AuthenticatedOwnerSupportRouteImport.update({
+    id: '/support',
+    path: '/support',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerStaffRoute = AuthenticatedOwnerStaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerSettingsRoute =
+  AuthenticatedOwnerSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerSecurityRoute =
+  AuthenticatedOwnerSecurityRouteImport.update({
+    id: '/security',
+    path: '/security',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerRoomsRoute = AuthenticatedOwnerRoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerPayoutsRoute =
+  AuthenticatedOwnerPayoutsRouteImport.update({
+    id: '/payouts',
+    path: '/payouts',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerHostsRoute = AuthenticatedOwnerHostsRouteImport.update({
+  id: '/hosts',
+  path: '/hosts',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerGiftsRoute = AuthenticatedOwnerGiftsRouteImport.update({
+  id: '/gifts',
+  path: '/gifts',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerCountriesRoute =
+  AuthenticatedOwnerCountriesRouteImport.update({
+    id: '/countries',
+    path: '/countries',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerCoinsRoute = AuthenticatedOwnerCoinsRouteImport.update({
+  id: '/coins',
+  path: '/coins',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerBansRoute = AuthenticatedOwnerBansRouteImport.update({
+  id: '/bans',
+  path: '/bans',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerAuditRoute = AuthenticatedOwnerAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerAnnouncementsRoute =
+  AuthenticatedOwnerAnnouncementsRouteImport.update({
+    id: '/announcements',
+    path: '/announcements',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerAnalyticsRoute =
+  AuthenticatedOwnerAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerAgenciesRoute =
+  AuthenticatedOwnerAgenciesRouteImport.update({
+    id: '/agencies',
+    path: '/agencies',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/panel': typeof PanelRoute
   '/owner': typeof AuthenticatedOwnerRouteWithChildren
+  '/owner/agencies': typeof AuthenticatedOwnerAgenciesRoute
+  '/owner/analytics': typeof AuthenticatedOwnerAnalyticsRoute
+  '/owner/announcements': typeof AuthenticatedOwnerAnnouncementsRoute
+  '/owner/audit': typeof AuthenticatedOwnerAuditRoute
+  '/owner/bans': typeof AuthenticatedOwnerBansRoute
+  '/owner/coins': typeof AuthenticatedOwnerCoinsRoute
+  '/owner/countries': typeof AuthenticatedOwnerCountriesRoute
+  '/owner/gifts': typeof AuthenticatedOwnerGiftsRoute
+  '/owner/hosts': typeof AuthenticatedOwnerHostsRoute
+  '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
+  '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/owner/security': typeof AuthenticatedOwnerSecurityRoute
+  '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
+  '/owner/staff': typeof AuthenticatedOwnerStaffRoute
+  '/owner/support': typeof AuthenticatedOwnerSupportRoute
+  '/owner/transactions': typeof AuthenticatedOwnerTransactionsRoute
   '/owner/users': typeof AuthenticatedOwnerUsersRoute
   '/owner/': typeof AuthenticatedOwnerIndexRoute
 }
@@ -64,6 +185,22 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/panel': typeof PanelRoute
+  '/owner/agencies': typeof AuthenticatedOwnerAgenciesRoute
+  '/owner/analytics': typeof AuthenticatedOwnerAnalyticsRoute
+  '/owner/announcements': typeof AuthenticatedOwnerAnnouncementsRoute
+  '/owner/audit': typeof AuthenticatedOwnerAuditRoute
+  '/owner/bans': typeof AuthenticatedOwnerBansRoute
+  '/owner/coins': typeof AuthenticatedOwnerCoinsRoute
+  '/owner/countries': typeof AuthenticatedOwnerCountriesRoute
+  '/owner/gifts': typeof AuthenticatedOwnerGiftsRoute
+  '/owner/hosts': typeof AuthenticatedOwnerHostsRoute
+  '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
+  '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/owner/security': typeof AuthenticatedOwnerSecurityRoute
+  '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
+  '/owner/staff': typeof AuthenticatedOwnerStaffRoute
+  '/owner/support': typeof AuthenticatedOwnerSupportRoute
+  '/owner/transactions': typeof AuthenticatedOwnerTransactionsRoute
   '/owner/users': typeof AuthenticatedOwnerUsersRoute
   '/owner': typeof AuthenticatedOwnerIndexRoute
 }
@@ -74,14 +211,73 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/panel': typeof PanelRoute
   '/_authenticated/owner': typeof AuthenticatedOwnerRouteWithChildren
+  '/_authenticated/owner/agencies': typeof AuthenticatedOwnerAgenciesRoute
+  '/_authenticated/owner/analytics': typeof AuthenticatedOwnerAnalyticsRoute
+  '/_authenticated/owner/announcements': typeof AuthenticatedOwnerAnnouncementsRoute
+  '/_authenticated/owner/audit': typeof AuthenticatedOwnerAuditRoute
+  '/_authenticated/owner/bans': typeof AuthenticatedOwnerBansRoute
+  '/_authenticated/owner/coins': typeof AuthenticatedOwnerCoinsRoute
+  '/_authenticated/owner/countries': typeof AuthenticatedOwnerCountriesRoute
+  '/_authenticated/owner/gifts': typeof AuthenticatedOwnerGiftsRoute
+  '/_authenticated/owner/hosts': typeof AuthenticatedOwnerHostsRoute
+  '/_authenticated/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
+  '/_authenticated/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/_authenticated/owner/security': typeof AuthenticatedOwnerSecurityRoute
+  '/_authenticated/owner/settings': typeof AuthenticatedOwnerSettingsRoute
+  '/_authenticated/owner/staff': typeof AuthenticatedOwnerStaffRoute
+  '/_authenticated/owner/support': typeof AuthenticatedOwnerSupportRoute
+  '/_authenticated/owner/transactions': typeof AuthenticatedOwnerTransactionsRoute
   '/_authenticated/owner/users': typeof AuthenticatedOwnerUsersRoute
   '/_authenticated/owner/': typeof AuthenticatedOwnerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/panel' | '/owner' | '/owner/users' | '/owner/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/panel'
+    | '/owner'
+    | '/owner/agencies'
+    | '/owner/analytics'
+    | '/owner/announcements'
+    | '/owner/audit'
+    | '/owner/bans'
+    | '/owner/coins'
+    | '/owner/countries'
+    | '/owner/gifts'
+    | '/owner/hosts'
+    | '/owner/payouts'
+    | '/owner/rooms'
+    | '/owner/security'
+    | '/owner/settings'
+    | '/owner/staff'
+    | '/owner/support'
+    | '/owner/transactions'
+    | '/owner/users'
+    | '/owner/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/panel' | '/owner/users' | '/owner'
+  to:
+    | '/'
+    | '/auth'
+    | '/panel'
+    | '/owner/agencies'
+    | '/owner/analytics'
+    | '/owner/announcements'
+    | '/owner/audit'
+    | '/owner/bans'
+    | '/owner/coins'
+    | '/owner/countries'
+    | '/owner/gifts'
+    | '/owner/hosts'
+    | '/owner/payouts'
+    | '/owner/rooms'
+    | '/owner/security'
+    | '/owner/settings'
+    | '/owner/staff'
+    | '/owner/support'
+    | '/owner/transactions'
+    | '/owner/users'
+    | '/owner'
   id:
     | '__root__'
     | '/'
@@ -89,6 +285,22 @@ export interface FileRouteTypes {
     | '/auth'
     | '/panel'
     | '/_authenticated/owner'
+    | '/_authenticated/owner/agencies'
+    | '/_authenticated/owner/analytics'
+    | '/_authenticated/owner/announcements'
+    | '/_authenticated/owner/audit'
+    | '/_authenticated/owner/bans'
+    | '/_authenticated/owner/coins'
+    | '/_authenticated/owner/countries'
+    | '/_authenticated/owner/gifts'
+    | '/_authenticated/owner/hosts'
+    | '/_authenticated/owner/payouts'
+    | '/_authenticated/owner/rooms'
+    | '/_authenticated/owner/security'
+    | '/_authenticated/owner/settings'
+    | '/_authenticated/owner/staff'
+    | '/_authenticated/owner/support'
+    | '/_authenticated/owner/transactions'
     | '/_authenticated/owner/users'
     | '/_authenticated/owner/'
   fileRoutesById: FileRoutesById
@@ -151,15 +363,159 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOwnerUsersRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
+    '/_authenticated/owner/transactions': {
+      id: '/_authenticated/owner/transactions'
+      path: '/transactions'
+      fullPath: '/owner/transactions'
+      preLoaderRoute: typeof AuthenticatedOwnerTransactionsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/support': {
+      id: '/_authenticated/owner/support'
+      path: '/support'
+      fullPath: '/owner/support'
+      preLoaderRoute: typeof AuthenticatedOwnerSupportRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/staff': {
+      id: '/_authenticated/owner/staff'
+      path: '/staff'
+      fullPath: '/owner/staff'
+      preLoaderRoute: typeof AuthenticatedOwnerStaffRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/settings': {
+      id: '/_authenticated/owner/settings'
+      path: '/settings'
+      fullPath: '/owner/settings'
+      preLoaderRoute: typeof AuthenticatedOwnerSettingsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/security': {
+      id: '/_authenticated/owner/security'
+      path: '/security'
+      fullPath: '/owner/security'
+      preLoaderRoute: typeof AuthenticatedOwnerSecurityRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/rooms': {
+      id: '/_authenticated/owner/rooms'
+      path: '/rooms'
+      fullPath: '/owner/rooms'
+      preLoaderRoute: typeof AuthenticatedOwnerRoomsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/payouts': {
+      id: '/_authenticated/owner/payouts'
+      path: '/payouts'
+      fullPath: '/owner/payouts'
+      preLoaderRoute: typeof AuthenticatedOwnerPayoutsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/hosts': {
+      id: '/_authenticated/owner/hosts'
+      path: '/hosts'
+      fullPath: '/owner/hosts'
+      preLoaderRoute: typeof AuthenticatedOwnerHostsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/gifts': {
+      id: '/_authenticated/owner/gifts'
+      path: '/gifts'
+      fullPath: '/owner/gifts'
+      preLoaderRoute: typeof AuthenticatedOwnerGiftsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/countries': {
+      id: '/_authenticated/owner/countries'
+      path: '/countries'
+      fullPath: '/owner/countries'
+      preLoaderRoute: typeof AuthenticatedOwnerCountriesRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/coins': {
+      id: '/_authenticated/owner/coins'
+      path: '/coins'
+      fullPath: '/owner/coins'
+      preLoaderRoute: typeof AuthenticatedOwnerCoinsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/bans': {
+      id: '/_authenticated/owner/bans'
+      path: '/bans'
+      fullPath: '/owner/bans'
+      preLoaderRoute: typeof AuthenticatedOwnerBansRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/audit': {
+      id: '/_authenticated/owner/audit'
+      path: '/audit'
+      fullPath: '/owner/audit'
+      preLoaderRoute: typeof AuthenticatedOwnerAuditRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/announcements': {
+      id: '/_authenticated/owner/announcements'
+      path: '/announcements'
+      fullPath: '/owner/announcements'
+      preLoaderRoute: typeof AuthenticatedOwnerAnnouncementsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/analytics': {
+      id: '/_authenticated/owner/analytics'
+      path: '/analytics'
+      fullPath: '/owner/analytics'
+      preLoaderRoute: typeof AuthenticatedOwnerAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/agencies': {
+      id: '/_authenticated/owner/agencies'
+      path: '/agencies'
+      fullPath: '/owner/agencies'
+      preLoaderRoute: typeof AuthenticatedOwnerAgenciesRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
   }
 }
 
 interface AuthenticatedOwnerRouteChildren {
+  AuthenticatedOwnerAgenciesRoute: typeof AuthenticatedOwnerAgenciesRoute
+  AuthenticatedOwnerAnalyticsRoute: typeof AuthenticatedOwnerAnalyticsRoute
+  AuthenticatedOwnerAnnouncementsRoute: typeof AuthenticatedOwnerAnnouncementsRoute
+  AuthenticatedOwnerAuditRoute: typeof AuthenticatedOwnerAuditRoute
+  AuthenticatedOwnerBansRoute: typeof AuthenticatedOwnerBansRoute
+  AuthenticatedOwnerCoinsRoute: typeof AuthenticatedOwnerCoinsRoute
+  AuthenticatedOwnerCountriesRoute: typeof AuthenticatedOwnerCountriesRoute
+  AuthenticatedOwnerGiftsRoute: typeof AuthenticatedOwnerGiftsRoute
+  AuthenticatedOwnerHostsRoute: typeof AuthenticatedOwnerHostsRoute
+  AuthenticatedOwnerPayoutsRoute: typeof AuthenticatedOwnerPayoutsRoute
+  AuthenticatedOwnerRoomsRoute: typeof AuthenticatedOwnerRoomsRoute
+  AuthenticatedOwnerSecurityRoute: typeof AuthenticatedOwnerSecurityRoute
+  AuthenticatedOwnerSettingsRoute: typeof AuthenticatedOwnerSettingsRoute
+  AuthenticatedOwnerStaffRoute: typeof AuthenticatedOwnerStaffRoute
+  AuthenticatedOwnerSupportRoute: typeof AuthenticatedOwnerSupportRoute
+  AuthenticatedOwnerTransactionsRoute: typeof AuthenticatedOwnerTransactionsRoute
   AuthenticatedOwnerUsersRoute: typeof AuthenticatedOwnerUsersRoute
   AuthenticatedOwnerIndexRoute: typeof AuthenticatedOwnerIndexRoute
 }
 
 const AuthenticatedOwnerRouteChildren: AuthenticatedOwnerRouteChildren = {
+  AuthenticatedOwnerAgenciesRoute: AuthenticatedOwnerAgenciesRoute,
+  AuthenticatedOwnerAnalyticsRoute: AuthenticatedOwnerAnalyticsRoute,
+  AuthenticatedOwnerAnnouncementsRoute: AuthenticatedOwnerAnnouncementsRoute,
+  AuthenticatedOwnerAuditRoute: AuthenticatedOwnerAuditRoute,
+  AuthenticatedOwnerBansRoute: AuthenticatedOwnerBansRoute,
+  AuthenticatedOwnerCoinsRoute: AuthenticatedOwnerCoinsRoute,
+  AuthenticatedOwnerCountriesRoute: AuthenticatedOwnerCountriesRoute,
+  AuthenticatedOwnerGiftsRoute: AuthenticatedOwnerGiftsRoute,
+  AuthenticatedOwnerHostsRoute: AuthenticatedOwnerHostsRoute,
+  AuthenticatedOwnerPayoutsRoute: AuthenticatedOwnerPayoutsRoute,
+  AuthenticatedOwnerRoomsRoute: AuthenticatedOwnerRoomsRoute,
+  AuthenticatedOwnerSecurityRoute: AuthenticatedOwnerSecurityRoute,
+  AuthenticatedOwnerSettingsRoute: AuthenticatedOwnerSettingsRoute,
+  AuthenticatedOwnerStaffRoute: AuthenticatedOwnerStaffRoute,
+  AuthenticatedOwnerSupportRoute: AuthenticatedOwnerSupportRoute,
+  AuthenticatedOwnerTransactionsRoute: AuthenticatedOwnerTransactionsRoute,
   AuthenticatedOwnerUsersRoute: AuthenticatedOwnerUsersRoute,
   AuthenticatedOwnerIndexRoute: AuthenticatedOwnerIndexRoute,
 }
