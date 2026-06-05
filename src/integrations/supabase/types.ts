@@ -182,6 +182,66 @@ export type Database = {
         }
         Relationships: []
       }
+      device_bans: {
+        Row: {
+          ban_type: string
+          banned_by: string | null
+          created_at: string
+          device_fingerprint: string | null
+          expires_at: string | null
+          id: string
+          ip_address: string | null
+          is_active: boolean
+          reason: string | null
+        }
+        Insert: {
+          ban_type?: string
+          banned_by?: string | null
+          created_at?: string
+          device_fingerprint?: string | null
+          expires_at?: string | null
+          id?: string
+          ip_address?: string | null
+          is_active?: boolean
+          reason?: string | null
+        }
+        Update: {
+          ban_type?: string
+          banned_by?: string | null
+          created_at?: string
+          device_fingerprint?: string | null
+          expires_at?: string | null
+          id?: string
+          ip_address?: string | null
+          is_active?: boolean
+          reason?: string | null
+        }
+        Relationships: []
+      }
+      feature_flags: {
+        Row: {
+          description: string | null
+          enabled: boolean
+          key: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          description?: string | null
+          enabled?: boolean
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          description?: string | null
+          enabled?: boolean
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       gifts: {
         Row: {
           category: string | null
@@ -212,6 +272,45 @@ export type Database = {
           image_url?: string | null
           is_active?: boolean
           name?: string
+        }
+        Relationships: []
+      }
+      hidden_identities: {
+        Row: {
+          alias_avatar_url: string | null
+          alias_name: string | null
+          created_at: string
+          created_by: string | null
+          hide_id: string
+          id: string
+          is_active: boolean
+          notes: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          alias_avatar_url?: string | null
+          alias_name?: string | null
+          created_at?: string
+          created_by?: string | null
+          hide_id: string
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          alias_avatar_url?: string | null
+          alias_name?: string | null
+          created_at?: string
+          created_by?: string | null
+          hide_id?: string
+          id?: string
+          is_active?: boolean
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -259,6 +358,66 @@ export type Database = {
           },
         ]
       }
+      impersonation_sessions: {
+        Row: {
+          actor_id: string
+          ended_at: string | null
+          id: string
+          is_active: boolean
+          reason: string | null
+          started_at: string
+          target_user_id: string
+        }
+        Insert: {
+          actor_id: string
+          ended_at?: string | null
+          id?: string
+          is_active?: boolean
+          reason?: string | null
+          started_at?: string
+          target_user_id: string
+        }
+        Update: {
+          actor_id?: string
+          ended_at?: string | null
+          id?: string
+          is_active?: boolean
+          reason?: string | null
+          started_at?: string
+          target_user_id?: string
+        }
+        Relationships: []
+      }
+      invisible_visits: {
+        Row: {
+          actor_id: string
+          entered_at: string
+          id: string
+          left_at: string | null
+          notes: string | null
+          room_id: string | null
+          target_user_id: string | null
+        }
+        Insert: {
+          actor_id: string
+          entered_at?: string
+          id?: string
+          left_at?: string | null
+          notes?: string | null
+          room_id?: string | null
+          target_user_id?: string | null
+        }
+        Update: {
+          actor_id?: string
+          entered_at?: string
+          id?: string
+          left_at?: string | null
+          notes?: string | null
+          room_id?: string | null
+          target_user_id?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -266,6 +425,8 @@ export type Database = {
           display_name: string | null
           email: string | null
           id: string
+          is_official: boolean
+          stealth_mode: boolean
         }
         Insert: {
           avatar_url?: string | null
@@ -273,6 +434,8 @@ export type Database = {
           display_name?: string | null
           email?: string | null
           id: string
+          is_official?: boolean
+          stealth_mode?: boolean
         }
         Update: {
           avatar_url?: string | null
@@ -280,6 +443,8 @@ export type Database = {
           display_name?: string | null
           email?: string | null
           id?: string
+          is_official?: boolean
+          stealth_mode?: boolean
         }
         Relationships: []
       }
@@ -464,6 +629,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_owner_like: { Args: { _uid: string }; Returns: boolean }
       is_staff: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {

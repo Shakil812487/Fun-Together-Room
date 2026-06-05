@@ -2,7 +2,7 @@ import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
 import {
   LayoutDashboard, Users, Crown, Building2, Coins, ShieldCheck, LogOut, Home,
   Mic2, Gift, Receipt, Megaphone, Ban, ScrollText, LifeBuoy, BarChart3, Settings,
-  Globe2, UserCog, Wallet,
+  Globe2, UserCog, Wallet, EyeOff, Smartphone, Ghost, ToggleLeft,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -59,6 +59,15 @@ const groups: { label: string; items: Item[] }[] = [
     items: [
       { title: "Announcements", url: "/owner/announcements", icon: Megaphone },
       { title: "Support Tickets", url: "/owner/support", icon: LifeBuoy },
+    ],
+  },
+  {
+    label: "Owner Tools 👑",
+    items: [
+      { title: "Hidden IDs", url: "/owner/hidden-ids", icon: EyeOff },
+      { title: "Device Bans", url: "/owner/devices", icon: Smartphone },
+      { title: "Stealth Login", url: "/owner/impersonate", icon: Ghost },
+      { title: "Feature Flags", url: "/owner/flags", icon: ToggleLeft },
     ],
   },
   {
