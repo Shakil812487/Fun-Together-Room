@@ -23,8 +23,12 @@ import { Route as AuthenticatedOwnerSettingsRouteImport } from './routes/_authen
 import { Route as AuthenticatedOwnerSecurityRouteImport } from './routes/_authenticated/owner.security'
 import { Route as AuthenticatedOwnerRoomsRouteImport } from './routes/_authenticated/owner.rooms'
 import { Route as AuthenticatedOwnerPayoutsRouteImport } from './routes/_authenticated/owner.payouts'
+import { Route as AuthenticatedOwnerImpersonateRouteImport } from './routes/_authenticated/owner.impersonate'
 import { Route as AuthenticatedOwnerHostsRouteImport } from './routes/_authenticated/owner.hosts'
+import { Route as AuthenticatedOwnerHiddenIdsRouteImport } from './routes/_authenticated/owner.hidden-ids'
 import { Route as AuthenticatedOwnerGiftsRouteImport } from './routes/_authenticated/owner.gifts'
+import { Route as AuthenticatedOwnerFlagsRouteImport } from './routes/_authenticated/owner.flags'
+import { Route as AuthenticatedOwnerDevicesRouteImport } from './routes/_authenticated/owner.devices'
 import { Route as AuthenticatedOwnerCountriesRouteImport } from './routes/_authenticated/owner.countries'
 import { Route as AuthenticatedOwnerCoinsRouteImport } from './routes/_authenticated/owner.coins'
 import { Route as AuthenticatedOwnerBansRouteImport } from './routes/_authenticated/owner.bans'
@@ -107,16 +111,39 @@ const AuthenticatedOwnerPayoutsRoute =
     path: '/payouts',
     getParentRoute: () => AuthenticatedOwnerRoute,
   } as any)
+const AuthenticatedOwnerImpersonateRoute =
+  AuthenticatedOwnerImpersonateRouteImport.update({
+    id: '/impersonate',
+    path: '/impersonate',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
 const AuthenticatedOwnerHostsRoute = AuthenticatedOwnerHostsRouteImport.update({
   id: '/hosts',
   path: '/hosts',
   getParentRoute: () => AuthenticatedOwnerRoute,
 } as any)
+const AuthenticatedOwnerHiddenIdsRoute =
+  AuthenticatedOwnerHiddenIdsRouteImport.update({
+    id: '/hidden-ids',
+    path: '/hidden-ids',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
 const AuthenticatedOwnerGiftsRoute = AuthenticatedOwnerGiftsRouteImport.update({
   id: '/gifts',
   path: '/gifts',
   getParentRoute: () => AuthenticatedOwnerRoute,
 } as any)
+const AuthenticatedOwnerFlagsRoute = AuthenticatedOwnerFlagsRouteImport.update({
+  id: '/flags',
+  path: '/flags',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
+const AuthenticatedOwnerDevicesRoute =
+  AuthenticatedOwnerDevicesRouteImport.update({
+    id: '/devices',
+    path: '/devices',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
 const AuthenticatedOwnerCountriesRoute =
   AuthenticatedOwnerCountriesRouteImport.update({
     id: '/countries',
@@ -169,8 +196,12 @@ export interface FileRoutesByFullPath {
   '/owner/bans': typeof AuthenticatedOwnerBansRoute
   '/owner/coins': typeof AuthenticatedOwnerCoinsRoute
   '/owner/countries': typeof AuthenticatedOwnerCountriesRoute
+  '/owner/devices': typeof AuthenticatedOwnerDevicesRoute
+  '/owner/flags': typeof AuthenticatedOwnerFlagsRoute
   '/owner/gifts': typeof AuthenticatedOwnerGiftsRoute
+  '/owner/hidden-ids': typeof AuthenticatedOwnerHiddenIdsRoute
   '/owner/hosts': typeof AuthenticatedOwnerHostsRoute
+  '/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
   '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
@@ -192,8 +223,12 @@ export interface FileRoutesByTo {
   '/owner/bans': typeof AuthenticatedOwnerBansRoute
   '/owner/coins': typeof AuthenticatedOwnerCoinsRoute
   '/owner/countries': typeof AuthenticatedOwnerCountriesRoute
+  '/owner/devices': typeof AuthenticatedOwnerDevicesRoute
+  '/owner/flags': typeof AuthenticatedOwnerFlagsRoute
   '/owner/gifts': typeof AuthenticatedOwnerGiftsRoute
+  '/owner/hidden-ids': typeof AuthenticatedOwnerHiddenIdsRoute
   '/owner/hosts': typeof AuthenticatedOwnerHostsRoute
+  '/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
   '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
@@ -218,8 +253,12 @@ export interface FileRoutesById {
   '/_authenticated/owner/bans': typeof AuthenticatedOwnerBansRoute
   '/_authenticated/owner/coins': typeof AuthenticatedOwnerCoinsRoute
   '/_authenticated/owner/countries': typeof AuthenticatedOwnerCountriesRoute
+  '/_authenticated/owner/devices': typeof AuthenticatedOwnerDevicesRoute
+  '/_authenticated/owner/flags': typeof AuthenticatedOwnerFlagsRoute
   '/_authenticated/owner/gifts': typeof AuthenticatedOwnerGiftsRoute
+  '/_authenticated/owner/hidden-ids': typeof AuthenticatedOwnerHiddenIdsRoute
   '/_authenticated/owner/hosts': typeof AuthenticatedOwnerHostsRoute
+  '/_authenticated/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
   '/_authenticated/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/_authenticated/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
   '/_authenticated/owner/security': typeof AuthenticatedOwnerSecurityRoute
@@ -244,8 +283,12 @@ export interface FileRouteTypes {
     | '/owner/bans'
     | '/owner/coins'
     | '/owner/countries'
+    | '/owner/devices'
+    | '/owner/flags'
     | '/owner/gifts'
+    | '/owner/hidden-ids'
     | '/owner/hosts'
+    | '/owner/impersonate'
     | '/owner/payouts'
     | '/owner/rooms'
     | '/owner/security'
@@ -267,8 +310,12 @@ export interface FileRouteTypes {
     | '/owner/bans'
     | '/owner/coins'
     | '/owner/countries'
+    | '/owner/devices'
+    | '/owner/flags'
     | '/owner/gifts'
+    | '/owner/hidden-ids'
     | '/owner/hosts'
+    | '/owner/impersonate'
     | '/owner/payouts'
     | '/owner/rooms'
     | '/owner/security'
@@ -292,8 +339,12 @@ export interface FileRouteTypes {
     | '/_authenticated/owner/bans'
     | '/_authenticated/owner/coins'
     | '/_authenticated/owner/countries'
+    | '/_authenticated/owner/devices'
+    | '/_authenticated/owner/flags'
     | '/_authenticated/owner/gifts'
+    | '/_authenticated/owner/hidden-ids'
     | '/_authenticated/owner/hosts'
+    | '/_authenticated/owner/impersonate'
     | '/_authenticated/owner/payouts'
     | '/_authenticated/owner/rooms'
     | '/_authenticated/owner/security'
@@ -412,6 +463,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOwnerPayoutsRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
+    '/_authenticated/owner/impersonate': {
+      id: '/_authenticated/owner/impersonate'
+      path: '/impersonate'
+      fullPath: '/owner/impersonate'
+      preLoaderRoute: typeof AuthenticatedOwnerImpersonateRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
     '/_authenticated/owner/hosts': {
       id: '/_authenticated/owner/hosts'
       path: '/hosts'
@@ -419,11 +477,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOwnerHostsRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
+    '/_authenticated/owner/hidden-ids': {
+      id: '/_authenticated/owner/hidden-ids'
+      path: '/hidden-ids'
+      fullPath: '/owner/hidden-ids'
+      preLoaderRoute: typeof AuthenticatedOwnerHiddenIdsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
     '/_authenticated/owner/gifts': {
       id: '/_authenticated/owner/gifts'
       path: '/gifts'
       fullPath: '/owner/gifts'
       preLoaderRoute: typeof AuthenticatedOwnerGiftsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/flags': {
+      id: '/_authenticated/owner/flags'
+      path: '/flags'
+      fullPath: '/owner/flags'
+      preLoaderRoute: typeof AuthenticatedOwnerFlagsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/devices': {
+      id: '/_authenticated/owner/devices'
+      path: '/devices'
+      fullPath: '/owner/devices'
+      preLoaderRoute: typeof AuthenticatedOwnerDevicesRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
     '/_authenticated/owner/countries': {
@@ -486,8 +565,12 @@ interface AuthenticatedOwnerRouteChildren {
   AuthenticatedOwnerBansRoute: typeof AuthenticatedOwnerBansRoute
   AuthenticatedOwnerCoinsRoute: typeof AuthenticatedOwnerCoinsRoute
   AuthenticatedOwnerCountriesRoute: typeof AuthenticatedOwnerCountriesRoute
+  AuthenticatedOwnerDevicesRoute: typeof AuthenticatedOwnerDevicesRoute
+  AuthenticatedOwnerFlagsRoute: typeof AuthenticatedOwnerFlagsRoute
   AuthenticatedOwnerGiftsRoute: typeof AuthenticatedOwnerGiftsRoute
+  AuthenticatedOwnerHiddenIdsRoute: typeof AuthenticatedOwnerHiddenIdsRoute
   AuthenticatedOwnerHostsRoute: typeof AuthenticatedOwnerHostsRoute
+  AuthenticatedOwnerImpersonateRoute: typeof AuthenticatedOwnerImpersonateRoute
   AuthenticatedOwnerPayoutsRoute: typeof AuthenticatedOwnerPayoutsRoute
   AuthenticatedOwnerRoomsRoute: typeof AuthenticatedOwnerRoomsRoute
   AuthenticatedOwnerSecurityRoute: typeof AuthenticatedOwnerSecurityRoute
@@ -507,8 +590,12 @@ const AuthenticatedOwnerRouteChildren: AuthenticatedOwnerRouteChildren = {
   AuthenticatedOwnerBansRoute: AuthenticatedOwnerBansRoute,
   AuthenticatedOwnerCoinsRoute: AuthenticatedOwnerCoinsRoute,
   AuthenticatedOwnerCountriesRoute: AuthenticatedOwnerCountriesRoute,
+  AuthenticatedOwnerDevicesRoute: AuthenticatedOwnerDevicesRoute,
+  AuthenticatedOwnerFlagsRoute: AuthenticatedOwnerFlagsRoute,
   AuthenticatedOwnerGiftsRoute: AuthenticatedOwnerGiftsRoute,
+  AuthenticatedOwnerHiddenIdsRoute: AuthenticatedOwnerHiddenIdsRoute,
   AuthenticatedOwnerHostsRoute: AuthenticatedOwnerHostsRoute,
+  AuthenticatedOwnerImpersonateRoute: AuthenticatedOwnerImpersonateRoute,
   AuthenticatedOwnerPayoutsRoute: AuthenticatedOwnerPayoutsRoute,
   AuthenticatedOwnerRoomsRoute: AuthenticatedOwnerRoomsRoute,
   AuthenticatedOwnerSecurityRoute: AuthenticatedOwnerSecurityRoute,
