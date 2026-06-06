@@ -1,11 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
   X, Plus, ChevronRight, Coins, Flame,
 } from "lucide-react";
 import seatSkin from "@/assets/seat-skin.png";
+
+// ============ Event cards (rotate one after another) ============
+const EVENT_CARDS = [
+  { id: "lucky",   emoji: "🎁", title: "Lucky Draw",      sub: "Win epic gifts every hour",   meta: "23:59", grad: "from-fuchsia-600/30 via-purple-700/30 to-amber-500/20", border: "border-fuchsia-300/30", metaColor: "text-amber-200" },
+  { id: "race",    emoji: "🏆", title: "Top Gifter Race", sub: "Climb the weekly leaderboard", meta: "2d 4h", grad: "from-amber-500/30 via-orange-600/30 to-rose-500/20",    border: "border-amber-300/30",  metaColor: "text-amber-100" },
+  { id: "777",     emoji: "🎰", title: "Lucky 777",       sub: "Super Win up to 100,000",     meta: "LIVE",  grad: "from-rose-600/30 via-red-700/30 to-amber-500/20",       border: "border-rose-300/30",   metaColor: "text-rose-200" },
+  { id: "daily",   emoji: "💎", title: "Daily Bonus",     sub: "Claim free gems every 24h",    meta: "Free", grad: "from-cyan-500/30 via-sky-700/30 to-fuchsia-500/20",    border: "border-cyan-300/30",   metaColor: "text-cyan-200" },
+  { id: "agency",  emoji: "👑", title: "Agency Battle",   sub: "Crown the strongest squad",   meta: "S04",   grad: "from-violet-600/30 via-indigo-700/30 to-fuchsia-500/20", border: "border-violet-300/30", metaColor: "text-violet-200" },
+];
 
 export const Route = createFileRoute("/")({
   component: VoiceRoom,
@@ -229,15 +238,9 @@ function VoiceRoom() {
           })}
         </div>
 
-        {/* Event section (moved from right side) */}
-        <div className="mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600/30 via-purple-700/30 to-amber-500/20 border border-fuchsia-300/30 px-3 py-2 backdrop-blur-md">
-          <div className="text-2xl">🎁</div>
-          <div className="flex-1 leading-tight">
-            <div className="text-[12px] font-bold text-white">Lucky Draw</div>
-            <div className="text-[10px] text-white/70">Win epic gifts every hour</div>
-          </div>
-          <div className="rounded-full bg-black/40 border border-amber-200/40 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-200">23:59</div>
-        </div>
+        {/* Event section — auto rotating cards (one after another) */}
+        <EventCarousel />
+
 
         {/* Entry effect banner (animated) */}
         <div className="mt-4 relative overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
@@ -346,40 +349,38 @@ function SeatSlot({
             fill="currentColor"
           />
         )}
-        {isSuper && (
+        {isSuper && !seat.user && (
           <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 px-1.5 py-[1px] text-[8px] font-bold text-white border border-fuchsia-200/60 shadow">
             ★
           </span>
         )}
-        {speaking && (
-          <>
-            <span className="absolute inset-0 rounded-full bg-emerald-400/30 animate-ping" />
-            <span className="absolute -inset-1 rounded-full ring-2 ring-emerald-400/70" />
-          </>
+        {speaking && !seat.user && (
+          <span className="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping" />
         )}
-        {selected && (
+        {selected && !seat.user && (
           <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
         )}
-        <img
-          src={seatSkin}
-          alt=""
-          loading="lazy"
-          width={1024}
-          height={1024}
-          className={`relative ${dim} object-contain drop-shadow-[0_4px_14px_oklch(0.7_0.18_85/0.5)] transition-transform group-hover:scale-105`}
-        />
-        {seat.user && (
+        {!seat.user ? (
+          <img
+            src={seatSkin}
+            alt=""
+            loading="lazy"
+            width={1024}
+            height={1024}
+            className={`relative ${dim} object-contain drop-shadow-[0_4px_14px_oklch(0.7_0.18_85/0.5)] transition-transform group-hover:scale-105`}
+          />
+        ) : (
           <div
-            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${avatarDim} rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-[10px] font-bold text-white shadow-md`}
+            className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}
           >
-            {seat.user.name[0]}
+            <span className={size === "sm" ? "text-[14px]" : "text-[18px]"}>{seat.user.name[0]}</span>
           </div>
         )}
         {seat.user && (
           <div
             className={`absolute -bottom-0 -right-0 grid ${
               size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
-            } place-items-center rounded-full border border-black/50 ${
+            } place-items-center rounded-full ${
               seat.user.muted ? "bg-muted" : "bg-emerald-500"
             }`}
           >
@@ -387,6 +388,7 @@ function SeatSlot({
           </div>
         )}
       </button>
+
 
       <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
         {seat.user ? (
@@ -407,6 +409,42 @@ function IconBtn({ children }: { children: React.ReactNode }) {
     <button className="grid h-9 w-9 place-items-center rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-white/90">
       {children}
     </button>
+  );
+}
+
+// ============ Auto-rotating event carousel ============
+function EventCarousel() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((p) => (p + 1) % EVENT_CARDS.length), 3500);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="mt-4 relative h-[52px] overflow-hidden">
+      {EVENT_CARDS.map((c, idx) => {
+        const active = idx === i;
+        return (
+          <div
+            key={c.id}
+            className={`absolute inset-0 flex items-center gap-2 rounded-2xl bg-gradient-to-r ${c.grad} border ${c.border} px-3 py-2 backdrop-blur-md transition-all duration-700 ease-out ${
+              active ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+            }`}
+          >
+            <div className="text-2xl">{c.emoji}</div>
+            <div className="flex-1 leading-tight min-w-0">
+              <div className="text-[12px] font-bold text-white truncate">{c.title}</div>
+              <div className="text-[10px] text-white/70 truncate">{c.sub}</div>
+            </div>
+            <div className={`rounded-full bg-black/40 border border-white/20 px-2 py-0.5 text-[10px] font-mono font-bold ${c.metaColor}`}>{c.meta}</div>
+          </div>
+        );
+      })}
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex gap-1">
+        {EVENT_CARDS.map((_, idx) => (
+          <span key={idx} className={`h-1 rounded-full transition-all ${idx === i ? "w-3 bg-amber-300" : "w-1 bg-white/30"}`} />
+        ))}
+      </div>
+    </div>
   );
 }
 
