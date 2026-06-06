@@ -1,11 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
   X, Plus, ChevronRight, Coins, Flame,
 } from "lucide-react";
 import seatSkin from "@/assets/seat-skin.png";
+
+// ============ Event cards (rotate one after another) ============
+const EVENT_CARDS = [
+  { id: "lucky",   emoji: "🎁", title: "Lucky Draw",      sub: "Win epic gifts every hour",   meta: "23:59", grad: "from-fuchsia-600/30 via-purple-700/30 to-amber-500/20", border: "border-fuchsia-300/30", metaColor: "text-amber-200" },
+  { id: "race",    emoji: "🏆", title: "Top Gifter Race", sub: "Climb the weekly leaderboard", meta: "2d 4h", grad: "from-amber-500/30 via-orange-600/30 to-rose-500/20",    border: "border-amber-300/30",  metaColor: "text-amber-100" },
+  { id: "777",     emoji: "🎰", title: "Lucky 777",       sub: "Super Win up to 100,000",     meta: "LIVE",  grad: "from-rose-600/30 via-red-700/30 to-amber-500/20",       border: "border-rose-300/30",   metaColor: "text-rose-200" },
+  { id: "daily",   emoji: "💎", title: "Daily Bonus",     sub: "Claim free gems every 24h",    meta: "Free", grad: "from-cyan-500/30 via-sky-700/30 to-fuchsia-500/20",    border: "border-cyan-300/30",   metaColor: "text-cyan-200" },
+  { id: "agency",  emoji: "👑", title: "Agency Battle",   sub: "Crown the strongest squad",   meta: "S04",   grad: "from-violet-600/30 via-indigo-700/30 to-fuchsia-500/20", border: "border-violet-300/30", metaColor: "text-violet-200" },
+];
 
 export const Route = createFileRoute("/")({
   component: VoiceRoom,
