@@ -263,18 +263,7 @@ function VoiceRoom() {
         </div>
       </div>
 
-      {/* Floating side promos */}
-      <div className="absolute right-2 top-[230px] w-[64px] space-y-2">
-        <div className="rounded-xl bg-gradient-to-b from-amber-500 to-amber-800 border border-amber-300 p-1.5 text-center shadow-gold">
-          <div className="text-[8px] font-black leading-tight text-white">Permanent gift<br/>Medal discount</div>
-          <div className="mt-0.5 text-[10px] font-black text-amber-100">75% off</div>
-        </div>
-        <div className="relative rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-900 border border-fuchsia-300/50 p-2 grid place-items-center shadow-pink">
-          <div className="text-2xl">🎁</div>
-          <div className="mt-0.5 text-[9px] font-bold text-white">Lucky Draw</div>
-          <div className="text-[8px] font-mono text-amber-200">23:59</div>
-        </div>
-      </div>
+      {/* (floating right-side promos removed — moved below seats) */}
 
       {/* Bottom dock */}
       <nav className="fixed inset-x-0 bottom-0 z-30 bg-black/60 backdrop-blur-xl border-t border-white/10">
