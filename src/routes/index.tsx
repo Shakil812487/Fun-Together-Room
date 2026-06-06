@@ -203,7 +203,7 @@ function VoiceRoom() {
               <SeatSlot
                 key={n}
                 seat={seat}
-                size={n === 0 ? "lg" : "md"}
+                size="sm"
                 selected={selectedSeat === n}
                 onSelect={() => setSelectedSeat(n)}
                 onGift={() => openGiftFor(n)}
@@ -227,6 +227,16 @@ function VoiceRoom() {
               />
             );
           })}
+        </div>
+
+        {/* Event section (moved from right side) */}
+        <div className="mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600/30 via-purple-700/30 to-amber-500/20 border border-fuchsia-300/30 px-3 py-2 backdrop-blur-md">
+          <div className="text-2xl">🎁</div>
+          <div className="flex-1 leading-tight">
+            <div className="text-[12px] font-bold text-white">Lucky Draw</div>
+            <div className="text-[10px] text-white/70">Win epic gifts every hour</div>
+          </div>
+          <div className="rounded-full bg-black/40 border border-amber-200/40 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-200">23:59</div>
         </div>
 
         {/* Entry effect banner (animated) */}
@@ -253,18 +263,7 @@ function VoiceRoom() {
         </div>
       </div>
 
-      {/* Floating side promos */}
-      <div className="absolute right-2 top-[230px] w-[64px] space-y-2">
-        <div className="rounded-xl bg-gradient-to-b from-amber-500 to-amber-800 border border-amber-300 p-1.5 text-center shadow-gold">
-          <div className="text-[8px] font-black leading-tight text-white">Permanent gift<br/>Medal discount</div>
-          <div className="mt-0.5 text-[10px] font-black text-amber-100">75% off</div>
-        </div>
-        <div className="relative rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-900 border border-fuchsia-300/50 p-2 grid place-items-center shadow-pink">
-          <div className="text-2xl">🎁</div>
-          <div className="mt-0.5 text-[9px] font-bold text-white">Lucky Draw</div>
-          <div className="text-[8px] font-mono text-amber-200">23:59</div>
-        </div>
-      </div>
+      {/* (floating right-side promos removed — moved below seats) */}
 
       {/* Bottom dock */}
       <nav className="fixed inset-x-0 bottom-0 z-30 bg-black/60 backdrop-blur-xl border-t border-white/10">
@@ -371,7 +370,7 @@ function SeatSlot({
         />
         {seat.user && (
           <div
-            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${avatarDim} rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-amber-200 grid place-items-center text-[10px] font-bold text-white shadow-md`}
+            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${avatarDim} rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-[10px] font-bold text-white shadow-md`}
           >
             {seat.user.name[0]}
           </div>
