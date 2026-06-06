@@ -381,10 +381,7 @@ function SeatSlot({
 
       <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
         {seat.user ? (
-          <>
-            <span className={`rounded bg-fuchsia-500/40 ${size === "sm" ? "px-0.5 text-[7px]" : "px-1 text-[8px]"} font-bold border border-fuchsia-300/40`}>Lv{seat.user.level}</span>
-            <span className={`truncate ${size === "sm" ? "max-w-[40px]" : "max-w-[55px]"}`}>{seat.user.name}</span>
-          </>
+          <span className={`truncate ${size === "sm" ? "max-w-[44px]" : "max-w-[60px]"}`}>{seat.user.name}</span>
         ) : (
           <span className="text-white/70">{seat.label}</span>
         )}
