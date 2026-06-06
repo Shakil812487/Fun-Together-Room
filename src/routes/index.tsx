@@ -370,7 +370,7 @@ function SeatSlot({
         />
         {seat.user && (
           <div
-            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${avatarDim} rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 border-2 border-amber-200 grid place-items-center text-[10px] font-bold text-white shadow-md`}
+            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${avatarDim} rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-[10px] font-bold text-white shadow-md`}
           >
             {seat.user.name[0]}
           </div>
