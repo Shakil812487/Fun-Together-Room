@@ -343,17 +343,6 @@ function SeatSlot({
   return (
     <div className="flex flex-col items-center gap-1">
       <button onClick={onSelect} className="relative group">
-        {isOwner && (
-          <Crown
-            className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 h-5 w-5 text-amber-300 drop-shadow-[0_0_6px_oklch(0.82_0.16_85)]"
-            fill="currentColor"
-          />
-        )}
-        {isSuper && !seat.user && (
-          <span className="absolute -top-2 left-1/2 -translate-x-1/2 z-20 rounded-full bg-gradient-to-r from-fuchsia-500 to-purple-600 px-1.5 py-[1px] text-[8px] font-bold text-white border border-fuchsia-200/60 shadow">
-            ★
-          </span>
-        )}
         {speaking && !seat.user && (
           <span className="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping" />
         )}
