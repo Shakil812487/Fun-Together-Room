@@ -238,15 +238,9 @@ function VoiceRoom() {
           })}
         </div>
 
-        {/* Event section (moved from right side) */}
-        <div className="mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-600/30 via-purple-700/30 to-amber-500/20 border border-fuchsia-300/30 px-3 py-2 backdrop-blur-md">
-          <div className="text-2xl">🎁</div>
-          <div className="flex-1 leading-tight">
-            <div className="text-[12px] font-bold text-white">Lucky Draw</div>
-            <div className="text-[10px] text-white/70">Win epic gifts every hour</div>
-          </div>
-          <div className="rounded-full bg-black/40 border border-amber-200/40 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-200">23:59</div>
-        </div>
+        {/* Event section — auto rotating cards (one after another) */}
+        <EventCarousel />
+
 
         {/* Entry effect banner (animated) */}
         <div className="mt-4 relative overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
