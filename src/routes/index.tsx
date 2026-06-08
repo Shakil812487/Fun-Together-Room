@@ -183,16 +183,8 @@ function VoiceRoom() {
             <span className="text-[11px] font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">803M</span>
             <ChevronRight className="h-3 w-3 text-amber-200/80" />
           </button>
-          <button className="relative flex items-center gap-1 rounded-full bg-gradient-to-r from-rose-600/40 via-orange-500/30 to-amber-500/40 border border-rose-300/40 px-2 py-0.5 backdrop-blur-md overflow-hidden">
-            <span className="grid h-4 w-4 place-items-center rounded-full bg-black/40 text-[8px] font-black text-amber-200 border border-amber-300/50">13</span>
-            <span className="text-[11px] font-black tracking-wider text-amber-100 italic">GOSSIP ZONE</span>
-            <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 animate-[shimmer_3s_linear_infinite]" />
-          </button>
           <div className="ml-auto flex items-center gap-1 rounded-full bg-black/40 border border-emerald-400/30 px-2 py-0.5 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
-              <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
+            <Wifi className="h-3 w-3 text-emerald-300" />
             <span className="text-[11px] font-bold text-emerald-300">28ms</span>
           </div>
         </div>
