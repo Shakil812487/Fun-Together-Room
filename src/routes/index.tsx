@@ -223,8 +223,10 @@ function VoiceRoom() {
           })}
         </div>
 
-        {/* Event section — auto rotating cards (one after another) */}
-        <EventCarousel />
+        {/* Event banner — square box on right side */}
+        <div className="mt-4 flex justify-end">
+          <EventCarousel />
+        </div>
 
 
         {/* Entry effect banner (animated) */}
