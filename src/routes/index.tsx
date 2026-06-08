@@ -343,14 +343,11 @@ function SeatSlot({
           <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
         )}
         {!seat.user ? (
-          <img
-            src={seatSkin}
-            alt=""
-            loading="lazy"
-            width={1024}
-            height={1024}
-            className={`relative ${dim} object-contain drop-shadow-[0_4px_14px_oklch(0.7_0.18_85/0.5)] transition-transform group-hover:scale-105`}
-          />
+          <div
+            className={`relative ${dim} rounded-full bg-gradient-to-br from-indigo-500/80 via-blue-600/80 to-indigo-800/80 grid place-items-center text-white/95 shadow-[0_4px_14px_oklch(0.4_0.15_270/0.5)] transition-transform group-hover:scale-105`}
+          >
+            <Mic className={size === "sm" ? "h-4 w-4" : "h-5 w-5"} />
+          </div>
         ) : (
           <div
             className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}
