@@ -5,7 +5,7 @@ import {
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
   X, Plus, ChevronRight, Coins, Flame,
 } from "lucide-react";
-import seatSkin from "@/assets/seat-skin.png";
+
 
 // ============ Event cards (rotate one after another) ============
 const EVENT_CARDS = [
