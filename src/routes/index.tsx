@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import {
-  Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
+  Share2, Power, Trophy, Users, Pencil, Mic, MicOff, Armchair,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
-  X, Plus, ChevronRight, Coins,
+  X, Plus, ChevronRight, Coins, Wifi,
 } from "lucide-react";
 
 
@@ -183,16 +183,8 @@ function VoiceRoom() {
             <span className="text-[11px] font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">803M</span>
             <ChevronRight className="h-3 w-3 text-amber-200/80" />
           </button>
-          <button className="relative flex items-center gap-1 rounded-full bg-gradient-to-r from-rose-600/40 via-orange-500/30 to-amber-500/40 border border-rose-300/40 px-2 py-0.5 backdrop-blur-md overflow-hidden">
-            <span className="grid h-4 w-4 place-items-center rounded-full bg-black/40 text-[8px] font-black text-amber-200 border border-amber-300/50">13</span>
-            <span className="text-[11px] font-black tracking-wider text-amber-100 italic">GOSSIP ZONE</span>
-            <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-12 animate-[shimmer_3s_linear_infinite]" />
-          </button>
           <div className="ml-auto flex items-center gap-1 rounded-full bg-black/40 border border-emerald-400/30 px-2 py-0.5 backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
-              <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
+            <Wifi className="h-3 w-3 text-emerald-300" />
             <span className="text-[11px] font-bold text-emerald-300">28ms</span>
           </div>
         </div>
@@ -231,8 +223,10 @@ function VoiceRoom() {
           })}
         </div>
 
-        {/* Event section — auto rotating cards (one after another) */}
-        <EventCarousel />
+        {/* Event banner — square box on right side */}
+        <div className="mt-4 flex justify-end">
+          <EventCarousel />
+        </div>
 
 
         {/* Entry effect banner (animated) */}
@@ -344,9 +338,19 @@ function SeatSlot({
         )}
         {!seat.user ? (
           <div
-            className={`relative ${dim} rounded-full bg-gradient-to-br from-indigo-500/80 via-blue-600/80 to-indigo-800/80 grid place-items-center text-white/95 shadow-[0_4px_14px_oklch(0.4_0.15_270/0.5)] transition-transform group-hover:scale-105`}
+            className={`relative ${dim} rounded-full grid place-items-center transition-transform group-hover:scale-105`}
+            style={{
+              background:
+                "radial-gradient(circle at 50% 45%, oklch(0.32 0.08 160) 0%, oklch(0.22 0.06 160) 55%, oklch(0.14 0.04 160) 100%)",
+              boxShadow:
+                "0 0 0 2px oklch(0.78 0.16 80), 0 0 0 3px oklch(0.45 0.12 70), inset 0 0 8px oklch(0.1 0.03 160 / 0.8), 0 4px 14px oklch(0.1 0.05 160 / 0.6)",
+            }}
           >
-            <Mic className={size === "sm" ? "h-4 w-4" : "h-5 w-5"} />
+            <Armchair
+              className={size === "sm" ? "h-6 w-6" : "h-8 w-8"}
+              style={{ color: "oklch(0.85 0.15 85)" }}
+              strokeWidth={2.2}
+            />
           </div>
         ) : (
           <div
@@ -414,37 +418,29 @@ function EventCarousel() {
   };
 
   return (
-    <div className="mt-4">
+    <div className="w-[88px]">
       <div
         ref={scrollerRef}
         onScroll={onScroll}
-        className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none -mx-3 px-3 gap-3 scroll-smooth"
+        className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none gap-2 scroll-smooth rounded-xl"
         style={{ scrollSnapType: "x mandatory" }}
       >
         {EVENT_CARDS.map((c) => (
           <div
             key={c.id}
-            className={`snap-center shrink-0 w-full relative overflow-hidden rounded-2xl bg-gradient-to-br ${c.grad} border ${c.border} backdrop-blur-md h-[110px]`}
+            className={`snap-center shrink-0 w-[88px] h-[88px] relative overflow-hidden rounded-xl bg-gradient-to-br ${c.grad} border ${c.border} backdrop-blur-md`}
           >
-            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,white,transparent_50%)]" />
-            <div className="relative flex h-full items-center gap-3 p-3">
-              <div className="grid h-16 w-16 place-items-center rounded-xl bg-black/30 border border-white/15 text-4xl shadow-inner">
-                {c.emoji}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-[14px] font-black text-white truncate drop-shadow">{c.title}</div>
-                <div className="text-[11px] text-white/80 truncate">{c.sub}</div>
-                <div className={`mt-1.5 inline-flex items-center gap-1 rounded-full bg-black/45 border border-white/20 px-2 py-0.5 text-[10px] font-mono font-bold ${c.metaColor}`}>
-                  ⏱ {c.meta}
-                </div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-white/70" />
+            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_25%,white,transparent_55%)]" />
+            <div className="relative flex h-full flex-col items-center justify-center gap-0.5 p-1.5">
+              <div className="text-[26px] leading-none drop-shadow">{c.emoji}</div>
+              <div className="text-[9px] font-black text-white text-center leading-tight line-clamp-2">{c.title}</div>
+              <div className={`rounded-full bg-black/45 border border-white/20 px-1.5 py-px text-[8px] font-mono font-bold ${c.metaColor}`}>{c.meta}</div>
             </div>
             <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-12 animate-[shimmer_3.5s_linear_infinite]" />
           </div>
         ))}
       </div>
-      <div className="mt-1.5 flex justify-center gap-1">
+      <div className="mt-1 flex justify-center gap-0.5">
         {EVENT_CARDS.map((_, idx) => (
           <button
             key={idx}
@@ -452,7 +448,7 @@ function EventCarousel() {
               scrollerRef.current?.scrollTo({ left: idx * (scrollerRef.current?.clientWidth ?? 0), behavior: "smooth" });
               setI(idx);
             }}
-            className={`h-1.5 rounded-full transition-all ${idx === i ? "w-4 bg-amber-300" : "w-1.5 bg-white/30"}`}
+            className={`h-1 rounded-full transition-all ${idx === i ? "w-2.5 bg-amber-300" : "w-1 bg-white/30"}`}
           />
         ))}
       </div>
