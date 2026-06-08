@@ -418,37 +418,29 @@ function EventCarousel() {
   };
 
   return (
-    <div className="mt-4">
+    <div className="w-[88px]">
       <div
         ref={scrollerRef}
         onScroll={onScroll}
-        className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none -mx-3 px-3 gap-3 scroll-smooth"
+        className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none gap-2 scroll-smooth rounded-xl"
         style={{ scrollSnapType: "x mandatory" }}
       >
         {EVENT_CARDS.map((c) => (
           <div
             key={c.id}
-            className={`snap-center shrink-0 w-full relative overflow-hidden rounded-2xl bg-gradient-to-br ${c.grad} border ${c.border} backdrop-blur-md h-[110px]`}
+            className={`snap-center shrink-0 w-[88px] h-[88px] relative overflow-hidden rounded-xl bg-gradient-to-br ${c.grad} border ${c.border} backdrop-blur-md`}
           >
-            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,white,transparent_50%)]" />
-            <div className="relative flex h-full items-center gap-3 p-3">
-              <div className="grid h-16 w-16 place-items-center rounded-xl bg-black/30 border border-white/15 text-4xl shadow-inner">
-                {c.emoji}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-[14px] font-black text-white truncate drop-shadow">{c.title}</div>
-                <div className="text-[11px] text-white/80 truncate">{c.sub}</div>
-                <div className={`mt-1.5 inline-flex items-center gap-1 rounded-full bg-black/45 border border-white/20 px-2 py-0.5 text-[10px] font-mono font-bold ${c.metaColor}`}>
-                  ⏱ {c.meta}
-                </div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-white/70" />
+            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_25%,white,transparent_55%)]" />
+            <div className="relative flex h-full flex-col items-center justify-center gap-0.5 p-1.5">
+              <div className="text-[26px] leading-none drop-shadow">{c.emoji}</div>
+              <div className="text-[9px] font-black text-white text-center leading-tight line-clamp-2">{c.title}</div>
+              <div className={`rounded-full bg-black/45 border border-white/20 px-1.5 py-px text-[8px] font-mono font-bold ${c.metaColor}`}>{c.meta}</div>
             </div>
             <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-12 animate-[shimmer_3.5s_linear_infinite]" />
           </div>
         ))}
       </div>
-      <div className="mt-1.5 flex justify-center gap-1">
+      <div className="mt-1 flex justify-center gap-0.5">
         {EVENT_CARDS.map((_, idx) => (
           <button
             key={idx}
@@ -456,7 +448,7 @@ function EventCarousel() {
               scrollerRef.current?.scrollTo({ left: idx * (scrollerRef.current?.clientWidth ?? 0), behavior: "smooth" });
               setI(idx);
             }}
-            className={`h-1.5 rounded-full transition-all ${idx === i ? "w-4 bg-amber-300" : "w-1.5 bg-white/30"}`}
+            className={`h-1 rounded-full transition-all ${idx === i ? "w-2.5 bg-amber-300" : "w-1 bg-white/30"}`}
           />
         ))}
       </div>
