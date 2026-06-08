@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
