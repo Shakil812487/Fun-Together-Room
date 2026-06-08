@@ -336,9 +336,19 @@ function SeatSlot({
         )}
         {!seat.user ? (
           <div
-            className={`relative ${dim} rounded-full bg-gradient-to-br from-indigo-500/80 via-blue-600/80 to-indigo-800/80 grid place-items-center text-white/95 shadow-[0_4px_14px_oklch(0.4_0.15_270/0.5)] transition-transform group-hover:scale-105`}
+            className={`relative ${dim} rounded-full grid place-items-center transition-transform group-hover:scale-105`}
+            style={{
+              background:
+                "radial-gradient(circle at 50% 45%, oklch(0.32 0.08 160) 0%, oklch(0.22 0.06 160) 55%, oklch(0.14 0.04 160) 100%)",
+              boxShadow:
+                "0 0 0 2px oklch(0.78 0.16 80), 0 0 0 3px oklch(0.45 0.12 70), inset 0 0 8px oklch(0.1 0.03 160 / 0.8), 0 4px 14px oklch(0.1 0.05 160 / 0.6)",
+            }}
           >
-            <Mic className={size === "sm" ? "h-4 w-4" : "h-5 w-5"} />
+            <Armchair
+              className={size === "sm" ? "h-6 w-6" : "h-8 w-8"}
+              style={{ color: "oklch(0.85 0.15 85)" }}
+              strokeWidth={2.2}
+            />
           </div>
         ) : (
           <div
