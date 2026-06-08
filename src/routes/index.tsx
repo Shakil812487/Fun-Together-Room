@@ -388,36 +388,72 @@ function IconBtn({ children }: { children: React.ReactNode }) {
   );
 }
 
-// ============ Auto-rotating event carousel ============
+// ============ Swipeable box-banner carousel ============
 function EventCarousel() {
   const [i, setI] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  // Auto advance
   useEffect(() => {
-    const t = setInterval(() => setI((p) => (p + 1) % EVENT_CARDS.length), 3500);
+    const t = setInterval(() => {
+      setI((p) => {
+        const next = (p + 1) % EVENT_CARDS.length;
+        scrollerRef.current?.scrollTo({ left: next * scrollerRef.current.clientWidth, behavior: "smooth" });
+        return next;
+      });
+    }, 4000);
     return () => clearInterval(t);
   }, []);
+
+  // Track manual scroll
+  const onScroll = () => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const idx = Math.round(el.scrollLeft / el.clientWidth);
+    if (idx !== i) setI(idx);
+  };
+
   return (
-    <div className="mt-4 relative h-[52px] overflow-hidden">
-      {EVENT_CARDS.map((c, idx) => {
-        const active = idx === i;
-        return (
+    <div className="mt-4">
+      <div
+        ref={scrollerRef}
+        onScroll={onScroll}
+        className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none -mx-3 px-3 gap-3 scroll-smooth"
+        style={{ scrollSnapType: "x mandatory" }}
+      >
+        {EVENT_CARDS.map((c) => (
           <div
             key={c.id}
-            className={`absolute inset-0 flex items-center gap-2 rounded-2xl bg-gradient-to-r ${c.grad} border ${c.border} px-3 py-2 backdrop-blur-md transition-all duration-700 ease-out ${
-              active ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-            }`}
+            className={`snap-center shrink-0 w-full relative overflow-hidden rounded-2xl bg-gradient-to-br ${c.grad} border ${c.border} backdrop-blur-md h-[110px]`}
           >
-            <div className="text-2xl">{c.emoji}</div>
-            <div className="flex-1 leading-tight min-w-0">
-              <div className="text-[12px] font-bold text-white truncate">{c.title}</div>
-              <div className="text-[10px] text-white/70 truncate">{c.sub}</div>
+            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_20%,white,transparent_50%)]" />
+            <div className="relative flex h-full items-center gap-3 p-3">
+              <div className="grid h-16 w-16 place-items-center rounded-xl bg-black/30 border border-white/15 text-4xl shadow-inner">
+                {c.emoji}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-[14px] font-black text-white truncate drop-shadow">{c.title}</div>
+                <div className="text-[11px] text-white/80 truncate">{c.sub}</div>
+                <div className={`mt-1.5 inline-flex items-center gap-1 rounded-full bg-black/45 border border-white/20 px-2 py-0.5 text-[10px] font-mono font-bold ${c.metaColor}`}>
+                  ⏱ {c.meta}
+                </div>
+              </div>
+              <ChevronRight className="h-5 w-5 text-white/70" />
             </div>
-            <div className={`rounded-full bg-black/40 border border-white/20 px-2 py-0.5 text-[10px] font-mono font-bold ${c.metaColor}`}>{c.meta}</div>
+            <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-12 animate-[shimmer_3.5s_linear_infinite]" />
           </div>
-        );
-      })}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex gap-1">
+        ))}
+      </div>
+      <div className="mt-1.5 flex justify-center gap-1">
         {EVENT_CARDS.map((_, idx) => (
-          <span key={idx} className={`h-1 rounded-full transition-all ${idx === i ? "w-3 bg-amber-300" : "w-1 bg-white/30"}`} />
+          <button
+            key={idx}
+            onClick={() => {
+              scrollerRef.current?.scrollTo({ left: idx * (scrollerRef.current?.clientWidth ?? 0), behavior: "smooth" });
+              setI(idx);
+            }}
+            className={`h-1.5 rounded-full transition-all ${idx === i ? "w-4 bg-amber-300" : "w-1.5 bg-white/30"}`}
+          />
         ))}
       </div>
     </div>
