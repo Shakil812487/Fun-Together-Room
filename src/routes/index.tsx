@@ -179,7 +179,10 @@ function VoiceRoom() {
 
         {/* Ranking menubar — unique pill row */}
         <div className="mt-2 flex items-center gap-1.5">
-          <button className="flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/30 via-amber-400/20 to-transparent border border-amber-300/40 pl-1.5 pr-2 py-0.5 backdrop-blur-md">
+          <button
+            onClick={() => setRankingOpen(true)}
+            className="flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/30 via-amber-400/20 to-transparent border border-amber-300/40 pl-1.5 pr-2 py-0.5 backdrop-blur-md active:scale-95 transition-transform"
+          >
             <Trophy className="h-3.5 w-3.5 text-amber-300" fill="currentColor" />
             <span className="text-[11px] font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">803M</span>
             <ChevronRight className="h-3 w-3 text-amber-200/80" />
