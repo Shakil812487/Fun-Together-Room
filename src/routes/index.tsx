@@ -340,17 +340,43 @@ function SeatSlot({
           <div
             className={`relative ${dim} rounded-full grid place-items-center transition-transform group-hover:scale-105`}
             style={{
-              background:
-                "radial-gradient(circle at 50% 45%, oklch(0.32 0.08 160) 0%, oklch(0.22 0.06 160) 55%, oklch(0.14 0.04 160) 100%)",
+              background: [
+                "radial-gradient(circle at 50% 50%, transparent 58%, oklch(0.78 0.17 82) 58%, oklch(0.55 0.15 70) 70%, oklch(0.35 0.10 60) 78%, transparent 80%)",
+                "repeating-conic-gradient(from 0deg at 50% 50%, oklch(0.22 0.07 160) 0deg 6deg, oklch(0.16 0.05 160) 6deg 12deg)",
+                "radial-gradient(circle at 50% 45%, oklch(0.30 0.09 160) 0%, oklch(0.18 0.06 160) 60%, oklch(0.10 0.03 160) 100%)",
+              ].join(", "),
               boxShadow:
-                "0 0 0 2px oklch(0.78 0.16 80), 0 0 0 3px oklch(0.45 0.12 70), inset 0 0 8px oklch(0.1 0.03 160 / 0.8), 0 4px 14px oklch(0.1 0.05 160 / 0.6)",
+                "inset 0 0 10px oklch(0.05 0.02 160 / 0.9), 0 4px 16px oklch(0.05 0.05 160 / 0.7), 0 0 0 1px oklch(0.45 0.10 70)",
             }}
           >
-            <Armchair
-              className={size === "sm" ? "h-6 w-6" : "h-8 w-8"}
-              style={{ color: "oklch(0.85 0.15 85)" }}
-              strokeWidth={2.2}
-            />
+            {/* inner dark medallion with armchair */}
+            <div
+              className="absolute inset-[18%] rounded-full grid place-items-center"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 40%, oklch(0.28 0.08 160) 0%, oklch(0.14 0.05 160) 100%)",
+                boxShadow: "inset 0 0 8px oklch(0.05 0.02 160 / 0.9)",
+              }}
+            >
+              <svg
+                viewBox="0 0 32 32"
+                className={size === "sm" ? "h-5 w-5" : "h-7 w-7"}
+                fill="url(#chairGold)"
+              >
+                <defs>
+                  <linearGradient id="chairGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="oklch(0.92 0.14 90)" />
+                    <stop offset="55%" stopColor="oklch(0.78 0.17 82)" />
+                    <stop offset="100%" stopColor="oklch(0.55 0.15 70)" />
+                  </linearGradient>
+                </defs>
+                {/* armchair silhouette */}
+                <path d="M7 14c0-2 1.5-3.5 3.5-3.5h11c2 0 3.5 1.5 3.5 3.5v3.2c-1.3.3-2.2 1.4-2.2 2.8v3.5H8.2V20c0-1.4-.9-2.5-2.2-2.8V14z" />
+                <rect x="6" y="17.5" width="3" height="5.5" rx="1.2" />
+                <rect x="23" y="17.5" width="3" height="5.5" rx="1.2" />
+                <rect x="9" y="22.5" width="14" height="2.2" rx="0.8" />
+              </svg>
+            </div>
           </div>
         ) : (
           <div
