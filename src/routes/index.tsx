@@ -416,6 +416,134 @@ function SeatSlot({
   );
 }
 
+// ============ Ranking Modal ============
+type RankPeriod = "daily" | "weekly" | "monthly";
+const RANK_DATA: Record<RankPeriod, { name: string; coins: number; avatar: string }[]> = {
+  daily: [
+    { name: "Aria",    coins: 128_400, avatar: "A" },
+    { name: "Kairo",   coins:  94_220, avatar: "K" },
+    { name: "Noor",    coins:  72_980, avatar: "N" },
+    { name: "Lina",    coins:  48_510, avatar: "L" },
+    { name: "Tara",    coins:  31_200, avatar: "T" },
+    { name: "Shakil",  coins:  22_140, avatar: "S" },
+    { name: "Rex",     coins:  18_900, avatar: "R" },
+    { name: "Mira",    coins:  12_640, avatar: "M" },
+  ],
+  weekly: [
+    { name: "Kairo",   coins: 812_300, avatar: "K" },
+    { name: "Aria",    coins: 744_120, avatar: "A" },
+    { name: "Shakil",  coins: 612_980, avatar: "S" },
+    { name: "Noor",    coins: 488_510, avatar: "N" },
+    { name: "Lina",    coins: 331_200, avatar: "L" },
+    { name: "Tara",    coins: 222_140, avatar: "T" },
+    { name: "Mira",    coins: 188_900, avatar: "M" },
+    { name: "Rex",     coins: 122_640, avatar: "R" },
+  ],
+  monthly: [
+    { name: "Shakil",  coins: 3_812_300, avatar: "S" },
+    { name: "Aria",    coins: 2_744_120, avatar: "A" },
+    { name: "Kairo",   coins: 2_612_980, avatar: "K" },
+    { name: "Noor",    coins: 1_988_510, avatar: "N" },
+    { name: "Mira",    coins: 1_331_200, avatar: "M" },
+    { name: "Tara",    coins:   922_140, avatar: "T" },
+    { name: "Lina",    coins:   788_900, avatar: "L" },
+    { name: "Rex",     coins:   422_640, avatar: "R" },
+  ],
+};
+
+function RankingModal({ onClose }: { onClose: () => void }) {
+  const [period, setPeriod] = useState<RankPeriod>("daily");
+  const list = RANK_DATA[period];
+  const top3 = list.slice(0, 3);
+  const rest = list.slice(3);
+  const fmt = (n: number) => n.toLocaleString();
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={onClose}>
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md rounded-t-3xl border-t border-amber-300/30 bg-gradient-to-b from-[oklch(0.18_0.08_300)] via-[oklch(0.12_0.06_290)] to-[oklch(0.08_0.04_280)] max-h-[85vh] overflow-hidden flex flex-col"
+      >
+        {/* header */}
+        <div className="flex items-center justify-between px-4 pt-4 pb-2">
+          <div className="flex items-center gap-2">
+            <Trophy className="h-5 w-5 text-amber-300" fill="currentColor" />
+            <span className="font-bold text-white">Coin Ranking</span>
+          </div>
+          <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full bg-white/10 border border-white/10">
+            <X className="h-4 w-4 text-white" />
+          </button>
+        </div>
+
+        {/* tabs */}
+        <div className="mx-4 mt-1 grid grid-cols-3 gap-1 rounded-full bg-black/40 border border-white/10 p-1">
+          {(["daily", "weekly", "monthly"] as RankPeriod[]).map((p) => (
+            <button
+              key={p}
+              onClick={() => setPeriod(p)}
+              className={`rounded-full py-1.5 text-[12px] font-bold capitalize transition-all ${
+                period === p
+                  ? "bg-gradient-to-r from-amber-400 to-amber-600 text-black shadow-[0_2px_10px_oklch(0.7_0.15_70/0.5)]"
+                  : "text-white/70"
+              }`}
+            >
+              {p}
+            </button>
+          ))}
+        </div>
+
+        {/* top 3 podium */}
+        <div className="mt-4 flex items-end justify-center gap-3 px-4">
+          {[1, 0, 2].map((idx) => {
+            const u = top3[idx];
+            if (!u) return <div key={idx} className="w-20" />;
+            const rank = idx + 1;
+            const isFirst = rank === 1;
+            const ring = rank === 1 ? "from-amber-300 to-amber-600" : rank === 2 ? "from-slate-200 to-slate-500" : "from-orange-300 to-orange-600";
+            return (
+              <div key={idx} className="flex flex-col items-center">
+                <div className={`relative ${isFirst ? "h-16 w-16" : "h-12 w-12"}`}>
+                  <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${ring} p-[2px]`}>
+                    <div className="h-full w-full rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center font-bold text-white">
+                      {u.avatar}
+                    </div>
+                  </div>
+                  {isFirst && <Crown className="absolute -top-4 left-1/2 -translate-x-1/2 h-5 w-5 text-amber-300" fill="currentColor" />}
+                  <div className={`absolute -bottom-1 left-1/2 -translate-x-1/2 grid h-5 w-5 place-items-center rounded-full text-[10px] font-black bg-gradient-to-br ${ring} text-black border border-white/30`}>
+                    {rank}
+                  </div>
+                </div>
+                <div className="mt-2 text-[11px] font-semibold text-white truncate max-w-[72px]">{u.name}</div>
+                <div className="flex items-center gap-0.5 text-[10px] text-amber-300 font-bold">
+                  <Coins className="h-2.5 w-2.5" />
+                  {fmt(u.coins)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* list */}
+        <div className="mt-4 flex-1 overflow-y-auto px-3 pb-6 space-y-1.5">
+          {rest.map((u, i) => (
+            <div key={u.name} className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-3 py-2">
+              <span className="w-6 text-center text-[12px] font-bold text-white/60">{i + 4}</span>
+              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold text-[14px]">
+                {u.avatar}
+              </div>
+              <span className="flex-1 text-[13px] font-medium text-white truncate">{u.name}</span>
+              <div className="flex items-center gap-1 text-[12px] font-bold text-amber-300">
+                <Coins className="h-3 w-3" />
+                {fmt(u.coins)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function IconBtn({ children }: { children: React.ReactNode }) {
   return (
     <button className="grid h-9 w-9 place-items-center rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-white/90">
