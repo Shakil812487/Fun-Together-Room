@@ -322,25 +322,21 @@ function VoiceRoom() {
 
 // ============ Seat Slot ============
 function SeatSlot({
-  seat, size = "md", selected, onSelect,
+  seat, size = "md", variant = "blue", selected, onSelect,
 }: {
   seat: Seat;
   size?: "sm" | "md" | "lg";
+  variant?: "purple" | "blue";
   selected: boolean;
   onSelect: () => void;
   onGift: () => void;
 }) {
-  const isOwner = seat.role === "owner";
-  const isSuper = seat.role === "super";
   const dim =
     size === "lg" ? "h-20 w-20" :
-    size === "sm" ? "h-12 w-12" :
-                    "h-16 w-16";
-  const avatarDim =
-    size === "lg" ? "h-11 w-11" :
-    size === "sm" ? "h-7 w-7" :
-                    "h-9 w-9";
+    size === "sm" ? "h-14 w-14" :
+                    "h-[72px] w-[72px]";
   const speaking = seat.user?.speaking;
+  const throneSrc = variant === "purple" ? seatPurple.url : seatBlue.url;
 
   return (
     <div className="flex flex-col items-center gap-1">
@@ -352,54 +348,32 @@ function SeatSlot({
           <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
         )}
         {!seat.user ? (
-          <div
-            className={`relative ${dim} rounded-full grid place-items-center transition-transform group-hover:scale-105`}
-            style={{
-              background: [
-                "radial-gradient(circle at 50% 50%, transparent 58%, oklch(0.78 0.17 82) 58%, oklch(0.55 0.15 70) 70%, oklch(0.35 0.10 60) 78%, transparent 80%)",
-                "repeating-conic-gradient(from 0deg at 50% 50%, oklch(0.22 0.07 160) 0deg 6deg, oklch(0.16 0.05 160) 6deg 12deg)",
-                "radial-gradient(circle at 50% 45%, oklch(0.30 0.09 160) 0%, oklch(0.18 0.06 160) 60%, oklch(0.10 0.03 160) 100%)",
-              ].join(", "),
-              boxShadow:
-                "inset 0 0 10px oklch(0.05 0.02 160 / 0.9), 0 4px 16px oklch(0.05 0.05 160 / 0.7), 0 0 0 1px oklch(0.45 0.10 70)",
-            }}
-          >
-            {/* inner dark medallion with armchair */}
-            <div
-              className="absolute inset-[18%] rounded-full grid place-items-center"
-              style={{
-                background:
-                  "radial-gradient(circle at 50% 40%, oklch(0.28 0.08 160) 0%, oklch(0.14 0.05 160) 100%)",
-                boxShadow: "inset 0 0 8px oklch(0.05 0.02 160 / 0.9)",
-              }}
-            >
-              <svg
-                viewBox="0 0 32 32"
-                className={size === "sm" ? "h-5 w-5" : "h-7 w-7"}
-                fill="url(#chairGold)"
-              >
-                <defs>
-                  <linearGradient id="chairGold" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="oklch(0.92 0.14 90)" />
-                    <stop offset="55%" stopColor="oklch(0.78 0.17 82)" />
-                    <stop offset="100%" stopColor="oklch(0.55 0.15 70)" />
-                  </linearGradient>
-                </defs>
-                {/* armchair silhouette */}
-                <path d="M7 14c0-2 1.5-3.5 3.5-3.5h11c2 0 3.5 1.5 3.5 3.5v3.2c-1.3.3-2.2 1.4-2.2 2.8v3.5H8.2V20c0-1.4-.9-2.5-2.2-2.8V14z" />
-                <rect x="6" y="17.5" width="3" height="5.5" rx="1.2" />
-                <rect x="23" y="17.5" width="3" height="5.5" rx="1.2" />
-                <rect x="9" y="22.5" width="14" height="2.2" rx="0.8" />
-              </svg>
-            </div>
+          <div className={`relative ${dim} grid place-items-center transition-transform group-hover:scale-105`}>
+            <img
+              src={throneSrc}
+              alt={variant === "purple" ? "Royal purple throne" : "Royal blue throne"}
+              className="h-full w-full object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] select-none"
+              draggable={false}
+            />
           </div>
         ) : (
-          <div
-            className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}
-          >
+          <div className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}>
             <span className={size === "sm" ? "text-[14px]" : "text-[18px]"}>{seat.user.name[0]}</span>
           </div>
         )}
+        {seat.user && (
+          <div
+            className={`absolute -bottom-0 -right-0 grid ${
+              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
+            } place-items-center rounded-full ${
+              seat.user.muted ? "bg-muted" : "bg-emerald-500"
+            }`}
+          >
+            {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
+          </div>
+        )}
+      </button>
+
         {seat.user && (
           <div
             className={`absolute -bottom-0 -right-0 grid ${
