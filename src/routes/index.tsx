@@ -202,7 +202,8 @@ function VoiceRoom() {
               <SeatSlot
                 key={n}
                 seat={seat}
-                size="sm"
+                size="md"
+                variant="purple"
                 selected={selectedSeat === n}
                 onSelect={() => setSelectedSeat(n)}
                 onGift={() => openGiftFor(n)}
@@ -220,6 +221,7 @@ function VoiceRoom() {
                 key={n}
                 seat={seat}
                 size="sm"
+                variant="blue"
                 selected={selectedSeat === n}
                 onSelect={() => setSelectedSeat(n)}
                 onGift={() => openGiftFor(n)}
@@ -227,6 +229,7 @@ function VoiceRoom() {
             );
           })}
         </div>
+
 
         {/* Event banner — square box on right side */}
         <div className="mt-4 flex justify-end">
