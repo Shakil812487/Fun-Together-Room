@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import {
-  Share2, Power, Trophy, Users, Pencil, Mic, MicOff, Armchair,
+  Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
   X, Plus, ChevronRight, Coins, Wifi,
 } from "lucide-react";
@@ -104,6 +104,7 @@ function VoiceRoom() {
   const [selectedGift, setSelectedGift] = useState<string>("rose");
   const [qty, setQty] = useState(1);
   const [coins, setCoins] = useState(86420);
+  const [rankingOpen, setRankingOpen] = useState(false);
 
   const occupiedSeats = SEATS.filter((s) => s.user);
   const targetSeat = selectedSeat !== null ? SEATS.find((s) => s.n === selectedSeat) ?? null : null;
@@ -178,7 +179,10 @@ function VoiceRoom() {
 
         {/* Ranking menubar — unique pill row */}
         <div className="mt-2 flex items-center gap-1.5">
-          <button className="flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/30 via-amber-400/20 to-transparent border border-amber-300/40 pl-1.5 pr-2 py-0.5 backdrop-blur-md">
+          <button
+            onClick={() => setRankingOpen(true)}
+            className="flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/30 via-amber-400/20 to-transparent border border-amber-300/40 pl-1.5 pr-2 py-0.5 backdrop-blur-md active:scale-95 transition-transform"
+          >
             <Trophy className="h-3.5 w-3.5 text-amber-300" fill="currentColor" />
             <span className="text-[11px] font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">803M</span>
             <ChevronRight className="h-3 w-3 text-amber-200/80" />
@@ -301,6 +305,8 @@ function VoiceRoom() {
           onSend={handleSend}
         />
       )}
+
+      {rankingOpen && <RankingModal onClose={() => setRankingOpen(false)} />}
     </div>
   );
 }
@@ -340,17 +346,43 @@ function SeatSlot({
           <div
             className={`relative ${dim} rounded-full grid place-items-center transition-transform group-hover:scale-105`}
             style={{
-              background:
-                "radial-gradient(circle at 50% 45%, oklch(0.32 0.08 160) 0%, oklch(0.22 0.06 160) 55%, oklch(0.14 0.04 160) 100%)",
+              background: [
+                "radial-gradient(circle at 50% 50%, transparent 58%, oklch(0.78 0.17 82) 58%, oklch(0.55 0.15 70) 70%, oklch(0.35 0.10 60) 78%, transparent 80%)",
+                "repeating-conic-gradient(from 0deg at 50% 50%, oklch(0.22 0.07 160) 0deg 6deg, oklch(0.16 0.05 160) 6deg 12deg)",
+                "radial-gradient(circle at 50% 45%, oklch(0.30 0.09 160) 0%, oklch(0.18 0.06 160) 60%, oklch(0.10 0.03 160) 100%)",
+              ].join(", "),
               boxShadow:
-                "0 0 0 2px oklch(0.78 0.16 80), 0 0 0 3px oklch(0.45 0.12 70), inset 0 0 8px oklch(0.1 0.03 160 / 0.8), 0 4px 14px oklch(0.1 0.05 160 / 0.6)",
+                "inset 0 0 10px oklch(0.05 0.02 160 / 0.9), 0 4px 16px oklch(0.05 0.05 160 / 0.7), 0 0 0 1px oklch(0.45 0.10 70)",
             }}
           >
-            <Armchair
-              className={size === "sm" ? "h-6 w-6" : "h-8 w-8"}
-              style={{ color: "oklch(0.85 0.15 85)" }}
-              strokeWidth={2.2}
-            />
+            {/* inner dark medallion with armchair */}
+            <div
+              className="absolute inset-[18%] rounded-full grid place-items-center"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 40%, oklch(0.28 0.08 160) 0%, oklch(0.14 0.05 160) 100%)",
+                boxShadow: "inset 0 0 8px oklch(0.05 0.02 160 / 0.9)",
+              }}
+            >
+              <svg
+                viewBox="0 0 32 32"
+                className={size === "sm" ? "h-5 w-5" : "h-7 w-7"}
+                fill="url(#chairGold)"
+              >
+                <defs>
+                  <linearGradient id="chairGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="oklch(0.92 0.14 90)" />
+                    <stop offset="55%" stopColor="oklch(0.78 0.17 82)" />
+                    <stop offset="100%" stopColor="oklch(0.55 0.15 70)" />
+                  </linearGradient>
+                </defs>
+                {/* armchair silhouette */}
+                <path d="M7 14c0-2 1.5-3.5 3.5-3.5h11c2 0 3.5 1.5 3.5 3.5v3.2c-1.3.3-2.2 1.4-2.2 2.8v3.5H8.2V20c0-1.4-.9-2.5-2.2-2.8V14z" />
+                <rect x="6" y="17.5" width="3" height="5.5" rx="1.2" />
+                <rect x="23" y="17.5" width="3" height="5.5" rx="1.2" />
+                <rect x="9" y="22.5" width="14" height="2.2" rx="0.8" />
+              </svg>
+            </div>
           </div>
         ) : (
           <div
@@ -379,6 +411,134 @@ function SeatSlot({
         ) : (
           <span className="text-white/70">{seat.label}</span>
         )}
+      </div>
+    </div>
+  );
+}
+
+// ============ Ranking Modal ============
+type RankPeriod = "daily" | "weekly" | "monthly";
+const RANK_DATA: Record<RankPeriod, { name: string; coins: number; avatar: string }[]> = {
+  daily: [
+    { name: "Aria",    coins: 128_400, avatar: "A" },
+    { name: "Kairo",   coins:  94_220, avatar: "K" },
+    { name: "Noor",    coins:  72_980, avatar: "N" },
+    { name: "Lina",    coins:  48_510, avatar: "L" },
+    { name: "Tara",    coins:  31_200, avatar: "T" },
+    { name: "Shakil",  coins:  22_140, avatar: "S" },
+    { name: "Rex",     coins:  18_900, avatar: "R" },
+    { name: "Mira",    coins:  12_640, avatar: "M" },
+  ],
+  weekly: [
+    { name: "Kairo",   coins: 812_300, avatar: "K" },
+    { name: "Aria",    coins: 744_120, avatar: "A" },
+    { name: "Shakil",  coins: 612_980, avatar: "S" },
+    { name: "Noor",    coins: 488_510, avatar: "N" },
+    { name: "Lina",    coins: 331_200, avatar: "L" },
+    { name: "Tara",    coins: 222_140, avatar: "T" },
+    { name: "Mira",    coins: 188_900, avatar: "M" },
+    { name: "Rex",     coins: 122_640, avatar: "R" },
+  ],
+  monthly: [
+    { name: "Shakil",  coins: 3_812_300, avatar: "S" },
+    { name: "Aria",    coins: 2_744_120, avatar: "A" },
+    { name: "Kairo",   coins: 2_612_980, avatar: "K" },
+    { name: "Noor",    coins: 1_988_510, avatar: "N" },
+    { name: "Mira",    coins: 1_331_200, avatar: "M" },
+    { name: "Tara",    coins:   922_140, avatar: "T" },
+    { name: "Lina",    coins:   788_900, avatar: "L" },
+    { name: "Rex",     coins:   422_640, avatar: "R" },
+  ],
+};
+
+function RankingModal({ onClose }: { onClose: () => void }) {
+  const [period, setPeriod] = useState<RankPeriod>("daily");
+  const list = RANK_DATA[period];
+  const top3 = list.slice(0, 3);
+  const rest = list.slice(3);
+  const fmt = (n: number) => n.toLocaleString();
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={onClose}>
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md rounded-t-3xl border-t border-amber-300/30 bg-gradient-to-b from-[oklch(0.18_0.08_300)] via-[oklch(0.12_0.06_290)] to-[oklch(0.08_0.04_280)] max-h-[85vh] overflow-hidden flex flex-col"
+      >
+        {/* header */}
+        <div className="flex items-center justify-between px-4 pt-4 pb-2">
+          <div className="flex items-center gap-2">
+            <Trophy className="h-5 w-5 text-amber-300" fill="currentColor" />
+            <span className="font-bold text-white">Coin Ranking</span>
+          </div>
+          <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full bg-white/10 border border-white/10">
+            <X className="h-4 w-4 text-white" />
+          </button>
+        </div>
+
+        {/* tabs */}
+        <div className="mx-4 mt-1 grid grid-cols-3 gap-1 rounded-full bg-black/40 border border-white/10 p-1">
+          {(["daily", "weekly", "monthly"] as RankPeriod[]).map((p) => (
+            <button
+              key={p}
+              onClick={() => setPeriod(p)}
+              className={`rounded-full py-1.5 text-[12px] font-bold capitalize transition-all ${
+                period === p
+                  ? "bg-gradient-to-r from-amber-400 to-amber-600 text-black shadow-[0_2px_10px_oklch(0.7_0.15_70/0.5)]"
+                  : "text-white/70"
+              }`}
+            >
+              {p}
+            </button>
+          ))}
+        </div>
+
+        {/* top 3 podium */}
+        <div className="mt-4 flex items-end justify-center gap-3 px-4">
+          {[1, 0, 2].map((idx) => {
+            const u = top3[idx];
+            if (!u) return <div key={idx} className="w-20" />;
+            const rank = idx + 1;
+            const isFirst = rank === 1;
+            const ring = rank === 1 ? "from-amber-300 to-amber-600" : rank === 2 ? "from-slate-200 to-slate-500" : "from-orange-300 to-orange-600";
+            return (
+              <div key={idx} className="flex flex-col items-center">
+                <div className={`relative ${isFirst ? "h-16 w-16" : "h-12 w-12"}`}>
+                  <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${ring} p-[2px]`}>
+                    <div className="h-full w-full rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center font-bold text-white">
+                      {u.avatar}
+                    </div>
+                  </div>
+                  {isFirst && <Crown className="absolute -top-4 left-1/2 -translate-x-1/2 h-5 w-5 text-amber-300" fill="currentColor" />}
+                  <div className={`absolute -bottom-1 left-1/2 -translate-x-1/2 grid h-5 w-5 place-items-center rounded-full text-[10px] font-black bg-gradient-to-br ${ring} text-black border border-white/30`}>
+                    {rank}
+                  </div>
+                </div>
+                <div className="mt-2 text-[11px] font-semibold text-white truncate max-w-[72px]">{u.name}</div>
+                <div className="flex items-center gap-0.5 text-[10px] text-amber-300 font-bold">
+                  <Coins className="h-2.5 w-2.5" />
+                  {fmt(u.coins)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* list */}
+        <div className="mt-4 flex-1 overflow-y-auto px-3 pb-6 space-y-1.5">
+          {rest.map((u, i) => (
+            <div key={u.name} className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-3 py-2">
+              <span className="w-6 text-center text-[12px] font-bold text-white/60">{i + 4}</span>
+              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold text-[14px]">
+                {u.avatar}
+              </div>
+              <span className="flex-1 text-[13px] font-medium text-white truncate">{u.name}</span>
+              <div className="flex items-center gap-1 text-[12px] font-bold text-amber-300">
+                <Coins className="h-3 w-3" />
+                {fmt(u.coins)}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
