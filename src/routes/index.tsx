@@ -305,6 +305,8 @@ function VoiceRoom() {
           onSend={handleSend}
         />
       )}
+
+      {rankingOpen && <RankingModal onClose={() => setRankingOpen(false)} />}
     </div>
   );
 }
