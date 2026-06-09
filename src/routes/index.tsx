@@ -261,30 +261,35 @@ function VoiceRoom() {
       {/* (floating right-side promos removed — moved below seats) */}
 
       {/* Bottom dock */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 bg-black/60 backdrop-blur-xl border-t border-white/10">
-        <div className="mx-auto flex max-w-md items-center gap-2 px-3 py-2">
-          <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
-            <Volume2 className="h-4 w-4" />
+      <nav className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-3 pb-3">
+        <div className="mx-auto flex max-w-md items-center gap-2 px-3">
+          {/* Say something pill */}
+          <button className="flex h-11 flex-1 items-center justify-between gap-2 rounded-full bg-white/[0.06] border border-white/10 pl-4 pr-2 text-[13px] text-white/55 backdrop-blur-md">
+            <span>Say something...</span>
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10">
+              <Smile className="h-4 w-4 text-white/70" />
+            </span>
           </button>
-          <button className="flex h-9 flex-1 items-center gap-2 rounded-full bg-white/10 border border-white/10 px-3 text-[12px] text-white/70">
-            <MessageCircle className="h-3.5 w-3.5" />
-            Say hi...
-          </button>
-          <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
-            <MessageCircle className="h-4 w-4" />
-          </button>
-          <button
-            onClick={() => openGiftFor()}
-            className="relative grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-amber-300 via-rose-400 to-fuchsia-600 shadow-[0_0_20px_oklch(0.7_0.22_350/0.7)] border-2 border-amber-200 hover:scale-105 transition-transform"
-          >
-            <Gift className="h-5 w-5 text-white" />
-            <span className="absolute -top-1 -right-1 grid h-4 min-w-4 px-1 place-items-center rounded-full bg-rose-500 text-[9px] font-bold border border-white">3</span>
-          </button>
-          <button className="grid h-9 w-9 place-items-center rounded-full bg-white/10 border border-white/10">
-            <LayoutGrid className="h-4 w-4" />
-          </button>
+
+          {/* Action icons */}
+          {[
+            { key: "mic",     label: "Mic",     Icon: Mic,        ring: "ring-indigo-400/60",  iconCls: "text-white" },
+            { key: "gift",    label: "Gift",    Icon: Gift,       ring: "ring-fuchsia-400/70 bg-gradient-to-br from-fuchsia-500/30 to-pink-500/20", iconCls: "text-pink-300", onClick: () => openGiftFor() },
+            { key: "inbox",   label: "Inbox",   Icon: Inbox,      ring: "ring-amber-300/40",   iconCls: "text-amber-200" },
+            { key: "speaker", label: "Speaker", Icon: Speaker,    ring: "ring-cyan-300/40",    iconCls: "text-cyan-200" },
+            { key: "game",    label: "Game",    Icon: Gamepad2,   ring: "ring-emerald-300/40", iconCls: "text-emerald-200" },
+            { key: "more",    label: "More",    Icon: LayoutGrid, ring: "ring-amber-200/40",   iconCls: "text-amber-200" },
+          ].map(({ key, label, Icon, ring, iconCls, onClick }) => (
+            <button key={key} onClick={onClick} className="flex flex-col items-center gap-1 shrink-0">
+              <span className={`grid h-10 w-10 place-items-center rounded-full bg-black/60 ring-1 ${ring} shadow-[0_0_12px_rgba(255,255,255,0.08)_inset]`}>
+                <Icon className={`h-[18px] w-[18px] ${iconCls}`} strokeWidth={2.2} />
+              </span>
+              <span className="text-[10px] leading-none text-white/70">{label}</span>
+            </button>
+          ))}
         </div>
       </nav>
+
 
       {/* ============ Gift Sheet ============ */}
       {giftOpen && (
