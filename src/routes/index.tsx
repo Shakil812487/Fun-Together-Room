@@ -104,6 +104,7 @@ function VoiceRoom() {
   const [selectedGift, setSelectedGift] = useState<string>("rose");
   const [qty, setQty] = useState(1);
   const [coins, setCoins] = useState(86420);
+  const [rankingOpen, setRankingOpen] = useState(false);
 
   const occupiedSeats = SEATS.filter((s) => s.user);
   const targetSeat = selectedSeat !== null ? SEATS.find((s) => s.n === selectedSeat) ?? null : null;
