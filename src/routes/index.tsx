@@ -6,6 +6,8 @@ import {
   Inbox, Speaker, Gamepad2, Smile,
   X, Plus, ChevronRight, Coins, Wifi,
 } from "lucide-react";
+import seatPurple from "@/assets/seat-purple.png.asset.json";
+import seatBlue from "@/assets/seat-blue.png.asset.json";
 
 
 // ============ Event cards (rotate one after another) ============
