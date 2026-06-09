@@ -374,18 +374,6 @@ function SeatSlot({
         )}
       </button>
 
-        {seat.user && (
-          <div
-            className={`absolute -bottom-0 -right-0 grid ${
-              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
-            } place-items-center rounded-full ${
-              seat.user.muted ? "bg-muted" : "bg-emerald-500"
-            }`}
-          >
-            {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
-          </div>
-        )}
-      </button>
 
 
       <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
