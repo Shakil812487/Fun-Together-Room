@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
+  Inbox, Speaker, Gamepad2, Smile,
   X, Plus, ChevronRight, Coins, Wifi,
 } from "lucide-react";
 
