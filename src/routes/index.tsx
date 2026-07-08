@@ -129,13 +129,20 @@ function VoiceRoom() {
 
   return (
     <div className="relative min-h-screen overflow-hidden font-body text-foreground">
-      {/* Background — deep cinematic */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,oklch(0.32_0.14_320),oklch(0.14_0.06_290)_55%,oklch(0.08_0.03_280))]" />
+      {/* Background — lion thunder GIF */}
+      <div className="absolute inset-0">
+        <img
+          src={roomBgLion.url}
+          alt=""
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/55" />
+      </div>
       <div
-        className="absolute inset-0 opacity-60 mix-blend-screen"
+        className="absolute inset-0 opacity-50 mix-blend-screen"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse at 50% 30%, oklch(0.72 0.2 340 / 0.45), transparent 55%), radial-gradient(ellipse at 85% 5%, oklch(0.82 0.15 60 / 0.3), transparent 50%), radial-gradient(ellipse at 10% 90%, oklch(0.65 0.2 240 / 0.25), transparent 55%)",
+            "radial-gradient(ellipse at 50% 30%, oklch(0.72 0.2 340 / 0.35), transparent 55%), radial-gradient(ellipse at 85% 5%, oklch(0.82 0.15 60 / 0.25), transparent 50%), radial-gradient(ellipse at 10% 90%, oklch(0.65 0.2 240 / 0.2), transparent 55%)",
         }}
       />
       <div className="pointer-events-none absolute inset-0">
