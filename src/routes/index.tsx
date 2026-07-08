@@ -171,11 +171,12 @@ function VoiceRoom() {
             <div className="leading-tight">
               <div className="flex items-center gap-1 text-[12px] font-bold tracking-wide">
                 <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
-                <span className="bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 bg-clip-text text-transparent">AGENT SQUAD</span>
+                <span className="bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 bg-clip-text text-transparent">FT Meeting</span>
+                <span className="text-sky-300" title="Verified">✅</span>
                 <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
               </div>
               <div className="flex items-center gap-1 text-[10px] text-white/80">
-                <span>ID:10580549</span>
+                <span>ID:10000000</span>
                 <Users className="h-2.5 w-2.5" />
                 <span className="text-emerald-300 font-semibold">{occupiedSeats.length}</span>
               </div>
