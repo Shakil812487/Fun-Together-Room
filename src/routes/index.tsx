@@ -45,17 +45,17 @@ type GiftItem = {
 // Top row: Super | Owner | Super
 // Bottom: 20 seats in 5 columns × 4 rows (numbered 1..20)
 const SEATS: Seat[] = [
-  { n: -1, role: "super", label: "Super", user: { name: "Aria", muted: false, speaking: true, level: 31 } },
-  { n: 0,  role: "owner", label: "Owner", user: { name: "Shakil", muted: false, speaking: true, level: 38 } },
+  { n: -1, role: "super", label: "Super" },
+  { n: 0,  role: "owner", label: "Owner" },
   { n: -2, role: "super", label: "Super" },
-  { n: 1,  role: "seat",  label: "1", user: { name: "Kairo", muted: true, level: 17 } },
+  { n: 1,  role: "seat",  label: "1" },
   { n: 2,  role: "seat",  label: "2" },
-  { n: 3,  role: "seat",  label: "3", user: { name: "Lina", muted: false, level: 12 } },
+  { n: 3,  role: "seat",  label: "3" },
   { n: 4,  role: "seat",  label: "4" },
-  { n: 5,  role: "seat",  label: "5", user: { name: "Noor", muted: false, speaking: true, level: 9 } },
+  { n: 5,  role: "seat",  label: "5" },
   { n: 6,  role: "seat",  label: "6" },
   { n: 7,  role: "seat",  label: "7" },
-  { n: 8,  role: "seat",  label: "8", user: { name: "Tara", muted: false, level: 5 } },
+  { n: 8,  role: "seat",  label: "8" },
   { n: 9,  role: "seat",  label: "9" },
   { n: 10, role: "seat",  label: "10" },
   { n: 11, role: "seat",  label: "11" },
