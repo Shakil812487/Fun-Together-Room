@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import seatPurple from "@/assets/seat-purple.png.asset.json";
 import seatBlue from "@/assets/seat-blue.png.asset.json";
+import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 
 
 // ============ Event cards (rotate one after another) ============
