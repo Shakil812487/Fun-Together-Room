@@ -281,7 +281,7 @@ function VoiceRoom() {
       {/* (floating right-side promos removed — moved below seats) */}
 
       {/* Bottom dock */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-3 pb-3">
+      <nav className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-md items-center gap-2 px-3">
           {/* Say something pill */}
           <button className="flex h-11 flex-1 items-center justify-between gap-2 rounded-full bg-white/[0.06] border border-white/10 pl-4 pr-2 text-[13px] text-white/55 backdrop-blur-md">
