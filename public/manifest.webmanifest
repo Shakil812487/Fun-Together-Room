@@ -1,0 +1,13 @@
+{
+  "name": "FT Meeting",
+  "short_name": "FT Meeting",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0616",
+  "theme_color": "#0a0616",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}

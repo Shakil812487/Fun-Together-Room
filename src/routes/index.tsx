@@ -9,6 +9,7 @@ import {
 import seatPurple from "@/assets/seat-purple.png.asset.json";
 import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
+import { CustomStatusBar } from "@/components/custom-status-bar";
 
 
 // ============ Event cards (rotate one after another) ============
@@ -161,9 +162,14 @@ function VoiceRoom() {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-md px-3 pb-28 pt-2">
+      <div className="relative mx-auto max-w-md px-3 pb-28">
+        {/* Custom in-app status bar (replaces native Android status bar) */}
+        <div className="-mx-3">
+          <CustomStatusBar />
+        </div>
+
         {/* Header */}
-        <header className="flex items-center gap-2">
+        <header className="mt-1 flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-amber-300/30 pl-1 pr-2.5 py-1">
             <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
               <div>SHAKIL<br/>OFFICIAL</div>
@@ -275,7 +281,7 @@ function VoiceRoom() {
       {/* (floating right-side promos removed — moved below seats) */}
 
       {/* Bottom dock */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-3 pb-3">
+      <nav className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-md items-center gap-2 px-3">
           {/* Say something pill */}
           <button className="flex h-11 flex-1 items-center justify-between gap-2 rounded-full bg-white/[0.06] border border-white/10 pl-4 pr-2 text-[13px] text-white/55 backdrop-blur-md">
