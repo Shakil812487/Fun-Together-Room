@@ -9,7 +9,7 @@ import {
 import seatPurple from "@/assets/seat-purple.png.asset.json";
 import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
-import { CustomStatusBar } from "@/components/custom-status-bar";
+
 
 
 // ============ Event cards (rotate one after another) ============
@@ -162,14 +162,9 @@ function VoiceRoom() {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-md px-3 pb-28">
-        {/* Custom in-app status bar (replaces native Android status bar) */}
-        <div className="-mx-3">
-          <CustomStatusBar />
-        </div>
-
+      <div className="relative mx-auto max-w-md px-3 pt-2 pb-28">
         {/* Header */}
-        <header className="mt-1 flex items-center gap-2">
+        <header className="flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-amber-300/30 pl-1 pr-2.5 py-1">
             <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
               <div>SHAKIL<br/>OFFICIAL</div>
