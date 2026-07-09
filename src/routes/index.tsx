@@ -162,9 +162,14 @@ function VoiceRoom() {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-md px-3 pb-28 pt-2">
+      <div className="relative mx-auto max-w-md px-3 pb-28">
+        {/* Custom in-app status bar (replaces native Android status bar) */}
+        <div className="-mx-3">
+          <CustomStatusBar />
+        </div>
+
         {/* Header */}
-        <header className="flex items-center gap-2">
+        <header className="mt-1 flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-amber-300/30 pl-1 pr-2.5 py-1">
             <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
               <div>SHAKIL<br/>OFFICIAL</div>
