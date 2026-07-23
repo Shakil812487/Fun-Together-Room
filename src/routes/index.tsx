@@ -4,7 +4,7 @@ import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
   Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
   Inbox, Speaker, Gamepad2, Smile,
-  X, Plus, ChevronRight, Coins, Wifi,
+  X, Plus, ChevronRight, Coins,
 } from "lucide-react";
 import seatPurple from "@/assets/seat-purple.png.asset.json";
 import seatBlue from "@/assets/seat-blue.png.asset.json";
