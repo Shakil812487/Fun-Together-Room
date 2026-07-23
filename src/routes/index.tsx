@@ -111,6 +111,7 @@ function VoiceRoom() {
   const [qty, setQty] = useState(1);
   const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
+  const ping = useLivePing();
 
   const occupiedSeats = SEATS.filter((s) => s.user);
   const targetSeat = selectedSeat !== null ? SEATS.find((s) => s.n === selectedSeat) ?? null : null;
