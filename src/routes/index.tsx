@@ -192,21 +192,34 @@ function VoiceRoom() {
           </div>
         </header>
 
-        {/* Ranking menubar — unique pill row */}
+        {/* Ranking menubar — premium trophy pill + live ping */}
         <div className="mt-2 flex items-center gap-1.5">
           <button
             onClick={() => setRankingOpen(true)}
-            className="flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500/30 via-amber-400/20 to-transparent border border-amber-300/40 pl-1.5 pr-2 py-0.5 backdrop-blur-md active:scale-95 transition-transform"
+            className="group relative flex items-center gap-1.5 rounded-full pl-1 pr-2.5 py-0.5 active:scale-95 transition-transform"
+            style={{
+              background: "linear-gradient(135deg, rgba(120,60,10,0.55), rgba(60,30,5,0.55))",
+              border: "1px solid rgba(255,210,120,0.55)",
+              boxShadow: "0 0 12px rgba(255,190,80,0.35), inset 0 0 8px rgba(255,220,140,0.15)",
+              backdropFilter: "blur(8px)",
+            }}
           >
-            <Trophy className="h-3.5 w-3.5 text-amber-300" fill="currentColor" />
-            <span className="text-[11px] font-black bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">803M</span>
-            <ChevronRight className="h-3 w-3 text-amber-200/80" />
+            <span className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-amber-300/0 via-amber-200/25 to-amber-300/0 opacity-60 animate-pulse" />
+            <span className="relative grid h-6 w-6 place-items-center">
+              <img src={trophyGold.url} alt="" className="h-6 w-6 object-contain drop-shadow-[0_0_6px_rgba(255,200,80,0.9)]" />
+            </span>
+            <span className="relative text-[11px] font-black tracking-wide bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow">
+              803M
+            </span>
+            <span className="relative text-[9px] font-bold uppercase tracking-widest text-amber-200/70">Rank</span>
+            <ChevronRight className="relative h-3 w-3 text-amber-200/80" />
           </button>
-          <div className="ml-auto flex items-center gap-1 rounded-full bg-black/40 border border-emerald-400/30 px-2 py-0.5 backdrop-blur-md">
-            <Wifi className="h-3 w-3 text-emerald-300" />
-            <span className="text-[11px] font-bold text-emerald-300">28ms</span>
+          <div className="ml-auto flex items-center gap-1.5 rounded-full bg-black/45 border border-white/10 px-2 py-0.5 backdrop-blur-md">
+            <SignalBars ping={ping} />
+            <span className={`text-[11px] font-bold tabular-nums ${pingColor(ping)}`}>{ping}ms</span>
           </div>
         </div>
+
 
         {/* Top row: Super | Owner | Super */}
         <div className="mt-5 grid grid-cols-3 place-items-center gap-3">
