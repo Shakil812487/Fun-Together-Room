@@ -11,7 +11,52 @@ import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
 
+// ============ Live ping hook ============
+function useLivePing() {
+  const [ping, setPing] = useState<number>(28);
+  useEffect(() => {
+    let cancelled = false;
+    const measure = async () => {
+      const t0 = performance.now();
+      try {
+        await fetch(`${window.location.origin}/manifest.webmanifest?_=${Date.now()}`, {
+          cache: "no-store",
+          method: "HEAD",
+        });
+        const dt = Math.round(performance.now() - t0);
+        if (!cancelled) setPing(Math.max(1, Math.min(999, dt)));
+      } catch {
+        if (!cancelled) setPing(999);
+      }
+    };
+    measure();
+    const id = setInterval(measure, 3000);
+    return () => { cancelled = true; clearInterval(id); };
+  }, []);
+  return ping;
+}
 
+function pingColor(ms: number) {
+  if (ms < 80) return "text-emerald-300";
+  if (ms < 200) return "text-amber-300";
+  return "text-rose-400";
+}
+
+function SignalBars({ ping }: { ping: number }) {
+  const level = ping < 60 ? 4 : ping < 120 ? 3 : ping < 250 ? 2 : 1;
+  const color = pingColor(ping).replace("text-", "bg-");
+  return (
+    <span className="flex items-end gap-[2px] h-3">
+      {[1, 2, 3, 4].map((i) => (
+        <span
+          key={i}
+          className={`w-[3px] rounded-sm transition-all ${i <= level ? color : "bg-white/20"}`}
+          style={{ height: `${i * 25}%` }}
+        />
+      ))}
+    </span>
+  );
+}
 
 // ============ Event cards (rotate one after another) ============
 const EVENT_CARDS = [
