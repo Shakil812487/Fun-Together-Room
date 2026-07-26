@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PanelRouteImport } from './routes/panel'
+import { Route as FamilyRouteImport } from './routes/family'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
@@ -40,6 +41,11 @@ import { Route as AuthenticatedOwnerAgenciesRouteImport } from './routes/_authen
 const PanelRoute = PanelRouteImport.update({
   id: '/panel',
   path: '/panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamilyRoute = FamilyRouteImport.update({
+  id: '/family',
+  path: '/family',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -187,6 +193,7 @@ const AuthenticatedOwnerAgenciesRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/family': typeof FamilyRoute
   '/panel': typeof PanelRoute
   '/owner': typeof AuthenticatedOwnerRouteWithChildren
   '/owner/agencies': typeof AuthenticatedOwnerAgenciesRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/family': typeof FamilyRoute
   '/panel': typeof PanelRoute
   '/owner/agencies': typeof AuthenticatedOwnerAgenciesRoute
   '/owner/analytics': typeof AuthenticatedOwnerAnalyticsRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/family': typeof FamilyRoute
   '/panel': typeof PanelRoute
   '/_authenticated/owner': typeof AuthenticatedOwnerRouteWithChildren
   '/_authenticated/owner/agencies': typeof AuthenticatedOwnerAgenciesRoute
@@ -274,6 +283,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/family'
     | '/panel'
     | '/owner'
     | '/owner/agencies'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/family'
     | '/panel'
     | '/owner/agencies'
     | '/owner/analytics'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/family'
     | '/panel'
     | '/_authenticated/owner'
     | '/_authenticated/owner/agencies'
@@ -360,6 +372,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  FamilyRoute: typeof FamilyRoute
   PanelRoute: typeof PanelRoute
 }
 
@@ -370,6 +383,13 @@ declare module '@tanstack/react-router' {
       path: '/panel'
       fullPath: '/panel'
       preLoaderRoute: typeof PanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family': {
+      id: '/family'
+      path: '/family'
+      fullPath: '/family'
+      preLoaderRoute: typeof FamilyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -625,6 +645,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  FamilyRoute: FamilyRoute,
   PanelRoute: PanelRoute,
 }
 export const routeTree = rootRouteImport

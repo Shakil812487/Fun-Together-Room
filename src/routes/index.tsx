@@ -10,6 +10,8 @@ import seatPurple from "@/assets/seat-purple.png.asset.json";
 import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
+import { FamilyBadge, CreateFamilyChip, useMyFamily } from "@/components/family-badge";
+
 
 // ============ Live ping hook ============
 function useLivePing() {
@@ -157,6 +159,8 @@ function VoiceRoom() {
   const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
   const ping = useLivePing();
+  const { data: myFamily } = useMyFamily();
+
 
   const occupiedSeats = SEATS.filter((s) => s.user);
   const targetSeat = selectedSeat !== null ? SEATS.find((s) => s.n === selectedSeat) ?? null : null;
@@ -263,7 +267,12 @@ function VoiceRoom() {
             <span className={`text-[9px] font-bold tabular-nums ${pingColor(ping)}`}>{ping}ms</span>
           </div>
 
+          {/* Family shortcut badge — top right */}
+          <div className="ml-auto min-w-0">
+            {myFamily ? <FamilyBadge family={myFamily} /> : <CreateFamilyChip />}
+          </div>
         </div>
+
 
 
         {/* Top row: Super | Owner | Super */}
