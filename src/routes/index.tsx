@@ -263,7 +263,12 @@ function VoiceRoom() {
             <span className={`text-[9px] font-bold tabular-nums ${pingColor(ping)}`}>{ping}ms</span>
           </div>
 
+          {/* Family shortcut badge — top right */}
+          <div className="ml-auto min-w-0">
+            {myFamily ? <FamilyBadge family={myFamily} /> : <CreateFamilyChip />}
+          </div>
         </div>
+
 
 
         {/* Top row: Super | Owner | Super */}
