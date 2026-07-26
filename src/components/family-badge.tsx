@@ -1,0 +1,100 @@
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { supabase } from "@/integrations/supabase/client";
+
+export type FamilyBadgeData = {
+  id: string;
+  name: string;
+  tag: string | null;
+  avatar_url: string | null;
+  badge_color: string;
+};
+
+export const BADGE_THEMES: Record<string, { from: string; to: string; ring: string; text: string }> = {
+  crimson: { from: "rgba(150,20,60,0.92)", to: "rgba(190,80,70,0.92)", ring: "rgba(255,205,120,0.95)", text: "#FDF2D0" },
+  violet: { from: "rgba(90,30,160,0.92)", to: "rgba(180,60,190,0.92)", ring: "rgba(230,200,255,0.95)", text: "#F6ECFF" },
+  gold: { from: "rgba(140,95,10,0.92)", to: "rgba(215,165,45,0.92)", ring: "rgba(255,235,170,0.95)", text: "#FFF7DA" },
+  ocean: { from: "rgba(10,70,140,0.92)", to: "rgba(35,150,190,0.92)", ring: "rgba(180,235,255,0.95)", text: "#EAF8FF" },
+  emerald: { from: "rgba(10,90,60,0.92)", to: "rgba(40,170,110,0.92)", ring: "rgba(190,255,225,0.95)", text: "#EAFFF5" },
+};
+
+export function useMyFamily() {
+  return useQuery({
+    queryKey: ["my-family"],
+    queryFn: async (): Promise<FamilyBadgeData | null> => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return null;
+      const { data } = await (supabase as any)
+        .from("family_members")
+        .select("families(id,name,tag,avatar_url,badge_color)")
+        .eq("user_id", auth.user.id)
+        .maybeSingle();
+      return (data?.families as FamilyBadgeData) ?? null;
+    },
+  });
+}
+
+/** Family shortcut badge — shown in the room for every member of a family. */
+export function FamilyBadge({
+  family,
+  size = "sm",
+  asLink = true,
+}: {
+  family: FamilyBadgeData;
+  size?: "sm" | "md";
+  asLink?: boolean;
+}) {
+  const theme = BADGE_THEMES[family.badge_color] ?? BADGE_THEMES.crimson;
+  const h = size === "sm" ? "h-[22px]" : "h-8";
+  const av = size === "sm" ? "h-[18px] w-[18px]" : "h-6 w-6";
+  const label = (family.tag || family.name).toUpperCase();
+
+  const inner = (
+    <span
+      className={`inline-flex ${h} max-w-[150px] items-center gap-1 rounded-full pl-[2px] pr-2 backdrop-blur-md active:scale-95 transition-transform`}
+      style={{
+        background: `linear-gradient(100deg, ${theme.from}, ${theme.to})`,
+        border: `1px solid ${theme.ring}`,
+        boxShadow: `0 0 10px ${theme.from}, inset 0 0 8px rgba(255,255,255,0.14)`,
+      }}
+    >
+      <span
+        className={`${av} shrink-0 overflow-hidden rounded-full`}
+        style={{ border: `1.5px solid ${theme.ring}`, boxShadow: `0 0 6px ${theme.ring}` }}
+      >
+        {family.avatar_url ? (
+          <img src={family.avatar_url} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <span className="grid h-full w-full place-items-center bg-black/50 text-[8px] font-black" style={{ color: theme.text }}>
+            {label.slice(0, 1)}
+          </span>
+        )}
+      </span>
+      <span
+        className="truncate text-[9px] font-black italic tracking-wider"
+        style={{ color: theme.text, textShadow: "0 1px 2px rgba(0,0,0,0.55)" }}
+      >
+        {label}
+      </span>
+    </span>
+  );
+
+  if (!asLink) return inner;
+  return (
+    <Link to="/family" aria-label={`Family ${label}`}>
+      {inner}
+    </Link>
+  );
+}
+
+/** Shown when the user has no family yet. */
+export function CreateFamilyChip() {
+  return (
+    <Link
+      to="/family"
+      className="inline-flex h-[22px] items-center gap-1 rounded-full border border-amber-300/40 bg-black/45 px-2 text-[9px] font-bold text-amber-200 backdrop-blur-md active:scale-95 transition-transform"
+    >
+      + Family
+    </Link>
+  );
+}
