@@ -218,6 +218,68 @@ export type Database = {
         }
         Relationships: []
       }
+      families: {
+        Row: {
+          avatar_url: string | null
+          badge_color: string
+          created_at: string
+          id: string
+          name: string
+          owner_id: string
+          tag: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          badge_color?: string
+          created_at?: string
+          id?: string
+          name: string
+          owner_id: string
+          tag?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          badge_color?: string
+          created_at?: string
+          id?: string
+          name?: string
+          owner_id?: string
+          tag?: string | null
+        }
+        Relationships: []
+      }
+      family_members: {
+        Row: {
+          family_id: string
+          id: string
+          joined_at: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          family_id: string
+          id?: string
+          joined_at?: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          family_id?: string
+          id?: string
+          joined_at?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "family_members_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "families"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feature_flags: {
         Row: {
           description: string | null
@@ -614,6 +676,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_family: {
+        Args: {
+          _avatar_url: string
+          _badge_color: string
+          _name: string
+          _tag: string
+        }
+        Returns: string
+      }
       get_my_roles: {
         Args: never
         Returns: {
