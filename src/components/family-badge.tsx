@@ -100,49 +100,166 @@ export function CreateFamilyChip() {
   );
 }
 
+/* ------------------------------------------------------------------ *
+ * Official Fun Together Family Tag
+ * Currently renders: family photo + family name.
+ * The data contract below is intentionally future-proof so the whole
+ * family system can plug in later without rebuilding this component.
+ * ------------------------------------------------------------------ */
+
+export type FamilyTagData = FamilyBadgeData & {
+  level?: number | null;
+  owner_id?: string | null;
+  leader_id?: string | null;
+  co_leader_id?: string | null;
+  admin_ids?: string[] | null;
+  members_count?: number | null;
+  online_count?: number | null;
+  active_rooms?: number | null;
+  weekly_contribution?: number | null;
+  monthly_contribution?: number | null;
+  ranking?: number | null;
+  announcement?: string | null;
+  join_requests?: number | null;
+  achievements?: string[] | null;
+  badge?: string | null;
+  verified?: boolean | null;
+  events?: unknown[] | null;
+};
+
+export type FamilyTagTheme = {
+  key: string;
+  /** Applied to the PNG frame — keeps the original artwork, only re-tints it. */
+  filter: string;
+  plate: string;
+  text: string;
+  ring: string;
+  glow: string;
+};
+
+export const FAMILY_TAG_THEMES: Record<string, FamilyTagTheme> = {
+  bronze: {
+    key: "bronze",
+    filter: "hue-rotate(-12deg) saturate(0.72) brightness(0.92)",
+    plate: "linear-gradient(180deg, #7a4118, #4a2409)",
+    text: "#F3C98B",
+    ring: "rgba(205,140,80,0.95)",
+    glow: "0 0 6px rgba(190,120,60,0.45)",
+  },
+  silver: {
+    key: "silver",
+    filter: "grayscale(0.85) brightness(1.12)",
+    plate: "linear-gradient(180deg, #6b7280, #3b4048)",
+    text: "#F1F5F9",
+    ring: "rgba(226,232,240,0.95)",
+    glow: "0 0 6px rgba(203,213,225,0.45)",
+  },
+  gold: {
+    key: "gold",
+    filter: "none",
+    plate: "linear-gradient(180deg, #8d0f10, #5d0708)",
+    text: "#FFD87A",
+    ring: "rgba(255,214,122,0.95)",
+    glow: "0 0 6px rgba(255,190,80,0.45)",
+  },
+  royal: {
+    key: "royal",
+    filter: "hue-rotate(255deg) saturate(1.05)",
+    plate: "linear-gradient(180deg, #4c1d95, #2e1065)",
+    text: "#EBD9FF",
+    ring: "rgba(216,180,254,0.95)",
+    glow: "0 0 6px rgba(168,85,247,0.5)",
+  },
+  diamond: {
+    key: "diamond",
+    filter: "hue-rotate(190deg) saturate(1.15)",
+    plate: "linear-gradient(180deg, #0e4c86, #062b52)",
+    text: "#D6F1FF",
+    ring: "rgba(147,220,255,0.95)",
+    glow: "0 0 6px rgba(56,189,248,0.5)",
+  },
+  legendary: {
+    key: "legendary",
+    filter: "saturate(1.25) brightness(1.08)",
+    plate: "linear-gradient(180deg, #a1121a, #4a0a2c)",
+    text: "#FFE9A8",
+    ring: "rgba(255,236,170,0.98)",
+    glow: "0 0 10px rgba(255,190,80,0.7)",
+  },
+};
+
+export function familyThemeForLevel(level?: number | null): FamilyTagTheme {
+  const l = level ?? 21;
+  if (l <= 10) return FAMILY_TAG_THEMES.bronze;
+  if (l <= 20) return FAMILY_TAG_THEMES.silver;
+  if (l <= 40) return FAMILY_TAG_THEMES.gold;
+  if (l <= 60) return FAMILY_TAG_THEMES.royal;
+  if (l <= 80) return FAMILY_TAG_THEMES.diamond;
+  return FAMILY_TAG_THEMES.legendary;
+}
+
 /** Premium PNG family tag — dynamic DP (left) + family name (right). Whole tag is clickable. */
 export function FamilyTag({
   family,
   onOpen,
+  className = "",
 }: {
-  family: FamilyBadgeData | null;
-  onOpen?: () => void;
+  family: FamilyTagData | null;
+  onOpen?: (family: FamilyTagData | null) => void;
+  className?: string;
 }) {
   const name = (family?.tag || family?.name || "FT Official").toUpperCase();
-  const handleClick = () => {
-    // Placeholder — family profile page opens here in the future.
-    onOpen?.();
-  };
+  const theme = familyThemeForLevel(family?.level);
 
   return (
     <button
       type="button"
-      onClick={handleClick}
+      onClick={() => onOpen?.(family)}
       aria-label={`Family ${name}`}
-      className="relative block h-[40px] w-[147px] shrink-0 active:scale-95 transition-transform"
+      title={name}
+      className={`relative block h-[30px] w-[112px] max-w-full shrink-0 select-none transition-transform active:scale-95 sm:h-[32px] sm:w-[120px] ${className}`}
+      style={{ filter: `drop-shadow(${theme.glow})` }}
     >
-      <img src={familyTagFrame.url} alt="" className="h-full w-full object-contain" />
+      <img
+        src={familyTagFrame.url}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="h-full w-full object-contain"
+        style={{ filter: theme.filter, imageRendering: "auto" }}
+      />
       {/* Dynamic family DP inside the left medallion */}
       <span className="absolute left-[4.6%] top-[13%] h-[72%] w-[19.5%] overflow-hidden rounded-full">
         {family?.avatar_url ? (
-          <img src={family.avatar_url} alt="" className="h-full w-full rounded-full object-cover" />
+          <img
+            src={family.avatar_url}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full rounded-full object-cover object-top"
+          />
         ) : (
-          <span className="grid h-full w-full place-items-center rounded-full bg-[#3b0709] text-[9px] font-black text-amber-200">
+          <span
+            className="grid h-full w-full place-items-center rounded-full bg-[#3b0709] text-[8px] font-black"
+            style={{ color: theme.text }}
+          >
             {name.slice(0, 1)}
           </span>
         )}
       </span>
       {/* Dynamic family name over the plate */}
       <span
-        className="absolute left-[30%] right-[5%] top-1/2 -translate-y-1/2 truncate rounded-full px-1 text-center text-[10px] font-black italic tracking-wide"
+        className="absolute left-[30%] right-[5%] top-1/2 flex -translate-y-1/2 items-center justify-center truncate rounded-full px-1 text-[9px] font-black italic leading-none tracking-wide sm:text-[10px]"
         style={{
-          background: "linear-gradient(180deg, #8d0f10, #5d0708)",
-          color: "#FFD87A",
+          background: theme.plate,
+          color: theme.text,
           textShadow: "0 1px 2px rgba(0,0,0,0.6)",
         }}
       >
-        {name}
+        <span className="truncate">{name}</span>
       </span>
     </button>
   );
 }
+
