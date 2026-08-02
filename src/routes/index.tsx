@@ -197,21 +197,8 @@ function VoiceRoom() {
             "radial-gradient(ellipse at 50% 30%, oklch(0.72 0.2 340 / 0.35), transparent 55%), radial-gradient(ellipse at 85% 5%, oklch(0.82 0.15 60 / 0.25), transparent 50%), radial-gradient(ellipse at 10% 90%, oklch(0.65 0.2 240 / 0.2), transparent 55%)",
         }}
       />
-      <div className="pointer-events-none absolute inset-0">
-        {[...Array(14)].map((_, i) => (
-          <Sparkles
-            key={i}
-            className="absolute text-amber-200/30 animate-pulse"
-            style={{
-              top: `${(i * 53) % 95}%`,
-              left: `${(i * 37 + 7) % 95}%`,
-              width: `${8 + (i % 4) * 3}px`,
-              height: `${8 + (i % 4) * 3}px`,
-              animationDelay: `${i * 0.3}s`,
-            }}
-          />
-        ))}
-      </div>
+
+
 
       <div className="relative mx-auto max-w-md px-3 pt-2 pb-28">
         {/* Header */}
