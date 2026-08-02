@@ -123,7 +123,7 @@ export function FamilyTag({
     >
       <img src={familyTagFrame.url} alt="" className="h-full w-full object-contain" />
       {/* Dynamic family DP inside the left medallion */}
-      <span className="absolute left-[1.5%] top-1/2 h-[74%] w-[22%] -translate-y-1/2 overflow-hidden rounded-full">
+      <span className="absolute left-[2.8%] top-[8%] h-[84%] w-[24%] overflow-hidden rounded-full">
         {family?.avatar_url ? (
           <img src={family.avatar_url} alt="" className="h-full w-full rounded-full object-cover" />
         ) : (
