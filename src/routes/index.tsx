@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
-  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
+  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Home,
   Inbox, Speaker, Gamepad2, Smile,
   X, Plus, ChevronRight, Coins,
 } from "lucide-react";
@@ -10,7 +10,7 @@ import seatPurple from "@/assets/seat-purple.png.asset.json";
 import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
-import { FamilyBadge, CreateFamilyChip, useMyFamily } from "@/components/family-badge";
+import { FamilyTag, useMyFamily } from "@/components/family-badge";
 
 
 // ============ Live ping hook ============
@@ -197,21 +197,8 @@ function VoiceRoom() {
             "radial-gradient(ellipse at 50% 30%, oklch(0.72 0.2 340 / 0.35), transparent 55%), radial-gradient(ellipse at 85% 5%, oklch(0.82 0.15 60 / 0.25), transparent 50%), radial-gradient(ellipse at 10% 90%, oklch(0.65 0.2 240 / 0.2), transparent 55%)",
         }}
       />
-      <div className="pointer-events-none absolute inset-0">
-        {[...Array(14)].map((_, i) => (
-          <Sparkles
-            key={i}
-            className="absolute text-amber-200/30 animate-pulse"
-            style={{
-              top: `${(i * 53) % 95}%`,
-              left: `${(i * 37 + 7) % 95}%`,
-              width: `${8 + (i % 4) * 3}px`,
-              height: `${8 + (i % 4) * 3}px`,
-              animationDelay: `${i * 0.3}s`,
-            }}
-          />
-        ))}
-      </div>
+
+
 
       <div className="relative mx-auto max-w-md px-3 pt-2 pb-28">
         {/* Header */}
@@ -269,7 +256,7 @@ function VoiceRoom() {
 
           {/* Family shortcut badge — top right */}
           <div className="ml-auto min-w-0">
-            {myFamily ? <FamilyBadge family={myFamily} /> : <CreateFamilyChip />}
+            <FamilyTag family={myFamily ?? null} />
           </div>
         </div>
 
