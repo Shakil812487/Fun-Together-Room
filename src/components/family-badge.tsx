@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import familyTagFrame from "@/assets/family-tag.png.asset.json";
 
 export type FamilyBadgeData = {
   id: string;
@@ -96,5 +97,52 @@ export function CreateFamilyChip() {
     >
       + Family
     </Link>
+  );
+}
+
+/** Premium PNG family tag — dynamic DP (left) + family name (right). Whole tag is clickable. */
+export function FamilyTag({
+  family,
+  onOpen,
+}: {
+  family: FamilyBadgeData | null;
+  onOpen?: () => void;
+}) {
+  const name = (family?.tag || family?.name || "FT Official").toUpperCase();
+  const handleClick = () => {
+    // Placeholder — family profile page opens here in the future.
+    onOpen?.();
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-label={`Family ${name}`}
+      className="relative block h-[34px] w-[125px] shrink-0 active:scale-95 transition-transform"
+    >
+      <img src={familyTagFrame.url} alt="" className="h-full w-full object-contain" />
+      {/* Dynamic family DP inside the left medallion */}
+      <span className="absolute left-[1.5%] top-1/2 h-[74%] w-[22%] -translate-y-1/2 overflow-hidden rounded-full">
+        {family?.avatar_url ? (
+          <img src={family.avatar_url} alt="" className="h-full w-full rounded-full object-cover" />
+        ) : (
+          <span className="grid h-full w-full place-items-center rounded-full bg-[#3b0709] text-[9px] font-black text-amber-200">
+            {name.slice(0, 1)}
+          </span>
+        )}
+      </span>
+      {/* Dynamic family name over the plate */}
+      <span
+        className="absolute left-[30%] right-[5%] top-1/2 -translate-y-1/2 truncate rounded-full px-1 text-center text-[10px] font-black italic tracking-wide"
+        style={{
+          background: "linear-gradient(180deg, #8d0f10, #5d0708)",
+          color: "#FFD87A",
+          textShadow: "0 1px 2px rgba(0,0,0,0.6)",
+        }}
+      >
+        {name}
+      </span>
+    </button>
   );
 }
