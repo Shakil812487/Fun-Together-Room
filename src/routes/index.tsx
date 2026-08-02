@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Pencil, Mic, MicOff,
-  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Sparkles, Home,
+  Volume2, MessageCircle, Gift, LayoutGrid, Crown, Home,
   Inbox, Speaker, Gamepad2, Smile,
   X, Plus, ChevronRight, Coins,
 } from "lucide-react";
@@ -10,7 +10,7 @@ import seatPurple from "@/assets/seat-purple.png.asset.json";
 import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
-import { FamilyBadge, CreateFamilyChip, useMyFamily } from "@/components/family-badge";
+import { FamilyTag, useMyFamily } from "@/components/family-badge";
 
 
 // ============ Live ping hook ============
@@ -256,7 +256,7 @@ function VoiceRoom() {
 
           {/* Family shortcut badge — top right */}
           <div className="ml-auto min-w-0">
-            {myFamily ? <FamilyBadge family={myFamily} /> : <CreateFamilyChip />}
+            <FamilyTag family={myFamily ?? null} />
           </div>
         </div>
 
