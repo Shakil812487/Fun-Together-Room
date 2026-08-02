@@ -119,11 +119,11 @@ export function FamilyTag({
       type="button"
       onClick={handleClick}
       aria-label={`Family ${name}`}
-      className="relative block h-[34px] w-[125px] shrink-0 active:scale-95 transition-transform"
+      className="relative block h-[40px] w-[147px] shrink-0 active:scale-95 transition-transform"
     >
       <img src={familyTagFrame.url} alt="" className="h-full w-full object-contain" />
       {/* Dynamic family DP inside the left medallion */}
-      <span className="absolute left-[3.2%] top-[4%] h-[85%] w-[22.6%] overflow-hidden rounded-full">
+      <span className="absolute left-[4.6%] top-[13%] h-[72%] w-[19.5%] overflow-hidden rounded-full">
         {family?.avatar_url ? (
           <img src={family.avatar_url} alt="" className="h-full w-full rounded-full object-cover" />
         ) : (
