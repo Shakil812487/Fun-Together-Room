@@ -1,6 +1,6 @@
-import { Link, useRouterState, useNavigate } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  LayoutDashboard, Users, Crown, Building2, Coins, ShieldCheck, LogOut, Home,
+  LayoutDashboard, Users, Crown, Building2, Coins, ShieldCheck, Home,
   Mic2, Gift, Receipt, Megaphone, Ban, ScrollText, LifeBuoy, BarChart3, Settings,
   Globe2, UserCog, Wallet, EyeOff, Smartphone, Ghost, ToggleLeft,
 } from "lucide-react";
@@ -8,8 +8,6 @@ import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
 } from "@/components/ui/sidebar";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
 
 type Item = { title: string; url: string; icon: any; exact?: boolean };
 
@@ -82,16 +80,9 @@ export function OwnerSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const path = useRouterState({ select: (r) => r.location.pathname });
-  const navigate = useNavigate();
 
   const isActive = (url: string, exact?: boolean) =>
     exact ? path === url : path === url || path.startsWith(url + "/");
-
-  const signOut = async () => {
-    await supabase.auth.signOut();
-    toast.success("সাইন আউট হয়েছে");
-    navigate({ to: "/auth" });
-  };
 
   return (
     <Sidebar collapsible="icon">
@@ -139,12 +130,6 @@ export function OwnerSidebar() {
                 <Home className="h-4 w-4" />
                 {!collapsed && <span>Voice Room</span>}
               </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton onClick={signOut} tooltip="Sign Out">
-              <LogOut className="h-4 w-4" />
-              {!collapsed && <span>Sign Out</span>}
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
