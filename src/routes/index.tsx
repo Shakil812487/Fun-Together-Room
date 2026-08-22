@@ -300,9 +300,8 @@ function VoiceRoom() {
 
         {/* System warning notice — compact safety notice */}
         <div className="mt-3 flex items-start justify-center gap-1 px-1">
-          <AlertTriangle className="mt-[1px] h-3 w-3 shrink-0 text-amber-300/80" />
           <p className="text-center text-[10px] leading-tight text-white/60">
-            Please respect everyone in the room. No spam, abuse, harassment, fake information or illegal content. Violations may result in action. Enjoy Fun Together responsibly.
+            ⚠️ Please respect everyone in the room. No spam, abuse, harassment, fake information or illegal content. Violations may result in action. Enjoy Fun Together responsibly.
           </p>
         </div>
 
