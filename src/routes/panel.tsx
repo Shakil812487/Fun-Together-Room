@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Crown, Shield, Users, LogIn, ArrowLeft, Sparkles, LayoutDashboard } from "lucide-react";
+import { Crown, Users, ArrowLeft, Sparkles, LayoutDashboard } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/panel")({
@@ -55,7 +55,7 @@ function PanelHub() {
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">আপনার প্যানেল</h1>
           <p className="text-muted-foreground mt-2">
-            {loading ? "Loading..." : email ? `Signed in as ${email}` : "Sign in to access your panel"}
+            সব প্যানেল এখন উন্মুক্ত (লগইন সাময়িকভাবে বন্ধ)
           </p>
           {roles.length > 0 && (
             <div className="flex flex-wrap gap-2 mt-3">
