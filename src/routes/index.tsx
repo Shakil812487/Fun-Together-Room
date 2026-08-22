@@ -200,7 +200,7 @@ function VoiceRoom() {
 
 
 
-      <div className="relative mx-auto max-w-md px-3 pt-2 pb-28">
+      <div className="relative mx-auto flex min-h-screen max-w-md flex-col px-3 pt-2 pb-28">
         {/* Header */}
         <header className="flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-amber-300/30 pl-1 pr-2.5 py-1">
