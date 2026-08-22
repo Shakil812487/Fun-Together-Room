@@ -69,48 +69,20 @@ function PanelHub() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {!email && (
-            <PanelCard
-              to="/auth"
-              icon={<LogIn className="h-6 w-6" />}
-              title="Sign In / Sign Up"
-              desc="Login to access your panels"
-              accent="from-primary/30 to-primary/10"
-            />
-          )}
-
-          {isOwner && (
-            <>
-              <PanelCard
-                to="/owner"
-                icon={<Crown className="h-6 w-6" />}
-                title="Owner Panel"
-                desc="Dashboard and overview"
-                accent="from-yellow-500/30 to-orange-500/10"
-              />
-              <PanelCard
-                to="/owner/users"
-                icon={<Users className="h-6 w-6" />}
-                title="Users & Roles"
-                desc="Manage users and assign roles"
-                accent="from-blue-500/30 to-cyan-500/10"
-              />
-            </>
-          )}
-
-          {email && !isOwner && (
-            <div className="md:col-span-2 p-6 rounded-2xl border border-border/60 bg-card/50 backdrop-blur">
-              <div className="flex items-start gap-3">
-                <Shield className="h-6 w-6 text-muted-foreground mt-1" />
-                <div>
-                  <h3 className="font-semibold">No panel access yet</h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    আপনার একাউন্টে এখনো কোনো admin role assign করা হয়নি। Owner কে role assign করতে বলুন।
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
+          <PanelCard
+            to="/owner"
+            icon={<Crown className="h-6 w-6" />}
+            title="Owner Panel"
+            desc="Dashboard and overview"
+            accent="from-yellow-500/30 to-orange-500/10"
+          />
+          <PanelCard
+            to="/owner/users"
+            icon={<Users className="h-6 w-6" />}
+            title="Users & Roles"
+            desc="Manage users and assign roles"
+            accent="from-blue-500/30 to-cyan-500/10"
+          />
 
           <PanelCard
             to="/"
@@ -121,14 +93,6 @@ function PanelHub() {
           />
         </div>
 
-        {email && (
-          <button
-            onClick={async () => { await supabase.auth.signOut(); }}
-            className="mt-8 text-sm text-muted-foreground hover:text-destructive"
-          >
-            Sign out
-          </button>
-        )}
       </main>
     </div>
   );
