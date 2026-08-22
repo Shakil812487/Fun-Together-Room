@@ -299,9 +299,12 @@ function VoiceRoom() {
         </div>
 
         {/* System warning notice — compact safety notice */}
-        <div className="mt-3 flex items-start justify-center gap-1 px-1">
-          <p className="text-center text-[10px] leading-tight text-white/60">
-            ⚠️ Please respect everyone in the room. No spam, abuse, harassment, fake information or illegal content. Violations may result in action. Enjoy Fun Together responsibly.
+        <div className="mt-3 rounded-xl bg-black/55 backdrop-blur-md border border-cyan-400/15 px-2.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
+          <p className="text-[11px] leading-snug text-cyan-100/90">
+            <span className="text-amber-300 font-semibold">⚠️ Warning:</span>{" "}
+            Please respect everyone in the room. No spam, abuse, harassment,{" "}
+            <span className="text-cyan-300 font-semibold">fake information</span> or{" "}
+            <span className="text-rose-300 font-semibold">illegal content</span>. Violations may result in action. Enjoy Fun Together responsibly.
           </p>
         </div>
 
