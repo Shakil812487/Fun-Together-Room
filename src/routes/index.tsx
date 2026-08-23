@@ -298,44 +298,42 @@ function VoiceRoom() {
           })}
         </div>
 
-        {/* System warning notice — compact safety notice */}
-        <div className="mt-3 rounded-xl bg-black/55 backdrop-blur-md border border-cyan-400/15 px-2.5 py-1.5 shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
-          <p className="text-[11px] leading-snug text-cyan-100/90">
-            <span className="text-amber-300 font-semibold">⚠️ Warning:</span>{" "}
-            Please respect everyone in the room. No spam, abuse, harassment,{" "}
-            <span className="text-cyan-300 font-semibold">fake information</span> or{" "}
-            <span className="text-rose-300 font-semibold">illegal content</span>. Violations may result in action. Enjoy Fun Together responsibly.
-          </p>
-        </div>
+        {/* Message column (left) + event banner (right) — same row, like reference */}
+        <div className="mt-3 flex items-start gap-2">
+          <div className="min-w-0 flex-1 space-y-2">
+            {/* System warning notice */}
+            <div className="rounded-xl bg-black/45 backdrop-blur-md border border-cyan-400/15 px-2.5 py-1.5">
+              <p className="text-[11px] leading-snug text-cyan-100/90">
+                <span className="text-amber-300 font-semibold">⚠️ Warning:</span>{" "}
+                Please respect everyone in the room. No spam, abuse, harassment,{" "}
+                <span className="text-cyan-300 font-semibold">fake information</span> or{" "}
+                <span className="text-rose-300 font-semibold">illegal content</span>. Violations may result in action. Enjoy Fun Together responsibly.
+              </p>
+            </div>
 
-        {/* Event banner — square box on right side */}
-        <div className="mt-3 flex justify-end">
-          <EventCarousel />
-        </div>
+            {/* Entry effect banner (animated) */}
+            <div className="relative overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
+              <div className="relative flex items-center gap-2 text-[12px]">
+                <Crown className="h-4 w-4 shrink-0 text-amber-300" fill="currentColor" />
+                <span className="font-bold text-amber-100">VIP</span>
+                <span className="truncate text-white/95">Noor entered with</span>
+                <span className="font-bold text-rose-200">🐉</span>
+              </div>
+              <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 animate-[shimmer_2.5s_linear_infinite]" />
+            </div>
 
-
-        {/* Entry effect banner (animated) */}
-        <div className="mt-4 relative overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
-          <div className="relative flex items-center gap-2 text-[12px]">
-            <Crown className="h-4 w-4 text-amber-300" fill="currentColor" />
-            <span className="font-bold text-amber-100">VIP</span>
-            <span className="text-white/95">Noor entered with</span>
-            <span className="font-bold text-rose-200">🐉 Dragon</span>
+            {/* Chat / Notices */}
+            <ChatBubble level={24} name="Aria" color="text-pink" msg="Hi everyone 👋" />
+            <ChatBubble level={17} name="Kairo" color="text-cyan" vip msg="Let's start the music 🎶" />
+            <ChatBubble level={9}  name="Noor" color="text-amber-200" msg="Thanks for the gift 💖" />
           </div>
-          <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 animate-[shimmer_2.5s_linear_infinite]" />
+
+          {/* Event banner column */}
+          <div className="shrink-0">
+            <EventCarousel />
+          </div>
         </div>
 
-        {/* Chat / Notices */}
-        <div className="mt-3 space-y-2">
-          <div className="rounded-xl bg-black/45 backdrop-blur-md border border-white/10 px-3 py-2">
-            <p className="text-[12px] leading-snug text-cyan">
-              Welcome to <span className="font-bold">Hapi</span>! Please respect each other and follow community rules.
-            </p>
-          </div>
-          <ChatBubble level={24} name="Aria" color="text-pink" msg="Hi everyone 👋" />
-          <ChatBubble level={17} name="Kairo" color="text-cyan" vip msg="Let's start the music 🎶" />
-          <ChatBubble level={9}  name="Noor" color="text-amber-200" msg="Thanks for the gift 💖" />
-        </div>
       </div>
 
       {/* (floating right-side promos removed — moved below seats) */}
