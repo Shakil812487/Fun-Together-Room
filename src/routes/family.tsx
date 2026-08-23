@@ -136,9 +136,22 @@ function FamilyPage() {
               <Input id="ftag" value={tag} onChange={(e) => setTag(e.target.value)} placeholder="GOSSIP ZONE" />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="favatar">ফ্যামিলি DP লিংক (optional)</Label>
-              <Input id="favatar" value={avatar} onChange={(e) => setAvatar(e.target.value)} placeholder="https://..." />
+              <Label htmlFor="favatar">ফ্যামিলি DP (ফোনের স্টোরেজ থেকে)</Label>
+              <div className="flex items-center gap-3">
+                <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border bg-muted text-[10px] text-muted-foreground">
+                  {avatar ? <img src={avatar} alt="ফ্যামিলি DP প্রিভিউ" className="h-full w-full object-cover" /> : "No DP"}
+                </span>
+                <div className="space-y-1.5">
+                  <Input id="favatar" type="file" accept="image/*" onChange={onPickAvatar} className="text-xs" />
+                  {avatar && (
+                    <Button type="button" size="sm" variant="secondary" onClick={() => setAvatar("")}>
+                      ছবি সরান
+                    </Button>
+                  )}
+                </div>
+              </div>
             </div>
+
             <div className="space-y-1.5">
               <Label>ব্যাজ কালার</Label>
               <div className="flex flex-wrap gap-2">
