@@ -34,6 +34,31 @@ function FamilyPage() {
   const [avatar, setAvatar] = useState("");
   const [color, setColor] = useState("crimson");
 
+  /** ফোনের স্টোরেজ থেকে ছবি নিয়ে ছোট করে (256px) সেভ করে */
+  const onPickAvatar = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("শুধু ছবি ফাইল দিন");
+      return;
+    }
+    try {
+      const bitmap = await createImageBitmap(file);
+      const size = 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("canvas unavailable");
+      const side = Math.min(bitmap.width, bitmap.height);
+      ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size);
+      setAvatar(canvas.toDataURL("image/jpeg", 0.85));
+    } catch {
+      toast.error("ছবিটি লোড করা যায়নি");
+    }
+  };
+
+
   const { data: families } = useQuery({
     queryKey: ["families"],
     queryFn: async () => {
@@ -136,9 +161,22 @@ function FamilyPage() {
               <Input id="ftag" value={tag} onChange={(e) => setTag(e.target.value)} placeholder="GOSSIP ZONE" />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="favatar">ফ্যামিলি DP লিংক (optional)</Label>
-              <Input id="favatar" value={avatar} onChange={(e) => setAvatar(e.target.value)} placeholder="https://..." />
+              <Label htmlFor="favatar">ফ্যামিলি DP (ফোনের স্টোরেজ থেকে)</Label>
+              <div className="flex items-center gap-3">
+                <span className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border bg-muted text-[10px] text-muted-foreground">
+                  {avatar ? <img src={avatar} alt="ফ্যামিলি DP প্রিভিউ" className="h-full w-full object-cover" /> : "No DP"}
+                </span>
+                <div className="space-y-1.5">
+                  <Input id="favatar" type="file" accept="image/*" onChange={onPickAvatar} className="text-xs" />
+                  {avatar && (
+                    <Button type="button" size="sm" variant="secondary" onClick={() => setAvatar("")}>
+                      ছবি সরান
+                    </Button>
+                  )}
+                </div>
+              </div>
             </div>
+
             <div className="space-y-1.5">
               <Label>ব্যাজ কালার</Label>
               <div className="flex flex-wrap gap-2">
