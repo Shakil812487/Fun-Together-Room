@@ -312,15 +312,18 @@ function VoiceRoom() {
             </div>
 
             {/* Entry effect banner (animated) */}
-            <div className="relative overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
-              <div className="relative flex items-center gap-2 text-[12px]">
-                <Crown className="h-4 w-4 shrink-0 text-amber-300" fill="currentColor" />
-                <span className="font-bold text-amber-100">VIP</span>
-                <span className="truncate text-white/95">Noor entered with</span>
-                <span className="font-bold text-rose-200">🐉</span>
+            <div className="flex">
+              <div className="relative inline-flex max-w-full overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
+                <div className="relative flex min-w-0 items-center gap-2 text-[12px]">
+                  <Crown className="h-4 w-4 shrink-0 text-amber-300" fill="currentColor" />
+                  <span className="font-bold text-amber-100">VIP</span>
+                  <span className="truncate text-white/95">Noor entered with</span>
+                  <span className="font-bold text-rose-200">🐉</span>
+                </div>
+                <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 animate-[shimmer_2.5s_linear_infinite]" />
               </div>
-              <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 animate-[shimmer_2.5s_linear_infinite]" />
             </div>
+
 
             {/* Chat / Notices */}
             <ChatBubble level={24} name="Aria" color="text-pink" msg="Hi everyone 👋" />
