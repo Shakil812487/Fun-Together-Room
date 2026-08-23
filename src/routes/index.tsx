@@ -304,7 +304,7 @@ function VoiceRoom() {
             {/* System warning notice */}
             <div className="rounded-xl bg-black/45 backdrop-blur-md border border-cyan-400/15 px-2.5 py-1.5">
               <p className="text-[11px] leading-snug text-cyan-100/90">
-                <span className="text-amber-300 font-semibold">⚠️ Warning:</span>{" "}
+                <span className="text-amber-300 font-semibold">Welcome To Fun Together</span>{" "}
                 Please respect everyone in the room. No spam, abuse, harassment,{" "}
                 <span className="text-cyan-300 font-semibold">fake information</span> or{" "}
                 <span className="text-rose-300 font-semibold">illegal content</span>. Violations may result in action. Enjoy Fun Together responsibly.
