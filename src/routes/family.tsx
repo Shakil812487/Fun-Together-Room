@@ -34,6 +34,31 @@ function FamilyPage() {
   const [avatar, setAvatar] = useState("");
   const [color, setColor] = useState("crimson");
 
+  /** ফোনের স্টোরেজ থেকে ছবি নিয়ে ছোট করে (256px) সেভ করে */
+  const onPickAvatar = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("শুধু ছবি ফাইল দিন");
+      return;
+    }
+    try {
+      const bitmap = await createImageBitmap(file);
+      const size = 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("canvas unavailable");
+      const side = Math.min(bitmap.width, bitmap.height);
+      ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size);
+      setAvatar(canvas.toDataURL("image/jpeg", 0.85));
+    } catch {
+      toast.error("ছবিটি লোড করা যায়নি");
+    }
+  };
+
+
   const { data: families } = useQuery({
     queryKey: ["families"],
     queryFn: async () => {
