@@ -17,23 +17,26 @@ export function AnimatedGiftBox({
       aria-label="Open gift panel"
       className="relative flex shrink-0 flex-col items-center gap-1"
     >
-      <span className="relative grid h-10 w-10 place-items-center">
+      <span className="relative grid h-[60px] w-[60px] place-items-center">
         {/* blurred halo orb */}
-        <span className="gift-halo pointer-events-none absolute inset-[-10px] rounded-full" />
+        <span className="gift-halo pointer-events-none absolute inset-[-12px] rounded-full" />
+
+        {/* red glowing outline ring */}
+        <span className="gift-ring pointer-events-none absolute inset-0 rounded-full" />
 
         {/* the 3D box */}
-        <span className="gift-bob relative block h-[38px] w-[38px]">
+        <span className="gift-bob relative block h-[46px] w-[46px]">
           <img
             src={giftBox3d}
             alt="Gift"
             loading="lazy"
             width={816}
             height={816}
-            className="h-full w-full object-contain drop-shadow-[0_0_10px_oklch(0.72_0.22_350/55%)]"
+            className="h-full w-full object-contain drop-shadow-[0_0_10px_oklch(0.62_0.25_25/60%)]"
           />
-          <span className="gift-shine pointer-events-none absolute inset-0" />
         </span>
       </span>
+
       <span className="text-[10px] leading-none text-white/70">{label}</span>
     </button>
   );
