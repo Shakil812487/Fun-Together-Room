@@ -11,6 +11,8 @@ import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
 import { FamilyTag, useMyFamily } from "@/components/family-badge";
+import { AnimatedGiftBox } from "@/components/gift-box";
+
 
 
 // ============ Live ping hook ============
@@ -352,22 +354,32 @@ function VoiceRoom() {
             </span>
           </button>
 
+          {/* Mic */}
+          <button className="flex shrink-0 flex-col items-center gap-1">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-black/60 ring-1 ring-indigo-400/60 shadow-[0_0_12px_rgba(255,255,255,0.08)_inset]">
+              <Mic className="h-[18px] w-[18px] text-white" strokeWidth={2.2} />
+            </span>
+            <span className="text-[10px] leading-none text-white/70">Mic</span>
+          </button>
+
+          {/* Animated gift box */}
+          <AnimatedGiftBox onClick={() => openGiftFor()} />
+
           {/* Action icons */}
           {[
-            { key: "mic",     label: "Mic",     Icon: Mic,        ring: "ring-indigo-400/60",  iconCls: "text-white" },
-            { key: "gift",    label: "Gift",    Icon: Gift,       ring: "ring-fuchsia-400/70 bg-gradient-to-br from-fuchsia-500/30 to-pink-500/20", iconCls: "text-pink-300", onClick: () => openGiftFor() },
             { key: "inbox",   label: "Inbox",   Icon: Inbox,      ring: "ring-amber-300/40",   iconCls: "text-amber-200" },
             { key: "speaker", label: "Speaker", Icon: Speaker,    ring: "ring-cyan-300/40",    iconCls: "text-cyan-200" },
             { key: "game",    label: "Game",    Icon: Gamepad2,   ring: "ring-emerald-300/40", iconCls: "text-emerald-200" },
             { key: "more",    label: "More",    Icon: LayoutGrid, ring: "ring-amber-200/40",   iconCls: "text-amber-200" },
-          ].map(({ key, label, Icon, ring, iconCls, onClick }) => (
-            <button key={key} onClick={onClick} className="flex flex-col items-center gap-1 shrink-0">
+          ].map(({ key, label, Icon, ring, iconCls }) => (
+            <button key={key} className="flex flex-col items-center gap-1 shrink-0">
               <span className={`grid h-10 w-10 place-items-center rounded-full bg-black/60 ring-1 ${ring} shadow-[0_0_12px_rgba(255,255,255,0.08)_inset]`}>
                 <Icon className={`h-[18px] w-[18px] ${iconCls}`} strokeWidth={2.2} />
               </span>
               <span className="text-[10px] leading-none text-white/70">{label}</span>
             </button>
           ))}
+
         </div>
       </nav>
 
