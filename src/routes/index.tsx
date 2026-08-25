@@ -177,6 +177,21 @@ function VoiceRoom() {
     setGiftOpen(true);
   };
 
+  // Join / leave a seat. Mic control only appears once seated.
+  const handleSeatClick = (n: number) => {
+    setSelectedSeat(n);
+    const seat = SEATS.find((s) => s.n === n);
+    if (!seat || seat.user) return;
+    if (mySeat === n) {
+      setMySeat(null);
+      setMuted(true);
+    } else {
+      setMySeat(n);
+      setMuted(true);
+    }
+  };
+
+
   const handleSend = () => {
     if (totalCost > coins) return;
     setCoins((c) => c - totalCost);
