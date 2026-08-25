@@ -154,6 +154,8 @@ const TIER_RING: Record<GiftItem["tier"], string> = {
 // ============ Page ============
 function VoiceRoom() {
   const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
+  const [mySeat, setMySeat] = useState<number | null>(null);
+  const [muted, setMuted] = useState(true);
   const [giftOpen, setGiftOpen] = useState(false);
   const [giftCat, setGiftCat] = useState<GiftItem["category"]>("popular");
   const [selectedGift, setSelectedGift] = useState<string>("rose");
