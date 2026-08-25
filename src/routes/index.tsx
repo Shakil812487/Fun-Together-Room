@@ -375,13 +375,35 @@ function VoiceRoom() {
             </span>
           </button>
 
-          {/* Mic */}
-          <button className="flex shrink-0 flex-col items-center gap-1">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-black/60 ring-1 ring-indigo-400/60 shadow-[0_0_12px_rgba(255,255,255,0.08)_inset]">
-              <Mic className="h-[18px] w-[18px] text-white" strokeWidth={2.2} />
-            </span>
-            <span className="text-[10px] leading-none text-white/70">Mic</span>
-          </button>
+          {/* Mic — only visible when seated */}
+          {mySeat !== null && (
+            <button
+              onClick={() => setMuted((m) => !m)}
+              aria-label={muted ? "Unmute microphone" : "Mute microphone"}
+              className="flex shrink-0 flex-col items-center gap-1 animate-[fade-in_0.25s_ease-out]"
+            >
+              <span
+                className={`relative grid h-10 w-10 place-items-center rounded-full transition-all duration-300 ${
+                  muted
+                    ? "bg-rose-950/70 ring-1 ring-rose-400/70 shadow-[0_0_14px_rgba(244,63,94,0.45)]"
+                    : "bg-emerald-950/60 ring-1 ring-emerald-300/80 shadow-[0_0_18px_rgba(52,211,153,0.55)]"
+                }`}
+              >
+                {!muted && (
+                  <span className="absolute inset-0 rounded-full ring-2 ring-emerald-300/50 animate-ping" />
+                )}
+                {muted ? (
+                  <MicOff className="h-[18px] w-[18px] text-rose-200" strokeWidth={2.2} />
+                ) : (
+                  <Mic className="h-[18px] w-[18px] text-emerald-200" strokeWidth={2.2} />
+                )}
+              </span>
+              <span className={`text-[10px] leading-none ${muted ? "text-rose-200/80" : "text-emerald-200/90"}`}>
+                {muted ? "Muted" : "Live"}
+              </span>
+            </button>
+          )}
+
 
           {/* Animated gift box */}
           <AnimatedGiftBox onClick={() => openGiftFor()} />
