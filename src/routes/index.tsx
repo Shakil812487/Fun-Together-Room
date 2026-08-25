@@ -433,7 +433,7 @@ function VoiceRoom() {
 
 // ============ Seat Slot ============
 function SeatSlot({
-  seat, size = "md", variant = "blue", selected, onSelect,
+  seat, size = "md", variant = "blue", selected, onSelect, mine = false, myMuted = true,
 }: {
   seat: Seat;
   size?: "sm" | "md" | "lg";
@@ -441,6 +441,8 @@ function SeatSlot({
   selected: boolean;
   onSelect: () => void;
   onGift: () => void;
+  mine?: boolean;
+  myMuted?: boolean;
 }) {
   const dim =
     size === "lg" ? "h-20 w-20" :
@@ -457,6 +459,9 @@ function SeatSlot({
         )}
         {selected && !seat.user && (
           <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
+        )}
+        {mine && !seat.user && (
+          <span className="absolute -inset-1 rounded-full ring-2 ring-emerald-300/80 shadow-[0_0_16px_rgba(52,211,153,0.5)]" />
         )}
         {!seat.user ? (
           <div className={`relative ${dim} grid place-items-center transition-transform group-hover:scale-105`}>
@@ -483,18 +488,30 @@ function SeatSlot({
             {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
           </div>
         )}
+        {mine && !seat.user && (
+          <div
+            className={`absolute -bottom-0 -right-0 grid ${
+              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
+            } place-items-center rounded-full ${myMuted ? "bg-rose-500" : "bg-emerald-500"}`}
+          >
+            {myMuted ? <MicOff className="h-2 w-2 text-white" /> : <Mic className="h-2 w-2 text-white" />}
+          </div>
+        )}
       </button>
 
 
 
-      {seat.user && (
+      {seat.user ? (
         <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
           <span className={`truncate ${size === "sm" ? "max-w-[44px]" : "max-w-[60px]"}`}>{seat.user.name}</span>
         </div>
-      )}
+      ) : mine ? (
+        <div className={`${size === "sm" ? "text-[9px]" : "text-[11px]"} font-semibold text-emerald-200 drop-shadow leading-tight`}>You</div>
+      ) : null}
     </div>
   );
 }
+
 
 // ============ Ranking Modal ============
 type RankPeriod = "daily" | "weekly" | "monthly";
