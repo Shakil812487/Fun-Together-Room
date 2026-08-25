@@ -154,6 +154,8 @@ const TIER_RING: Record<GiftItem["tier"], string> = {
 // ============ Page ============
 function VoiceRoom() {
   const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
+  const [mySeat, setMySeat] = useState<number | null>(null);
+  const [muted, setMuted] = useState(true);
   const [giftOpen, setGiftOpen] = useState(false);
   const [giftCat, setGiftCat] = useState<GiftItem["category"]>("popular");
   const [selectedGift, setSelectedGift] = useState<string>("rose");
@@ -174,6 +176,21 @@ function VoiceRoom() {
     if (typeof n === "number") setSelectedSeat(n);
     setGiftOpen(true);
   };
+
+  // Join / leave a seat. Mic control only appears once seated.
+  const handleSeatClick = (n: number) => {
+    setSelectedSeat(n);
+    const seat = SEATS.find((s) => s.n === n);
+    if (!seat || seat.user) return;
+    if (mySeat === n) {
+      setMySeat(null);
+      setMuted(true);
+    } else {
+      setMySeat(n);
+      setMuted(true);
+    }
+  };
+
 
   const handleSend = () => {
     if (totalCost > coins) return;
@@ -275,7 +292,9 @@ function VoiceRoom() {
                 size="md"
                 variant="purple"
                 selected={selectedSeat === n}
-                onSelect={() => setSelectedSeat(n)}
+                mine={mySeat === n}
+                myMuted={muted}
+                onSelect={() => handleSeatClick(n)}
                 onGift={() => openGiftFor(n)}
               />
             );
@@ -293,7 +312,9 @@ function VoiceRoom() {
                 size="sm"
                 variant="blue"
                 selected={selectedSeat === n}
-                onSelect={() => setSelectedSeat(n)}
+                mine={mySeat === n}
+                myMuted={muted}
+                onSelect={() => handleSeatClick(n)}
                 onGift={() => openGiftFor(n)}
               />
             );
@@ -354,13 +375,35 @@ function VoiceRoom() {
             </span>
           </button>
 
-          {/* Mic */}
-          <button className="flex shrink-0 flex-col items-center gap-1">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-black/60 ring-1 ring-indigo-400/60 shadow-[0_0_12px_rgba(255,255,255,0.08)_inset]">
-              <Mic className="h-[18px] w-[18px] text-white" strokeWidth={2.2} />
-            </span>
-            <span className="text-[10px] leading-none text-white/70">Mic</span>
-          </button>
+          {/* Mic — only visible when seated */}
+          {mySeat !== null && (
+            <button
+              onClick={() => setMuted((m) => !m)}
+              aria-label={muted ? "Unmute microphone" : "Mute microphone"}
+              className="flex shrink-0 flex-col items-center gap-1 animate-[fade-in_0.25s_ease-out]"
+            >
+              <span
+                className={`relative grid h-10 w-10 place-items-center rounded-full transition-all duration-300 ${
+                  muted
+                    ? "bg-rose-950/70 ring-1 ring-rose-400/70 shadow-[0_0_14px_rgba(244,63,94,0.45)]"
+                    : "bg-emerald-950/60 ring-1 ring-emerald-300/80 shadow-[0_0_18px_rgba(52,211,153,0.55)]"
+                }`}
+              >
+                {!muted && (
+                  <span className="absolute inset-0 rounded-full ring-2 ring-emerald-300/50 animate-ping" />
+                )}
+                {muted ? (
+                  <MicOff className="h-[18px] w-[18px] text-rose-200" strokeWidth={2.2} />
+                ) : (
+                  <Mic className="h-[18px] w-[18px] text-emerald-200" strokeWidth={2.2} />
+                )}
+              </span>
+              <span className={`text-[10px] leading-none ${muted ? "text-rose-200/80" : "text-emerald-200/90"}`}>
+                {muted ? "Muted" : "Live"}
+              </span>
+            </button>
+          )}
+
 
           {/* Animated gift box */}
           <AnimatedGiftBox onClick={() => openGiftFor()} />
@@ -412,7 +455,7 @@ function VoiceRoom() {
 
 // ============ Seat Slot ============
 function SeatSlot({
-  seat, size = "md", variant = "blue", selected, onSelect,
+  seat, size = "md", variant = "blue", selected, onSelect, mine = false, myMuted = true,
 }: {
   seat: Seat;
   size?: "sm" | "md" | "lg";
@@ -420,6 +463,8 @@ function SeatSlot({
   selected: boolean;
   onSelect: () => void;
   onGift: () => void;
+  mine?: boolean;
+  myMuted?: boolean;
 }) {
   const dim =
     size === "lg" ? "h-20 w-20" :
@@ -436,6 +481,9 @@ function SeatSlot({
         )}
         {selected && !seat.user && (
           <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
+        )}
+        {mine && !seat.user && (
+          <span className="absolute -inset-1 rounded-full ring-2 ring-emerald-300/80 shadow-[0_0_16px_rgba(52,211,153,0.5)]" />
         )}
         {!seat.user ? (
           <div className={`relative ${dim} grid place-items-center transition-transform group-hover:scale-105`}>
@@ -462,18 +510,30 @@ function SeatSlot({
             {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
           </div>
         )}
+        {mine && !seat.user && (
+          <div
+            className={`absolute -bottom-0 -right-0 grid ${
+              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
+            } place-items-center rounded-full ${myMuted ? "bg-rose-500" : "bg-emerald-500"}`}
+          >
+            {myMuted ? <MicOff className="h-2 w-2 text-white" /> : <Mic className="h-2 w-2 text-white" />}
+          </div>
+        )}
       </button>
 
 
 
-      {seat.user && (
+      {seat.user ? (
         <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
           <span className={`truncate ${size === "sm" ? "max-w-[44px]" : "max-w-[60px]"}`}>{seat.user.name}</span>
         </div>
-      )}
+      ) : mine ? (
+        <div className={`${size === "sm" ? "text-[9px]" : "text-[11px]"} font-semibold text-emerald-200 drop-shadow leading-tight`}>You</div>
+      ) : null}
     </div>
   );
 }
+
 
 // ============ Ranking Modal ============
 type RankPeriod = "daily" | "weekly" | "monthly";
