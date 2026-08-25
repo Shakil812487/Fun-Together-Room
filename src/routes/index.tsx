@@ -380,27 +380,15 @@ function VoiceRoom() {
             <button
               onClick={() => setMuted((m) => !m)}
               aria-label={muted ? "Unmute microphone" : "Mute microphone"}
-              className="flex shrink-0 flex-col items-center gap-1 animate-[fade-in_0.25s_ease-out]"
+              className="grid h-10 w-8 shrink-0 place-items-center animate-[fade-in_0.2s_ease-out] active:scale-90 transition-transform"
             >
-              <span
-                className={`relative grid h-10 w-10 place-items-center rounded-full transition-all duration-300 ${
-                  muted
-                    ? "bg-rose-950/70 ring-1 ring-rose-400/70 shadow-[0_0_14px_rgba(244,63,94,0.45)]"
-                    : "bg-emerald-950/60 ring-1 ring-emerald-300/80 shadow-[0_0_18px_rgba(52,211,153,0.55)]"
-                }`}
-              >
-                {!muted && (
-                  <span className="absolute inset-0 rounded-full ring-2 ring-emerald-300/50 animate-ping" />
-                )}
-                {muted ? (
-                  <MicOff className="h-[18px] w-[18px] text-rose-200" strokeWidth={2.2} />
-                ) : (
-                  <Mic className="h-[18px] w-[18px] text-emerald-200" strokeWidth={2.2} />
-                )}
-              </span>
-              <span className={`text-[10px] leading-none ${muted ? "text-rose-200/80" : "text-emerald-200/90"}`}>
-                {muted ? "Muted" : "Live"}
-              </span>
+              {muted ? (
+                <MicOff className="h-[21px] w-[21px] text-white/90 drop-shadow" strokeWidth={1.8} />
+              ) : (
+                <span className="relative grid h-8 w-8 place-items-center rounded-full bg-emerald-500/85 shadow-[0_0_10px_rgba(16,185,129,0.38)]">
+                  <Mic className="h-[17px] w-[17px] text-white" strokeWidth={2} />
+                </span>
+              )}
             </button>
           )}
 
@@ -479,13 +467,7 @@ function SeatSlot({
         {speaking && !seat.user && (
           <span className="absolute inset-0 rounded-full bg-emerald-400/20 animate-ping" />
         )}
-        {selected && !seat.user && (
-          <span className="absolute -inset-1.5 rounded-full ring-2 ring-amber-300 animate-pulse" />
-        )}
-        {mine && !seat.user && (
-          <span className="absolute -inset-1 rounded-full ring-2 ring-emerald-300/80 shadow-[0_0_16px_rgba(52,211,153,0.5)]" />
-        )}
-        {!seat.user ? (
+        {!seat.user && !mine ? (
           <div className={`relative ${dim} grid place-items-center transition-transform group-hover:scale-105`}>
             <img
               src={throneSrc}
@@ -496,7 +478,7 @@ function SeatSlot({
           </div>
         ) : (
           <div className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}>
-            <span className={size === "sm" ? "text-[14px]" : "text-[18px]"}>{seat.user.name[0]}</span>
+            <span className={size === "sm" ? "text-[14px]" : "text-[18px]"}>{mine ? "Y" : seat.user?.name[0]}</span>
           </div>
         )}
         {seat.user && (
@@ -508,15 +490,6 @@ function SeatSlot({
             }`}
           >
             {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
-          </div>
-        )}
-        {mine && !seat.user && (
-          <div
-            className={`absolute -bottom-0 -right-0 grid ${
-              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
-            } place-items-center rounded-full ${myMuted ? "bg-rose-500" : "bg-emerald-500"}`}
-          >
-            {myMuted ? <MicOff className="h-2 w-2 text-white" /> : <Mic className="h-2 w-2 text-white" />}
           </div>
         )}
       </button>

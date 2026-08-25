@@ -143,23 +143,24 @@
   }
   .gift-bob { animation: gift-bob 2.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; }
 
-  @keyframes gift-halo {
-    0%, 100% { transform: scale(0.85); opacity: 0.45; }
-    50%      { transform: scale(1.15); opacity: 0.9; }
+  @keyframes gift-bubble-breathe {
+    0%, 100% { transform: scale(0.97); filter: saturate(0.95); }
+    50% { transform: scale(1.025); filter: saturate(1.18); }
   }
-  .gift-halo {
-    background: radial-gradient(circle, oklch(0.62 0.24 25 / 75%) 0%, oklch(0.55 0.22 20 / 40%) 45%, transparent 70%);
-    filter: blur(7px);
-    animation: gift-halo 2.6s ease-in-out infinite;
+  .gift-bubble {
+    background:
+      radial-gradient(circle at 35% 24%, oklch(1 0 0 / 20%) 0 3%, transparent 16%),
+      radial-gradient(circle at 50% 48%, oklch(0.68 0.24 27 / 30%) 0 42%, oklch(0.25 0.08 22 / 72%) 70%, oklch(0.08 0.02 20 / 86%) 100%);
+    box-shadow:
+      inset 0 0 12px oklch(0.9 0.12 55 / 28%),
+      inset 0 -8px 15px oklch(0.55 0.25 25 / 30%),
+      0 4px 13px oklch(0.04 0.02 25 / 65%),
+      0 0 17px oklch(0.63 0.24 25 / 34%);
+    animation: gift-bubble-breathe 2.6s ease-in-out infinite;
   }
-
-  @keyframes gift-ring {
-    0%, 100% { transform: scale(1); opacity: 0.85; box-shadow: 0 0 8px oklch(0.62 0.25 25 / 70%), inset 0 0 6px oklch(0.62 0.25 25 / 50%); }
-    50%      { transform: scale(1.07); opacity: 1; box-shadow: 0 0 16px oklch(0.65 0.26 25 / 90%), inset 0 0 10px oklch(0.65 0.26 25 / 65%); }
-  }
-  .gift-ring {
-    border: 1.5px solid oklch(0.66 0.26 25 / 90%);
-    animation: gift-ring 2.2s ease-in-out infinite;
+  .gift-bubble-glow {
+    background: radial-gradient(circle, transparent 43%, oklch(0.8 0.19 50 / 15%) 65%, oklch(0.67 0.24 27 / 20%) 100%);
+    filter: blur(2px);
   }
 
 
