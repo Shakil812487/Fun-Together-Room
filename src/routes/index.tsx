@@ -293,6 +293,7 @@ function VoiceRoom() {
                 variant="purple"
                 selected={selectedSeat === n}
                 mine={mySeat === n}
+                myMuted={muted}
                 onSelect={() => handleSeatClick(n)}
                 onGift={() => openGiftFor(n)}
               />
@@ -312,6 +313,7 @@ function VoiceRoom() {
                 variant="blue"
                 selected={selectedSeat === n}
                 mine={mySeat === n}
+                myMuted={muted}
                 onSelect={() => handleSeatClick(n)}
                 onGift={() => openGiftFor(n)}
               />
