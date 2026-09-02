@@ -381,53 +381,57 @@ function VoiceRoom() {
 
       {/* Bottom dock */}
       <nav className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-md items-center gap-2 px-3">
-          {/* Say something pill */}
-          <button className="flex h-11 flex-1 items-center justify-between gap-2 rounded-full bg-white/[0.06] border border-white/10 pl-4 pr-2 text-[13px] text-white/55 backdrop-blur-md">
-            <span>Say something...</span>
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10">
-              <Smile className="h-4 w-4 text-white/70" />
-            </span>
-          </button>
-
-          {/* Mic — only visible when seated */}
-          {mySeat !== null && (
+        <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-3">
+          {/* Not seated → pill composer; seated → neon chat icon */}
+          {mySeat === null ? (
             <button
-              onClick={() => setMuted((m) => !m)}
-              aria-label={muted ? "Unmute microphone" : "Mute microphone"}
-              className="grid h-10 w-8 shrink-0 place-items-center animate-[fade-in_0.2s_ease-out] active:scale-90 transition-transform"
+              onClick={() => setSheet("chat")}
+              className="flex h-11 flex-1 items-center justify-between gap-2 rounded-full bg-white/[0.06] border border-white/10 pl-4 pr-2 text-[13px] text-white/55 backdrop-blur-md"
             >
-              {muted ? (
-                <MicOff className="h-[21px] w-[21px] text-white/90 drop-shadow" strokeWidth={1.8} />
-              ) : (
-                <span className="relative grid h-8 w-8 place-items-center rounded-full bg-emerald-500/85 shadow-[0_0_10px_rgba(16,185,129,0.38)]">
-                  <Mic className="h-[17px] w-[17px] text-white" strokeWidth={2} />
-                </span>
-              )}
+              <span>Say something...</span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10">
+                <Smile className="h-4 w-4 text-white/70" />
+              </span>
             </button>
+          ) : (
+            <NeonIconButton src={dockIcons.iconChat.url} label="Room message" onClick={() => setSheet("chat")} />
           )}
 
+          {/* Mic mute/unmute — only visible when seated */}
+          {mySeat !== null && (
+            <NeonIconButton
+              src={dockIcons.iconMic.url}
+              label={muted ? "Unmute microphone" : "Mute microphone"}
+              dim={muted}
+              onClick={() => setMuted((m) => !m)}
+            />
+          )}
 
           {/* Animated gift box */}
           <AnimatedGiftBox onClick={() => openGiftFor()} />
 
-          {/* Action icons */}
-          {[
-            { key: "inbox",   label: "Inbox",   Icon: Inbox,      ring: "ring-amber-300/40",   iconCls: "text-amber-200" },
-            { key: "speaker", label: "Speaker", Icon: Speaker,    ring: "ring-cyan-300/40",    iconCls: "text-cyan-200" },
-            { key: "game",    label: "Game",    Icon: Gamepad2,   ring: "ring-emerald-300/40", iconCls: "text-emerald-200" },
-            { key: "more",    label: "More",    Icon: LayoutGrid, ring: "ring-amber-200/40",   iconCls: "text-amber-200" },
-          ].map(({ key, label, Icon, ring, iconCls }) => (
-            <button key={key} className="flex flex-col items-center gap-1 shrink-0">
-              <span className={`grid h-10 w-10 place-items-center rounded-full bg-black/60 ring-1 ${ring} shadow-[0_0_12px_rgba(255,255,255,0.08)_inset]`}>
-                <Icon className={`h-[18px] w-[18px] ${iconCls}`} strokeWidth={2.2} />
-              </span>
-              <span className="text-[10px] leading-none text-white/70">{label}</span>
-            </button>
-          ))}
+          {/* Emoji */}
+          <NeonIconButton src={dockIcons.iconEmoji.url} label="Emoji" onClick={() => setSheet("emoji")} />
 
+          {/* Private inbox */}
+          <NeonIconButton src={dockIcons.iconInbox.url} label="Inbox" onClick={() => setSheet("inbox")} />
+
+          {/* Speaker — toggles app sound output */}
+          <NeonIconButton src={dockIcons.iconSpeaker.url} label={soundOn ? "Mute sound" : "Unmute sound"} dim={!soundOn} onClick={toggleSound} />
         </div>
       </nav>
+
+      {/* Dock sheets + floating emojis */}
+      <EmojiLayer items={emojis} />
+      {sheet === "emoji" && <EmojiSheet onPick={(c) => { fireEmoji(c); }} onClose={() => setSheet(null)} />}
+      {sheet === "inbox" && <InboxSheet onClose={() => setSheet(null)} />}
+      {sheet === "chat" && (
+        <RoomChatSheet
+          onClose={() => setSheet(null)}
+          onSend={() => setSheet(null)}
+        />
+      )}
+
 
 
       {/* ============ Gift Sheet ============ */}
