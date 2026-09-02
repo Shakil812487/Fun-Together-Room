@@ -201,6 +201,39 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
   );
 }
 
+/* ---------- More sheet ---------- */
+import { Settings2, Share2, Flag, Minimize2, Info, LifeBuoy } from "lucide-react";
+
+const MORE_ITEMS = [
+  { id: "settings", label: "Settings", icon: Settings2 },
+  { id: "share", label: "Share Room", icon: Share2 },
+  { id: "minimize", label: "Minimize", icon: Minimize2 },
+  { id: "info", label: "Room Info", icon: Info },
+  { id: "report", label: "Report", icon: Flag },
+  { id: "help", label: "Help", icon: LifeBuoy },
+];
+
+export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction?: (id: string) => void }) {
+  return (
+    <Sheet title="More" onClose={onClose}>
+      <div className="grid grid-cols-3 gap-3 pb-2">
+        {MORE_ITEMS.map((it) => (
+          <button
+            key={it.id}
+            onClick={() => { onAction?.(it.id); onClose(); }}
+            className="flex flex-col items-center gap-2 rounded-2xl bg-white/5 p-4 transition-transform hover:bg-white/10 active:scale-95"
+          >
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-white/10">
+              <it.icon className="h-5 w-5 text-fuchsia-200" />
+            </span>
+            <span className="text-[11px] text-white/75">{it.label}</span>
+          </button>
+        ))}
+      </div>
+    </Sheet>
+  );
+}
+
 /* ---------- Room message composer (text + gallery image) ---------- */
 export function RoomChatSheet({
   onSend, onClose,
