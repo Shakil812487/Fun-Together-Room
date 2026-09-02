@@ -167,8 +167,18 @@ function VoiceRoom() {
   const [qty, setQty] = useState(1);
   const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
+  const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | null>(null);
+  const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
+  const { soundOn, toggleSound } = useSoundOutput();
   const ping = useLivePing();
   const { data: myFamily } = useMyFamily();
+
+  const fireEmoji = (char: string) => {
+    const id = Date.now() + Math.random();
+    setEmojis((e) => [...e, { id, char, left: 15 + Math.random() * 70, dur: 2.6 + Math.random() }]);
+    window.setTimeout(() => setEmojis((e) => e.filter((x) => x.id !== id)), 4200);
+  };
+
 
 
   const occupiedSeats = SEATS.filter((s) => s.user);
