@@ -12,6 +12,11 @@ import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
 import { FamilyTag, useMyFamily } from "@/components/family-badge";
 import { AnimatedGiftBox } from "@/components/gift-box";
+import {
+  dockIcons, NeonIconButton, useSoundOutput,
+  EmojiLayer, EmojiSheet, InboxSheet, RoomChatSheet,
+  type FloatEmoji,
+} from "@/components/room-dock";
 
 
 

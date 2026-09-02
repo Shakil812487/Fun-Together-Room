@@ -132,6 +132,12 @@
   }
   .wave-bar { animation: wave 0.8s ease-in-out infinite; transform-origin: center; }
 
+  @keyframes emoji-rise {
+    0%   { transform: translateY(0) scale(0.6) rotate(-6deg); opacity: 0; }
+    12%  { opacity: 1; transform: translateY(-8vh) scale(1.15) rotate(5deg); }
+    100% { transform: translateY(-70vh) scale(1) rotate(-8deg); opacity: 0; }
+  }
+
   /* ===== Animated gift box ===== */
   @keyframes gift-bob {
     0%   { transform: translateY(0) rotate(0deg) scale(1); }
