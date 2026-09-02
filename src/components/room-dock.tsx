@@ -5,8 +5,10 @@ import iconSpeaker from "@/assets/icon-speaker.png.asset.json";
 import iconEmoji from "@/assets/icon-emoji.png.asset.json";
 import iconInbox from "@/assets/icon-inbox.png.asset.json";
 import iconChat from "@/assets/icon-chat.png.asset.json";
+import iconMoreImg from "@/assets/icon-more.png";
 
-export const dockIcons = { iconMic, iconSpeaker, iconEmoji, iconInbox, iconChat };
+const iconMore = { url: iconMoreImg };
+export const dockIcons = { iconMic, iconSpeaker, iconEmoji, iconInbox, iconChat, iconMore };
 
 /* ---------- Neon icon button ---------- */
 export function NeonIconButton({
