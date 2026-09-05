@@ -204,7 +204,7 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 /* ---------- More sheet ---------- */
 import {
   Settings2, Flag, Minimize2, Info, LifeBuoy,
-  Image as ImageIcon, Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
+  Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
   ShieldCheck, Crown, UserX, ListX,
 } from "lucide-react";
 
