@@ -13,7 +13,7 @@ import { FamilyTag, useMyFamily } from "@/components/family-badge";
 import { AnimatedGiftBox } from "@/components/gift-box";
 import {
   dockIcons, NeonIconButton, useSoundOutput,
-  EmojiLayer, EmojiSheet, InboxSheet, RoomChatSheet,
+  EmojiLayer, EmojiSheet, InboxSheet, RoomChatSheet, MoreSheet,
   type FloatEmoji,
 } from "@/components/room-dock";
 
@@ -166,7 +166,7 @@ function VoiceRoom() {
   const [qty, setQty] = useState(1);
   const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
-  const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | null>(null);
+  const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | null>(null);
   const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
   const { soundOn, toggleSound } = useSoundOutput();
   const ping = useLivePing();
@@ -396,16 +396,6 @@ function VoiceRoom() {
             <NeonIconButton src={dockIcons.iconChat.url} label="Room message" onClick={() => setSheet("chat")} />
           )}
 
-          {/* Mic mute/unmute — only visible when seated */}
-          {mySeat !== null && (
-            <NeonIconButton
-              src={dockIcons.iconMic.url}
-              label={muted ? "Unmute microphone" : "Mute microphone"}
-              dim={muted}
-              onClick={() => setMuted((m) => !m)}
-            />
-          )}
-
           {/* Animated gift box */}
           <AnimatedGiftBox onClick={() => openGiftFor()} />
 
@@ -415,8 +405,21 @@ function VoiceRoom() {
           {/* Private inbox */}
           <NeonIconButton src={dockIcons.iconInbox.url} label="Inbox" onClick={() => setSheet("inbox")} />
 
+          {/* Mic mute/unmute — only visible when seated, placed beside speaker */}
+          {mySeat !== null && (
+            <NeonIconButton
+              src={dockIcons.iconMic.url}
+              label={muted ? "Unmute microphone" : "Mute microphone"}
+              dim={muted}
+              onClick={() => setMuted((m) => !m)}
+            />
+          )}
+
           {/* Speaker — toggles app sound output */}
           <NeonIconButton src={dockIcons.iconSpeaker.url} label={soundOn ? "Mute sound" : "Unmute sound"} dim={!soundOn} onClick={toggleSound} />
+
+          {/* More menu */}
+          <NeonIconButton src={dockIcons.iconMore.url} label="More" onClick={() => setSheet("more")} />
         </div>
       </nav>
 
@@ -428,6 +431,16 @@ function VoiceRoom() {
         <RoomChatSheet
           onClose={() => setSheet(null)}
           onSend={() => setSheet(null)}
+        />
+      )}
+      {sheet === "more" && (
+        <MoreSheet
+          onClose={() => setSheet(null)}
+          onAction={(id) => {
+            if (id === "share") {
+              void navigator.share?.({ title: "FT Meeting", text: "Join FT Meeting on Fun Together" });
+            }
+          }}
         />
       )}
 
