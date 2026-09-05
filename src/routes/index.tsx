@@ -13,7 +13,7 @@ import { FamilyTag, useMyFamily } from "@/components/family-badge";
 import { AnimatedGiftBox } from "@/components/gift-box";
 import {
   dockIcons, NeonIconButton, useSoundOutput,
-  EmojiLayer, EmojiSheet, InboxSheet, RoomChatSheet, MoreSheet,
+  EmojiLayer, EmojiSheet, InboxSheet, RoomChatSheet, MoreSheet, RoomSettingsSheet,
   type FloatEmoji,
 } from "@/components/room-dock";
 
@@ -166,7 +166,7 @@ function VoiceRoom() {
   const [qty, setQty] = useState(1);
   const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
-  const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | null>(null);
+  const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | null>(null);
   const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
   const { soundOn, toggleSound } = useSoundOutput();
   const ping = useLivePing();
@@ -437,10 +437,14 @@ function VoiceRoom() {
         <MoreSheet
           onClose={() => setSheet(null)}
           onAction={(id) => {
-            if (id === "share") {
-              void navigator.share?.({ title: "FT Meeting", text: "Join FT Meeting on Fun Together" });
-            }
+            if (id === "settings") setSheet("settings");
           }}
+        />
+      )}
+      {sheet === "settings" && (
+        <RoomSettingsSheet
+          onClose={() => setSheet(null)}
+          onAction={() => setSheet(null)}
         />
       )}
 
