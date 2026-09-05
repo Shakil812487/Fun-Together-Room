@@ -396,16 +396,6 @@ function VoiceRoom() {
             <NeonIconButton src={dockIcons.iconChat.url} label="Room message" onClick={() => setSheet("chat")} />
           )}
 
-          {/* Mic mute/unmute — only visible when seated */}
-          {mySeat !== null && (
-            <NeonIconButton
-              src={dockIcons.iconMic.url}
-              label={muted ? "Unmute microphone" : "Mute microphone"}
-              dim={muted}
-              onClick={() => setMuted((m) => !m)}
-            />
-          )}
-
           {/* Animated gift box */}
           <AnimatedGiftBox onClick={() => openGiftFor()} />
 
@@ -415,8 +405,21 @@ function VoiceRoom() {
           {/* Private inbox */}
           <NeonIconButton src={dockIcons.iconInbox.url} label="Inbox" onClick={() => setSheet("inbox")} />
 
+          {/* Mic mute/unmute — only visible when seated, placed beside speaker */}
+          {mySeat !== null && (
+            <NeonIconButton
+              src={dockIcons.iconMic.url}
+              label={muted ? "Unmute microphone" : "Mute microphone"}
+              dim={muted}
+              onClick={() => setMuted((m) => !m)}
+            />
+          )}
+
           {/* Speaker — toggles app sound output */}
           <NeonIconButton src={dockIcons.iconSpeaker.url} label={soundOn ? "Mute sound" : "Unmute sound"} dim={!soundOn} onClick={toggleSound} />
+
+          {/* More menu */}
+          <NeonIconButton src={dockIcons.iconMore.url} label="More" onClick={() => setSheet("more")} />
         </div>
       </nav>
 
