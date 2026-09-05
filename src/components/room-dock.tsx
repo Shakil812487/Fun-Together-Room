@@ -202,11 +202,14 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 }
 
 /* ---------- More sheet ---------- */
-import { Settings2, Share2, Flag, Minimize2, Info, LifeBuoy } from "lucide-react";
+import {
+  Settings2, Flag, Minimize2, Info, LifeBuoy,
+  Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
+  ShieldCheck, Crown, UserX, ListX,
+} from "lucide-react";
 
 const MORE_ITEMS = [
   { id: "settings", label: "Settings", icon: Settings2 },
-  { id: "share", label: "Share Room", icon: Share2 },
   { id: "minimize", label: "Minimize", icon: Minimize2 },
   { id: "info", label: "Room Info", icon: Info },
   { id: "report", label: "Report", icon: Flag },
@@ -220,13 +223,48 @@ export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction
         {MORE_ITEMS.map((it) => (
           <button
             key={it.id}
-            onClick={() => { onAction?.(it.id); onClose(); }}
+            onClick={() => { onAction?.(it.id); if (it.id !== "settings") onClose(); }}
             className="flex flex-col items-center gap-2 rounded-2xl bg-white/5 p-4 transition-transform hover:bg-white/10 active:scale-95"
           >
             <span className="grid h-11 w-11 place-items-center rounded-full bg-white/10">
               <it.icon className="h-5 w-5 text-fuchsia-200" />
             </span>
             <span className="text-[11px] text-white/75">{it.label}</span>
+          </button>
+        ))}
+      </div>
+    </Sheet>
+  );
+}
+
+/* ---------- Room Settings grid ---------- */
+const SETTINGS_ITEMS = [
+  { id: "profile", label: "Room Profile", icon: ImgIcon, tint: "text-cyan-200" },
+  { id: "name", label: "Room Name", icon: Type, tint: "text-fuchsia-200" },
+  { id: "announcement", label: "Room Announcement", icon: Megaphone, tint: "text-amber-200" },
+  { id: "seats", label: "Number Of Seat", icon: Armchair, tint: "text-emerald-200" },
+  { id: "pin", label: "Room Pin (Lock/Unlock)", icon: Lock, tint: "text-rose-200" },
+  { id: "theme", label: "Room Theme", icon: Palette, tint: "text-violet-200" },
+  { id: "admin", label: "Room Admin", icon: ShieldCheck, tint: "text-sky-200" },
+  { id: "super-admin", label: "Room Super Admin", icon: Crown, tint: "text-yellow-200" },
+  { id: "kick-history", label: "Kick History", icon: UserX, tint: "text-orange-200" },
+  { id: "blocked", label: "Check Blocked List", icon: ListX, tint: "text-red-200" },
+];
+
+export function RoomSettingsSheet({ onClose, onAction }: { onClose: () => void; onAction?: (id: string) => void }) {
+  return (
+    <Sheet title="Room Settings" onClose={onClose}>
+      <div className="grid grid-cols-2 gap-3 pb-2">
+        {SETTINGS_ITEMS.map((it) => (
+          <button
+            key={it.id}
+            onClick={() => onAction?.(it.id)}
+            className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 text-left transition-all hover:bg-white/10 active:scale-[0.97]"
+          >
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10">
+              <it.icon className={`h-5 w-5 ${it.tint}`} />
+            </span>
+            <span className="text-[12px] font-medium leading-tight text-white/85">{it.label}</span>
           </button>
         ))}
       </div>
