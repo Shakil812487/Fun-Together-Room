@@ -433,6 +433,16 @@ function VoiceRoom() {
           onSend={() => setSheet(null)}
         />
       )}
+      {sheet === "more" && (
+        <MoreSheet
+          onClose={() => setSheet(null)}
+          onAction={(id) => {
+            if (id === "share") {
+              void navigator.share?.({ title: "FT Meeting", text: "Join FT Meeting on Fun Together" });
+            }
+          }}
+        />
+      )}
 
 
 
