@@ -98,7 +98,8 @@ export function Sheet({
   return (
     <div className="fixed inset-0 z-50 flex flex-col justify-end">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" onClick={onClose} />
-      <div className="relative max-h-[70vh] overflow-y-auto rounded-t-3xl border-t border-white/10 bg-[oklch(0.18_0.05_285)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] animate-[slide-in-right_0.001s,fade-in_0.2s_ease-out]">
+      <div className="relative max-h-[70vh] overflow-y-auto rounded-t-3xl border-t border-white/15 bg-[linear-gradient(180deg,oklch(0.24_0.07_290)_0%,oklch(0.16_0.045_285)_100%)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_-12px_oklch(0_0_0/70%)] animate-[slide-in-right_0.001s,fade-in_0.2s_ease-out]">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/20" />
         <div className="mb-3 flex items-center gap-2">
           {left}
           <h3 className="font-display text-sm font-bold">{title}</h3>
