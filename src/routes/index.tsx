@@ -496,9 +496,7 @@ function SeatSlot({
   const speaking = seat.user?.speaking;
   const { enabled: skinOn, skin } = useSeatSkin(DEFAULT_ROOM_ID);
   const isTop = variant === "purple";
-  const throneSrc = skinOn
-    ? (isTop ? skin.top : skin.normal)
-    : (isTop ? seatPurple.url : seatBlue.url);
+  const throneSrc = skinOn ? (isTop ? skin.top : skin.normal) : undefined;
   const throneCss = skinOn ? (isTop ? skin.topCss : skin.normalCss) : undefined;
 
   return (
