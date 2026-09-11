@@ -494,7 +494,12 @@ function SeatSlot({
     size === "sm" ? "h-14 w-14" :
                     "h-[72px] w-[72px]";
   const speaking = seat.user?.speaking;
-  const throneSrc = variant === "purple" ? seatPurple.url : seatBlue.url;
+  const { enabled: skinOn, skin } = useSeatSkin(DEFAULT_ROOM_ID);
+  const isTop = variant === "purple";
+  const throneSrc = skinOn
+    ? (isTop ? skin.top : skin.normal)
+    : (isTop ? seatPurple.url : seatBlue.url);
+  const throneCss = skinOn ? (isTop ? skin.topCss : skin.normalCss) : undefined;
 
   return (
     <div className="flex flex-col items-center gap-1">
