@@ -33,6 +33,7 @@ const groups: { label: string; items: Item[] }[] = [
     items: [
       { title: "Agencies", url: "/owner/agencies", icon: Building2 },
       { title: "Rooms", url: "/owner/rooms", icon: Home },
+      { title: "Seat Skins", url: "/owner/seat-skins", icon: Armchair },
     ],
   },
   {
