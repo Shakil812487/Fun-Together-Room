@@ -507,12 +507,23 @@ function SeatSlot({
         )}
         {!seat.user && !mine ? (
           <div className={`relative ${dim} grid place-items-center transition-transform group-hover:scale-105`}>
-            <img
-              src={throneSrc}
-              alt={variant === "purple" ? "Royal purple throne" : "Royal blue throne"}
-              className="h-full w-full object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] select-none"
-              draggable={false}
-            />
+            {throneSrc ? (
+              <img
+                src={throneSrc}
+                alt={`${skin.name} seat`}
+                className="h-full w-full object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] select-none"
+                draggable={false}
+              />
+            ) : throneCss ? (
+              <span
+                className="h-[86%] w-[86%] rounded-full ring-1 ring-inset ring-white/25 shadow-[0_6px_18px_-6px_rgba(0,0,0,0.8)]"
+                style={{ backgroundImage: throneCss }}
+              />
+            ) : (
+              <span className="grid h-[86%] w-[86%] place-items-center rounded-full bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/15">
+                <Armchair className={`${size === "sm" ? "h-4 w-4" : "h-5 w-5"} text-white/45 blur-[0.6px]`} />
+              </span>
+            )}
           </div>
         ) : (
           <div className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}>
