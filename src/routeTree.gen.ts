@@ -21,6 +21,7 @@ import { Route as AuthenticatedOwnerSupportRouteImport } from './routes/_authent
 import { Route as AuthenticatedOwnerStaffRouteImport } from './routes/_authenticated/owner.staff'
 import { Route as AuthenticatedOwnerSettingsRouteImport } from './routes/_authenticated/owner.settings'
 import { Route as AuthenticatedOwnerSecurityRouteImport } from './routes/_authenticated/owner.security'
+import { Route as AuthenticatedOwnerSeatSkinsRouteImport } from './routes/_authenticated/owner.seat-skins'
 import { Route as AuthenticatedOwnerRoomsRouteImport } from './routes/_authenticated/owner.rooms'
 import { Route as AuthenticatedOwnerPayoutsRouteImport } from './routes/_authenticated/owner.payouts'
 import { Route as AuthenticatedOwnerImpersonateRouteImport } from './routes/_authenticated/owner.impersonate'
@@ -98,6 +99,12 @@ const AuthenticatedOwnerSecurityRoute =
   AuthenticatedOwnerSecurityRouteImport.update({
     id: '/security',
     path: '/security',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerSeatSkinsRoute =
+  AuthenticatedOwnerSeatSkinsRouteImport.update({
+    id: '/seat-skins',
+    path: '/seat-skins',
     getParentRoute: () => AuthenticatedOwnerRoute,
   } as any)
 const AuthenticatedOwnerRoomsRoute = AuthenticatedOwnerRoomsRouteImport.update({
@@ -204,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
   '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/owner/seat-skins': typeof AuthenticatedOwnerSeatSkinsRoute
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
   '/owner/staff': typeof AuthenticatedOwnerStaffRoute
@@ -231,6 +239,7 @@ export interface FileRoutesByTo {
   '/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
   '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/owner/seat-skins': typeof AuthenticatedOwnerSeatSkinsRoute
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
   '/owner/staff': typeof AuthenticatedOwnerStaffRoute
@@ -261,6 +270,7 @@ export interface FileRoutesById {
   '/_authenticated/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
   '/_authenticated/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/_authenticated/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/_authenticated/owner/seat-skins': typeof AuthenticatedOwnerSeatSkinsRoute
   '/_authenticated/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/_authenticated/owner/settings': typeof AuthenticatedOwnerSettingsRoute
   '/_authenticated/owner/staff': typeof AuthenticatedOwnerStaffRoute
@@ -291,6 +301,7 @@ export interface FileRouteTypes {
     | '/owner/impersonate'
     | '/owner/payouts'
     | '/owner/rooms'
+    | '/owner/seat-skins'
     | '/owner/security'
     | '/owner/settings'
     | '/owner/staff'
@@ -318,6 +329,7 @@ export interface FileRouteTypes {
     | '/owner/impersonate'
     | '/owner/payouts'
     | '/owner/rooms'
+    | '/owner/seat-skins'
     | '/owner/security'
     | '/owner/settings'
     | '/owner/staff'
@@ -347,6 +359,7 @@ export interface FileRouteTypes {
     | '/_authenticated/owner/impersonate'
     | '/_authenticated/owner/payouts'
     | '/_authenticated/owner/rooms'
+    | '/_authenticated/owner/seat-skins'
     | '/_authenticated/owner/security'
     | '/_authenticated/owner/settings'
     | '/_authenticated/owner/staff'
@@ -447,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/security'
       fullPath: '/owner/security'
       preLoaderRoute: typeof AuthenticatedOwnerSecurityRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/seat-skins': {
+      id: '/_authenticated/owner/seat-skins'
+      path: '/seat-skins'
+      fullPath: '/owner/seat-skins'
+      preLoaderRoute: typeof AuthenticatedOwnerSeatSkinsRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
     '/_authenticated/owner/rooms': {
@@ -573,6 +593,7 @@ interface AuthenticatedOwnerRouteChildren {
   AuthenticatedOwnerImpersonateRoute: typeof AuthenticatedOwnerImpersonateRoute
   AuthenticatedOwnerPayoutsRoute: typeof AuthenticatedOwnerPayoutsRoute
   AuthenticatedOwnerRoomsRoute: typeof AuthenticatedOwnerRoomsRoute
+  AuthenticatedOwnerSeatSkinsRoute: typeof AuthenticatedOwnerSeatSkinsRoute
   AuthenticatedOwnerSecurityRoute: typeof AuthenticatedOwnerSecurityRoute
   AuthenticatedOwnerSettingsRoute: typeof AuthenticatedOwnerSettingsRoute
   AuthenticatedOwnerStaffRoute: typeof AuthenticatedOwnerStaffRoute
@@ -598,6 +619,7 @@ const AuthenticatedOwnerRouteChildren: AuthenticatedOwnerRouteChildren = {
   AuthenticatedOwnerImpersonateRoute: AuthenticatedOwnerImpersonateRoute,
   AuthenticatedOwnerPayoutsRoute: AuthenticatedOwnerPayoutsRoute,
   AuthenticatedOwnerRoomsRoute: AuthenticatedOwnerRoomsRoute,
+  AuthenticatedOwnerSeatSkinsRoute: AuthenticatedOwnerSeatSkinsRoute,
   AuthenticatedOwnerSecurityRoute: AuthenticatedOwnerSecurityRoute,
   AuthenticatedOwnerSettingsRoute: AuthenticatedOwnerSettingsRoute,
   AuthenticatedOwnerStaffRoute: AuthenticatedOwnerStaffRoute,
