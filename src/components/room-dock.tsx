@@ -208,12 +208,57 @@ import {
   ShieldCheck, Crown, UserX, ListX,
 } from "lucide-react";
 
-const MORE_ITEMS = [
-  { id: "settings", label: "Settings", icon: Settings2 },
-  { id: "minimize", label: "Minimize", icon: Minimize2 },
-  { id: "info", label: "Room Info", icon: Info },
-  { id: "report", label: "Report", icon: Flag },
-  { id: "help", label: "Help", icon: LifeBuoy },
+type Tile = {
+  id: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  from: string;
+  to: string;
+  glow: string;
+};
+
+/* Premium gradient tile shared by both grids */
+function PremiumTile({
+  item, onClick, layout = "grid",
+}: { item: Tile; onClick: () => void; layout?: "grid" | "row" }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left backdrop-blur-sm transition-all duration-200 hover:border-white/25 hover:bg-white/[0.09] active:scale-[0.96] ${
+        layout === "grid" ? "flex flex-col items-center gap-2 py-4" : "flex items-center gap-3"
+      }`}
+    >
+      <span
+        className="pointer-events-none absolute inset-x-0 -top-10 h-20 opacity-40 blur-2xl transition-opacity duration-300 group-hover:opacity-80"
+        style={{ background: `radial-gradient(60% 100% at 50% 100%, ${item.glow}, transparent 70%)` }}
+      />
+      <span
+        className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 ring-inset ring-white/25 transition-transform duration-200 group-hover:scale-110"
+        style={{
+          backgroundImage: `linear-gradient(140deg, ${item.from}, ${item.to})`,
+          boxShadow: `0 6px 18px -6px ${item.glow}`,
+        }}
+      >
+        <span className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/35 to-transparent opacity-70" />
+        <item.icon className="relative h-5 w-5 text-white drop-shadow" />
+      </span>
+      <span
+        className={`relative text-[11.5px] font-semibold leading-tight text-white/85 ${
+          layout === "grid" ? "text-center" : ""
+        }`}
+      >
+        {item.label}
+      </span>
+    </button>
+  );
+}
+
+const MORE_ITEMS: Tile[] = [
+  { id: "settings", label: "Settings", icon: Settings2, from: "#7c5cff", to: "#3b1e8f", glow: "#7c5cffaa" },
+  { id: "minimize", label: "Minimize", icon: Minimize2, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa" },
+  { id: "info", label: "Room Info", icon: Info, from: "#f472b6", to: "#7a1745", glow: "#f472b6aa" },
+  { id: "report", label: "Report", icon: Flag, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },
+  { id: "help", label: "Help", icon: LifeBuoy, from: "#34d399", to: "#0b5340", glow: "#34d399aa" },
 ];
 
 export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction?: (id: string) => void }) {
@@ -221,16 +266,11 @@ export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction
     <Sheet title="More" onClose={onClose}>
       <div className="grid grid-cols-3 gap-3 pb-2">
         {MORE_ITEMS.map((it) => (
-          <button
+          <PremiumTile
             key={it.id}
+            item={it}
             onClick={() => { onAction?.(it.id); if (it.id !== "settings") onClose(); }}
-            className="flex flex-col items-center gap-2 rounded-2xl bg-white/5 p-4 transition-transform hover:bg-white/10 active:scale-95"
-          >
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-white/10">
-              <it.icon className="h-5 w-5 text-fuchsia-200" />
-            </span>
-            <span className="text-[11px] text-white/75">{it.label}</span>
-          </button>
+          />
         ))}
       </div>
     </Sheet>
@@ -238,17 +278,17 @@ export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction
 }
 
 /* ---------- Room Settings grid ---------- */
-const SETTINGS_ITEMS = [
-  { id: "profile", label: "Room Profile", icon: ImgIcon, tint: "text-cyan-200" },
-  { id: "name", label: "Room Name", icon: Type, tint: "text-fuchsia-200" },
-  { id: "announcement", label: "Room Announcement", icon: Megaphone, tint: "text-amber-200" },
-  { id: "seats", label: "Number Of Seat", icon: Armchair, tint: "text-emerald-200" },
-  { id: "pin", label: "Room Pin (Lock/Unlock)", icon: Lock, tint: "text-rose-200" },
-  { id: "theme", label: "Room Theme", icon: Palette, tint: "text-violet-200" },
-  { id: "admin", label: "Room Admin", icon: ShieldCheck, tint: "text-sky-200" },
-  { id: "super-admin", label: "Room Super Admin", icon: Crown, tint: "text-yellow-200" },
-  { id: "kick-history", label: "Kick History", icon: UserX, tint: "text-orange-200" },
-  { id: "blocked", label: "Check Blocked List", icon: ListX, tint: "text-red-200" },
+const SETTINGS_ITEMS: Tile[] = [
+  { id: "profile", label: "Room Profile", icon: ImgIcon, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa" },
+  { id: "name", label: "Room Name", icon: Type, from: "#e879f9", to: "#5b1a6b", glow: "#e879f9aa" },
+  { id: "announcement", label: "Room Announcement", icon: Megaphone, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },
+  { id: "seats", label: "Number Of Seat", icon: Armchair, from: "#34d399", to: "#0b5340", glow: "#34d399aa" },
+  { id: "pin", label: "Room Pin (Lock/Unlock)", icon: Lock, from: "#fb7185", to: "#7a1230", glow: "#fb7185aa" },
+  { id: "theme", label: "Room Theme", icon: Palette, from: "#a78bfa", to: "#3b1e8f", glow: "#a78bfaaa" },
+  { id: "admin", label: "Room Admin", icon: ShieldCheck, from: "#38bdf8", to: "#0b3c63", glow: "#38bdf8aa" },
+  { id: "super-admin", label: "Room Super Admin", icon: Crown, from: "#facc15", to: "#6b4a00", glow: "#facc15aa" },
+  { id: "kick-history", label: "Kick History", icon: UserX, from: "#fb923c", to: "#7a3a05", glow: "#fb923caa" },
+  { id: "blocked", label: "Check Blocked List", icon: ListX, from: "#f87171", to: "#6b1414", glow: "#f87171aa" },
 ];
 
 export function RoomSettingsSheet({ onClose, onAction }: { onClose: () => void; onAction?: (id: string) => void }) {
@@ -256,16 +296,7 @@ export function RoomSettingsSheet({ onClose, onAction }: { onClose: () => void; 
     <Sheet title="Room Settings" onClose={onClose}>
       <div className="grid grid-cols-2 gap-3 pb-2">
         {SETTINGS_ITEMS.map((it) => (
-          <button
-            key={it.id}
-            onClick={() => onAction?.(it.id)}
-            className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 text-left transition-all hover:bg-white/10 active:scale-[0.97]"
-          >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10">
-              <it.icon className={`h-5 w-5 ${it.tint}`} />
-            </span>
-            <span className="text-[12px] font-medium leading-tight text-white/85">{it.label}</span>
-          </button>
+          <PremiumTile key={it.id} item={it} layout="row" onClick={() => onAction?.(it.id)} />
         ))}
       </div>
     </Sheet>
