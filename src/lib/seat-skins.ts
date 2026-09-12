@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import seatPurple from "@/assets/seat-purple-uploaded.png.asset.json";
-import seatBlue from "@/assets/seat-blue-uploaded.png.asset.json";
+import classicSeatPurple from "@/assets/seat-purple.png.asset.json";
+import classicSeatBlue from "@/assets/seat-blue.png.asset.json";
+import uploadedSeatPurple from "@/assets/seat-purple-uploaded.png.asset.json";
+import uploadedSeatBlue from "@/assets/seat-blue-uploaded.png.asset.json";
 
 export const DEFAULT_ROOM_ID = "10000000";
 
@@ -21,9 +23,16 @@ export const SEAT_SKINS: SeatSkin[] = [
   {
     id: "royal-throne",
     name: "Royal Throne",
-    desc: "Purple thrones on top, blue thrones below",
-    top: seatPurple.url,
-    normal: seatBlue.url,
+    desc: "New jeweled purple and blue throne set",
+    top: uploadedSeatPurple.url,
+    normal: uploadedSeatBlue.url,
+  },
+  {
+    id: "classic-royal-throne",
+    name: "Classic Royal Throne",
+    desc: "Original purple and blue throne set",
+    top: classicSeatPurple.url,
+    normal: classicSeatBlue.url,
   },
   {
     id: "amber-crown",

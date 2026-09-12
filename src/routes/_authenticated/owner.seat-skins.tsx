@@ -63,7 +63,10 @@ function SeatSkinsPage() {
   };
 
   const apply = (next: { enabled?: boolean; skinId?: string }) => {
-    if (!roomId) return;
+    if (!roomId) {
+      if (next.skinId) setSkinId(next.skinId);
+      return toast.error("স্কিন চালু করতে আগে রুম আইডি সার্চ করুন");
+    }
     const cfg = { enabled: next.enabled ?? enabled, skinId: next.skinId ?? skinId };
     setEnabled(cfg.enabled);
     setSkinId(cfg.skinId);
@@ -99,36 +102,34 @@ function SeatSkinsPage() {
         )}
       </Card>
 
-      {!roomId ? (
-        <Card className="p-10 text-center text-sm text-muted-foreground">
-          একটি রুম আইডি সার্চ করুন, তারপর স্কিন বেছে নিন।
-        </Card>
-      ) : (
-        <>
-          <Card className="p-4">
-            <div className="text-sm font-semibold mb-3">Room {roomId} — Live preview</div>
+      <Card className="p-4">
+            <div className="text-sm font-semibold mb-3">
+              {roomId ? `Room ${roomId} — Live preview` : "Selected skin preview"}
+            </div>
             <div className="flex items-end gap-4 rounded-xl bg-gradient-to-br from-primary/15 to-background p-4">
               <div className="flex flex-col items-center gap-1">
-                  <SeatPreview skin={selectedSkin} top off={!enabled} />
+                <SeatPreview skin={selectedSkin} top off={roomId ? !enabled : false} />
                 <span className="text-[11px] text-muted-foreground">Owner</span>
               </div>
               {[1, 2, 3].map((n) => (
                 <div key={n} className="flex flex-col items-center gap-1">
-                  <SeatPreview skin={selectedSkin} off={!enabled} />
+                  <SeatPreview skin={selectedSkin} off={roomId ? !enabled : false} />
                   <span className="text-[11px] text-muted-foreground">{n}</span>
                 </div>
               ))}
             </div>
-          </Card>
+      </Card>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {SEAT_SKINS.map((s) => {
               const active = s.id === skinId;
               return (
-                <button
+                <Button
                   key={s.id}
+                  type="button"
+                  variant="ghost"
                   onClick={() => apply({ skinId: s.id, enabled: true })}
-                  className={`relative text-left rounded-2xl border p-4 transition-all hover:-translate-y-0.5 ${
+                  className={`relative h-auto min-h-36 items-start justify-start whitespace-normal text-left rounded-lg border p-4 transition-all hover:-translate-y-0.5 ${
                     active ? "border-primary shadow-lg bg-primary/5" : "border-border bg-card/60"
                   }`}
                 >
@@ -143,12 +144,10 @@ function SeatSkinsPage() {
                   </div>
                   <div className="font-semibold">{s.name}</div>
                   <div className="text-xs text-muted-foreground mt-0.5">{s.desc}</div>
-                </button>
+                </Button>
               );
             })}
-          </div>
-        </>
-      )}
+      </div>
     </div>
   );
 }
