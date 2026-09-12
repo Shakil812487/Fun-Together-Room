@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import seatPurple from "@/assets/seat-purple.png.asset.json";
-import seatBlue from "@/assets/seat-blue.png.asset.json";
+import seatPurple from "@/assets/seat-purple-uploaded.png.asset.json";
+import seatBlue from "@/assets/seat-blue-uploaded.png.asset.json";
 
 export const DEFAULT_ROOM_ID = "10000000";
 

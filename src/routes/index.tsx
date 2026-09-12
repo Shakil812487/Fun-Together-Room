@@ -3,12 +3,11 @@ import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Mic, MicOff,
   Gift, Crown, Smile,
-  X, Plus, ChevronRight, Coins,
+  X, Plus, ChevronRight, Coins, Armchair,
 } from "lucide-react";
-import seatPurple from "@/assets/seat-purple.png.asset.json";
-import seatBlue from "@/assets/seat-blue.png.asset.json";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
+import { DEFAULT_ROOM_ID, useSeatSkin } from "@/lib/seat-skins";
 import { FamilyTag, useMyFamily } from "@/components/family-badge";
 import { AnimatedGiftBox } from "@/components/gift-box";
 import {
@@ -76,6 +75,16 @@ const EVENT_CARDS = [
 ];
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "FT Meeting — Fun Together" },
+      { name: "description", content: "Join the Fun Together live voice room and connect with the community." },
+      { property: "og:title", content: "FT Meeting — Fun Together" },
+      { property: "og:description", content: "Join the Fun Together live voice room and connect with the community." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: VoiceRoom,
 });
 
