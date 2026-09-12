@@ -50,6 +50,7 @@ function SeatSkinsPage() {
   const [roomId, setRoomId] = useState<string | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [skinId, setSkinId] = useState(SEAT_SKINS[0].id);
+  const selectedSkin = SEAT_SKINS.find((skin) => skin.id === skinId) ?? SEAT_SKINS[0];
 
   const search = () => {
     const id = query.trim();
@@ -108,12 +109,12 @@ function SeatSkinsPage() {
             <div className="text-sm font-semibold mb-3">Room {roomId} — Live preview</div>
             <div className="flex items-end gap-4 rounded-xl bg-gradient-to-br from-primary/15 to-background p-4">
               <div className="flex flex-col items-center gap-1">
-                <SeatPreview skin={SEAT_SKINS.find((s) => s.id === skinId)!} top off={!enabled} />
+                  <SeatPreview skin={selectedSkin} top off={!enabled} />
                 <span className="text-[11px] text-muted-foreground">Owner</span>
               </div>
               {[1, 2, 3].map((n) => (
                 <div key={n} className="flex flex-col items-center gap-1">
-                  <SeatPreview skin={SEAT_SKINS.find((s) => s.id === skinId)!} off={!enabled} />
+                  <SeatPreview skin={selectedSkin} off={!enabled} />
                   <span className="text-[11px] text-muted-foreground">{n}</span>
                 </div>
               ))}
