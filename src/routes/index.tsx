@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Mic, MicOff,
   Gift, Crown, Smile,
-  X, Plus, ChevronRight, Coins, Armchair,
+  X, Plus, ChevronRight, Coins, Armchair, Lock, Megaphone,
 } from "lucide-react";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
