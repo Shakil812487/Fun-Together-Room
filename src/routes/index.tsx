@@ -250,15 +250,21 @@ function VoiceRoom() {
         {/* Header */}
         <header className="flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-amber-300/30 pl-1 pr-2.5 py-1">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
-              <div>SHAKIL<br/>OFFICIAL</div>
+            <div className="grid h-9 w-9 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
+              {roomConfig.photo ? (
+                <img src={roomConfig.photo} alt="Room" className="h-full w-full object-cover" />
+              ) : (
+                <div>SHAKIL<br/>OFFICIAL</div>
+              )}
             </div>
             <div className="leading-tight">
               <div className="flex items-center gap-1 text-[12px] font-bold tracking-wide">
                 <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
-                <span className="bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 bg-clip-text text-transparent">FT Meeting</span>
+                <span className="max-w-[130px] truncate bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 bg-clip-text text-transparent">{roomConfig.name}</span>
                 <span className="text-sky-300" title="Verified">✅</span>
-                <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
+                {roomConfig.locked
+                  ? <Lock className="h-3 w-3 text-rose-300" />
+                  : <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />}
               </div>
               <div className="flex items-center gap-1 text-[10px] text-white/80">
                 <span>ID:10000000</span>
