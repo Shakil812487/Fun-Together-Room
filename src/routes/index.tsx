@@ -8,6 +8,8 @@ import {
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
 import { DEFAULT_ROOM_ID, useSeatSkin } from "@/lib/seat-skins";
+import { useRoomConfig, ROOM_THEMES } from "@/lib/room-config";
+import { RoomSettingDetailSheet } from "@/components/room-settings";
 import { FamilyTag, useMyFamily } from "@/components/family-badge";
 import { AnimatedGiftBox } from "@/components/gift-box";
 import {
