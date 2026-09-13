@@ -176,6 +176,8 @@ function VoiceRoom() {
   const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
   const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | null>(null);
+  const [settingDetail, setSettingDetail] = useState<string | null>(null);
+  const { config: roomConfig } = useRoomConfig();
   const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
   const { soundOn, toggleSound } = useSoundOutput();
   const ping = useLivePing();
