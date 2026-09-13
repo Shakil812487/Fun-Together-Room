@@ -357,6 +357,14 @@ function VoiceRoom() {
         {/* Message column (left) + event banner (right) — same row, like reference */}
         <div className="mt-3 flex items-start gap-2">
           <div className="min-w-0 flex-1 space-y-2">
+            {/* Room announcement */}
+            {roomConfig.announcement && (
+              <div className="flex items-start gap-1.5 rounded-xl border border-amber-300/20 bg-black/45 px-2.5 py-1.5 backdrop-blur-md">
+                <Megaphone className="mt-[2px] h-3 w-3 shrink-0 text-amber-300" />
+                <p className="text-[11px] leading-snug text-amber-100/90">{roomConfig.announcement}</p>
+              </div>
+            )}
+
             {/* System warning notice */}
             <div className="rounded-xl bg-black/45 backdrop-blur-md border border-cyan-400/15 px-2.5 py-1.5">
               <p className="text-[11px] leading-snug text-cyan-100/90">
