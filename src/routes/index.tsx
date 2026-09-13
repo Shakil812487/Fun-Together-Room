@@ -453,7 +453,14 @@ function VoiceRoom() {
       {sheet === "settings" && (
         <RoomSettingsSheet
           onClose={() => setSheet(null)}
-          onAction={() => setSheet(null)}
+          onAction={(id) => setSettingDetail(id)}
+        />
+      )}
+      {settingDetail && (
+        <RoomSettingDetailSheet
+          id={settingDetail}
+          onBack={() => setSettingDetail(null)}
+          onClose={() => { setSettingDetail(null); setSheet(null); }}
         />
       )}
 
