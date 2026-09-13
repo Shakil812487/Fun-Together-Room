@@ -3,11 +3,13 @@ import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Mic, MicOff,
   Gift, Crown, Smile,
-  X, Plus, ChevronRight, Coins, Armchair,
+  X, Plus, ChevronRight, Coins, Armchair, Lock, Megaphone,
 } from "lucide-react";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
 import { DEFAULT_ROOM_ID, useSeatSkin } from "@/lib/seat-skins";
+import { useRoomConfig, ROOM_THEMES } from "@/lib/room-config";
+import { RoomSettingDetailSheet } from "@/components/room-settings";
 import { FamilyTag, useMyFamily } from "@/components/family-badge";
 import { AnimatedGiftBox } from "@/components/gift-box";
 import {
@@ -176,6 +178,8 @@ function VoiceRoom() {
   const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
   const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | null>(null);
+  const [settingDetail, setSettingDetail] = useState<string | null>(null);
+  const { config: roomConfig } = useRoomConfig();
   const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
   const { soundOn, toggleSound } = useSoundOutput();
   const ping = useLivePing();
@@ -236,7 +240,7 @@ function VoiceRoom() {
         className="absolute inset-0 opacity-50 mix-blend-screen"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse at 50% 30%, oklch(0.72 0.2 340 / 0.35), transparent 55%), radial-gradient(ellipse at 85% 5%, oklch(0.82 0.15 60 / 0.25), transparent 50%), radial-gradient(ellipse at 10% 90%, oklch(0.65 0.2 240 / 0.2), transparent 55%)",
+            (ROOM_THEMES.find((t) => t.id === roomConfig.theme) ?? ROOM_THEMES[0]).css,
         }}
       />
 
@@ -246,15 +250,21 @@ function VoiceRoom() {
         {/* Header */}
         <header className="flex items-center gap-2">
           <div className="flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-amber-300/30 pl-1 pr-2.5 py-1">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
-              <div>SHAKIL<br/>OFFICIAL</div>
+            <div className="grid h-9 w-9 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-amber-300 to-amber-600 text-[7px] font-black leading-tight text-black text-center shadow-gold">
+              {roomConfig.photo ? (
+                <img src={roomConfig.photo} alt="Room" className="h-full w-full object-cover" />
+              ) : (
+                <div>SHAKIL<br/>OFFICIAL</div>
+              )}
             </div>
             <div className="leading-tight">
               <div className="flex items-center gap-1 text-[12px] font-bold tracking-wide">
                 <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
-                <span className="bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 bg-clip-text text-transparent">FT Meeting</span>
+                <span className="max-w-[130px] truncate bg-gradient-to-r from-amber-200 via-amber-100 to-amber-300 bg-clip-text text-transparent">{roomConfig.name}</span>
                 <span className="text-sky-300" title="Verified">✅</span>
-                <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />
+                {roomConfig.locked
+                  ? <Lock className="h-3 w-3 text-rose-300" />
+                  : <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />}
               </div>
               <div className="flex items-center gap-1 text-[10px] text-white/80">
                 <span>ID:10000000</span>
@@ -326,7 +336,7 @@ function VoiceRoom() {
 
         {/* Bottom: 20 seats — 5 columns × 4 rows */}
         <div className="mt-4 grid grid-cols-5 gap-x-2 gap-y-3 place-items-center">
-          {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
+          {Array.from({ length: roomConfig.seatCount }, (_, i) => i + 1).map((n) => {
             const seat = SEATS.find((s) => s.n === n)!;
             return (
               <SeatSlot
@@ -347,6 +357,14 @@ function VoiceRoom() {
         {/* Message column (left) + event banner (right) — same row, like reference */}
         <div className="mt-3 flex items-start gap-2">
           <div className="min-w-0 flex-1 space-y-2">
+            {/* Room announcement */}
+            {roomConfig.announcement && (
+              <div className="flex items-start gap-1.5 rounded-xl border border-amber-300/20 bg-black/45 px-2.5 py-1.5 backdrop-blur-md">
+                <Megaphone className="mt-[2px] h-3 w-3 shrink-0 text-amber-300" />
+                <p className="text-[11px] leading-snug text-amber-100/90">{roomConfig.announcement}</p>
+              </div>
+            )}
+
             {/* System warning notice */}
             <div className="rounded-xl bg-black/45 backdrop-blur-md border border-cyan-400/15 px-2.5 py-1.5">
               <p className="text-[11px] leading-snug text-cyan-100/90">
@@ -453,7 +471,14 @@ function VoiceRoom() {
       {sheet === "settings" && (
         <RoomSettingsSheet
           onClose={() => setSheet(null)}
-          onAction={() => setSheet(null)}
+          onAction={(id) => setSettingDetail(id)}
+        />
+      )}
+      {settingDetail && (
+        <RoomSettingDetailSheet
+          id={settingDetail}
+          onBack={() => setSettingDetail(null)}
+          onClose={() => { setSettingDetail(null); setSheet(null); }}
         />
       )}
 
