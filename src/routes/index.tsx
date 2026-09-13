@@ -240,7 +240,7 @@ function VoiceRoom() {
         className="absolute inset-0 opacity-50 mix-blend-screen"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse at 50% 30%, oklch(0.72 0.2 340 / 0.35), transparent 55%), radial-gradient(ellipse at 85% 5%, oklch(0.82 0.15 60 / 0.25), transparent 50%), radial-gradient(ellipse at 10% 90%, oklch(0.65 0.2 240 / 0.2), transparent 55%)",
+            (ROOM_THEMES.find((t) => t.id === roomConfig.theme) ?? ROOM_THEMES[0]).css,
         }}
       />
 
