@@ -330,7 +330,7 @@ function VoiceRoom() {
 
         {/* Bottom: 20 seats — 5 columns × 4 rows */}
         <div className="mt-4 grid grid-cols-5 gap-x-2 gap-y-3 place-items-center">
-          {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
+          {Array.from({ length: roomConfig.seatCount }, (_, i) => i + 1).map((n) => {
             const seat = SEATS.find((s) => s.n === n)!;
             return (
               <SeatSlot
