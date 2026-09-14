@@ -204,7 +204,7 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 
 /* ---------- More sheet ---------- */
 import {
-  Settings2, Flag, Minimize2, Info, LifeBuoy,
+  Settings2, Flag, Minimize2, Info,
   Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
   ShieldCheck, Crown, UserX, ListX,
 } from "lucide-react";
@@ -259,7 +259,6 @@ const MORE_ITEMS: Tile[] = [
   { id: "minimize", label: "Minimize", icon: Minimize2, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa" },
   { id: "info", label: "Room Info", icon: Info, from: "#f472b6", to: "#7a1745", glow: "#f472b6aa" },
   { id: "report", label: "Report", icon: Flag, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },
-  { id: "help", label: "Help", icon: LifeBuoy, from: "#34d399", to: "#0b5340", glow: "#34d399aa" },
 ];
 
 export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction?: (id: string) => void }) {
