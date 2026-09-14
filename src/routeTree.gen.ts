@@ -22,8 +22,10 @@ import { Route as AuthenticatedOwnerStaffRouteImport } from './routes/_authentic
 import { Route as AuthenticatedOwnerSettingsRouteImport } from './routes/_authenticated/owner.settings'
 import { Route as AuthenticatedOwnerSecurityRouteImport } from './routes/_authenticated/owner.security'
 import { Route as AuthenticatedOwnerSeatSkinsRouteImport } from './routes/_authenticated/owner.seat-skins'
+import { Route as AuthenticatedOwnerSeatAccessRouteImport } from './routes/_authenticated/owner.seat-access'
 import { Route as AuthenticatedOwnerRoomsRouteImport } from './routes/_authenticated/owner.rooms'
 import { Route as AuthenticatedOwnerPayoutsRouteImport } from './routes/_authenticated/owner.payouts'
+import { Route as AuthenticatedOwnerMusicRouteImport } from './routes/_authenticated/owner.music'
 import { Route as AuthenticatedOwnerImpersonateRouteImport } from './routes/_authenticated/owner.impersonate'
 import { Route as AuthenticatedOwnerHostsRouteImport } from './routes/_authenticated/owner.hosts'
 import { Route as AuthenticatedOwnerHiddenIdsRouteImport } from './routes/_authenticated/owner.hidden-ids'
@@ -107,6 +109,12 @@ const AuthenticatedOwnerSeatSkinsRoute =
     path: '/seat-skins',
     getParentRoute: () => AuthenticatedOwnerRoute,
   } as any)
+const AuthenticatedOwnerSeatAccessRoute =
+  AuthenticatedOwnerSeatAccessRouteImport.update({
+    id: '/seat-access',
+    path: '/seat-access',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
 const AuthenticatedOwnerRoomsRoute = AuthenticatedOwnerRoomsRouteImport.update({
   id: '/rooms',
   path: '/rooms',
@@ -118,6 +126,11 @@ const AuthenticatedOwnerPayoutsRoute =
     path: '/payouts',
     getParentRoute: () => AuthenticatedOwnerRoute,
   } as any)
+const AuthenticatedOwnerMusicRoute = AuthenticatedOwnerMusicRouteImport.update({
+  id: '/music',
+  path: '/music',
+  getParentRoute: () => AuthenticatedOwnerRoute,
+} as any)
 const AuthenticatedOwnerImpersonateRoute =
   AuthenticatedOwnerImpersonateRouteImport.update({
     id: '/impersonate',
@@ -209,8 +222,10 @@ export interface FileRoutesByFullPath {
   '/owner/hidden-ids': typeof AuthenticatedOwnerHiddenIdsRoute
   '/owner/hosts': typeof AuthenticatedOwnerHostsRoute
   '/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
+  '/owner/music': typeof AuthenticatedOwnerMusicRoute
   '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/owner/seat-access': typeof AuthenticatedOwnerSeatAccessRoute
   '/owner/seat-skins': typeof AuthenticatedOwnerSeatSkinsRoute
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
@@ -237,8 +252,10 @@ export interface FileRoutesByTo {
   '/owner/hidden-ids': typeof AuthenticatedOwnerHiddenIdsRoute
   '/owner/hosts': typeof AuthenticatedOwnerHostsRoute
   '/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
+  '/owner/music': typeof AuthenticatedOwnerMusicRoute
   '/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/owner/seat-access': typeof AuthenticatedOwnerSeatAccessRoute
   '/owner/seat-skins': typeof AuthenticatedOwnerSeatSkinsRoute
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
@@ -268,8 +285,10 @@ export interface FileRoutesById {
   '/_authenticated/owner/hidden-ids': typeof AuthenticatedOwnerHiddenIdsRoute
   '/_authenticated/owner/hosts': typeof AuthenticatedOwnerHostsRoute
   '/_authenticated/owner/impersonate': typeof AuthenticatedOwnerImpersonateRoute
+  '/_authenticated/owner/music': typeof AuthenticatedOwnerMusicRoute
   '/_authenticated/owner/payouts': typeof AuthenticatedOwnerPayoutsRoute
   '/_authenticated/owner/rooms': typeof AuthenticatedOwnerRoomsRoute
+  '/_authenticated/owner/seat-access': typeof AuthenticatedOwnerSeatAccessRoute
   '/_authenticated/owner/seat-skins': typeof AuthenticatedOwnerSeatSkinsRoute
   '/_authenticated/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/_authenticated/owner/settings': typeof AuthenticatedOwnerSettingsRoute
@@ -299,8 +318,10 @@ export interface FileRouteTypes {
     | '/owner/hidden-ids'
     | '/owner/hosts'
     | '/owner/impersonate'
+    | '/owner/music'
     | '/owner/payouts'
     | '/owner/rooms'
+    | '/owner/seat-access'
     | '/owner/seat-skins'
     | '/owner/security'
     | '/owner/settings'
@@ -327,8 +348,10 @@ export interface FileRouteTypes {
     | '/owner/hidden-ids'
     | '/owner/hosts'
     | '/owner/impersonate'
+    | '/owner/music'
     | '/owner/payouts'
     | '/owner/rooms'
+    | '/owner/seat-access'
     | '/owner/seat-skins'
     | '/owner/security'
     | '/owner/settings'
@@ -357,8 +380,10 @@ export interface FileRouteTypes {
     | '/_authenticated/owner/hidden-ids'
     | '/_authenticated/owner/hosts'
     | '/_authenticated/owner/impersonate'
+    | '/_authenticated/owner/music'
     | '/_authenticated/owner/payouts'
     | '/_authenticated/owner/rooms'
+    | '/_authenticated/owner/seat-access'
     | '/_authenticated/owner/seat-skins'
     | '/_authenticated/owner/security'
     | '/_authenticated/owner/settings'
@@ -469,6 +494,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOwnerSeatSkinsRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
+    '/_authenticated/owner/seat-access': {
+      id: '/_authenticated/owner/seat-access'
+      path: '/seat-access'
+      fullPath: '/owner/seat-access'
+      preLoaderRoute: typeof AuthenticatedOwnerSeatAccessRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
     '/_authenticated/owner/rooms': {
       id: '/_authenticated/owner/rooms'
       path: '/rooms'
@@ -481,6 +513,13 @@ declare module '@tanstack/react-router' {
       path: '/payouts'
       fullPath: '/owner/payouts'
       preLoaderRoute: typeof AuthenticatedOwnerPayoutsRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/music': {
+      id: '/_authenticated/owner/music'
+      path: '/music'
+      fullPath: '/owner/music'
+      preLoaderRoute: typeof AuthenticatedOwnerMusicRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
     '/_authenticated/owner/impersonate': {
@@ -591,8 +630,10 @@ interface AuthenticatedOwnerRouteChildren {
   AuthenticatedOwnerHiddenIdsRoute: typeof AuthenticatedOwnerHiddenIdsRoute
   AuthenticatedOwnerHostsRoute: typeof AuthenticatedOwnerHostsRoute
   AuthenticatedOwnerImpersonateRoute: typeof AuthenticatedOwnerImpersonateRoute
+  AuthenticatedOwnerMusicRoute: typeof AuthenticatedOwnerMusicRoute
   AuthenticatedOwnerPayoutsRoute: typeof AuthenticatedOwnerPayoutsRoute
   AuthenticatedOwnerRoomsRoute: typeof AuthenticatedOwnerRoomsRoute
+  AuthenticatedOwnerSeatAccessRoute: typeof AuthenticatedOwnerSeatAccessRoute
   AuthenticatedOwnerSeatSkinsRoute: typeof AuthenticatedOwnerSeatSkinsRoute
   AuthenticatedOwnerSecurityRoute: typeof AuthenticatedOwnerSecurityRoute
   AuthenticatedOwnerSettingsRoute: typeof AuthenticatedOwnerSettingsRoute
@@ -617,8 +658,10 @@ const AuthenticatedOwnerRouteChildren: AuthenticatedOwnerRouteChildren = {
   AuthenticatedOwnerHiddenIdsRoute: AuthenticatedOwnerHiddenIdsRoute,
   AuthenticatedOwnerHostsRoute: AuthenticatedOwnerHostsRoute,
   AuthenticatedOwnerImpersonateRoute: AuthenticatedOwnerImpersonateRoute,
+  AuthenticatedOwnerMusicRoute: AuthenticatedOwnerMusicRoute,
   AuthenticatedOwnerPayoutsRoute: AuthenticatedOwnerPayoutsRoute,
   AuthenticatedOwnerRoomsRoute: AuthenticatedOwnerRoomsRoute,
+  AuthenticatedOwnerSeatAccessRoute: AuthenticatedOwnerSeatAccessRoute,
   AuthenticatedOwnerSeatSkinsRoute: AuthenticatedOwnerSeatSkinsRoute,
   AuthenticatedOwnerSecurityRoute: AuthenticatedOwnerSecurityRoute,
   AuthenticatedOwnerSettingsRoute: AuthenticatedOwnerSettingsRoute,
