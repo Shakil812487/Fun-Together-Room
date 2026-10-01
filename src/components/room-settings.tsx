@@ -3,6 +3,7 @@ import { ChevronLeft, Plus, Trash2, Lock, Unlock, Image as ImageIcon } from "luc
 import { toast } from "sonner";
 import { Sheet } from "@/components/room-dock";
 import { ROOM_THEMES, useRoomConfig, type RoomTheme } from "@/lib/room-config";
+import { SEAT_MODES, SVIP_SEAT_MODE, useSeatGrants } from "@/lib/seat-access";
 
 const TITLES: Record<string, string> = {
   profile: "Room Profile",
@@ -197,20 +198,41 @@ export function RoomSettingDetailSheet({
         )}
 
         {id === "seats" && (
-          <div className="grid grid-cols-4 gap-2">
-            {[5, 8, 10, 12, 15, 16, 20].map((n) => (
-              <button
-                key={n}
-                onClick={() => { update({ seatCount: n }); toast.success(`${n} seats active`); }}
-                className={`rounded-xl border py-3 text-[13px] font-bold transition ${
-                  config.seatCount === n
-                    ? "border-primary bg-primary/25 text-white"
-                    : "border-white/10 bg-white/5 text-white/70"
-                }`}
-              >
-                {n}
-              </button>
-            ))}
+          <div className="grid grid-cols-2 gap-3">
+            {[...SEAT_MODES, SVIP_SEAT_MODE].map((n) => {
+              const premium = n === SVIP_SEAT_MODE;
+              const locked = premium && !unlocked23;
+              const active = config.seatCount === n;
+              return (
+                <button
+                  key={n}
+                  onClick={() => {
+                    if (locked) return toast.error("23 seats is only for SVIP, Prime & Officials");
+                    update({ seatCount: n });
+                    toast.success(`${n} Mic mode active`);
+                  }}
+                  className={`relative overflow-hidden rounded-2xl border p-3 text-left transition active:scale-95 ${
+                    active
+                      ? "border-amber-300/70 bg-gradient-to-br from-amber-400/25 to-fuchsia-500/20 shadow-[0_0_18px_-4px_rgba(251,191,36,0.6)]"
+                      : "border-white/10 bg-white/[0.05]"
+                  } ${locked ? "opacity-60" : ""}`}
+                >
+                  <div className="mb-2 grid grid-cols-5 gap-1">
+                    {Array.from({ length: Math.min(n, 25) }).map((_, i) => (
+                      <span key={i} className={`h-2.5 w-2.5 rounded-full ${active ? "bg-amber-300" : "bg-white/30"}`} />
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[13px] font-bold text-white">{n} Mic</span>
+                    {premium && (
+                      <span className="flex items-center gap-1 rounded-full bg-amber-400/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-200">
+                        {locked ? <Lock className="h-2.5 w-2.5" /> : null}SVIP
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         )}
 
