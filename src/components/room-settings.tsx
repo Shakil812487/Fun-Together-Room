@@ -98,6 +98,7 @@ export function RoomSettingDetailSheet({
   id, onBack, onClose,
 }: { id: string; onBack: () => void; onClose: () => void }) {
   const { config, update } = useRoomConfig();
+  const { unlocked: unlocked23 } = useSeatGrants();
   const [name, setName] = useState(config.name);
   const [announcement, setAnnouncement] = useState(config.announcement);
   const [pin, setPin] = useState(config.pin ?? "");
