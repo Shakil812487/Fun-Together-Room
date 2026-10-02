@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 /** Seat modes available to everyone */
 export const SEAT_MODES = [2, 5, 8, 9, 12, 15, 20] as const;
@@ -6,54 +7,83 @@ export const SEAT_MODES = [2, 5, 8, 9, 12, 15, 20] as const;
 export const SVIP_SEAT_MODE = 23;
 
 export type SeatGrant = {
-  id: string;                 // room id or user id
+  id: string; // room id or user id
   kind: "room" | "user";
   tier: "SVIP" | "Prime" | "Official";
   active: boolean;
   at: number;
 };
 
-const KEY = "ft-seat23-grants";
 export const SEAT_ACCESS_EVENT = "ft-seat23-change";
 
-export function readGrants(): SeatGrant[] {
-  if (typeof window === "undefined") return [];
-  try {
-    return JSON.parse(window.localStorage.getItem(KEY) ?? "[]") as SeatGrant[];
-  } catch {
-    return [];
-  }
+const db = supabase as any;
+
+export async function fetchGrants(): Promise<SeatGrant[]> {
+  const { data, error } = await db
+    .from("seat_grants")
+    .select("target_id,kind,tier,active,created_at")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []).map((r: any) => ({
+    id: r.target_id,
+    kind: r.kind,
+    tier: r.tier,
+    active: r.active,
+    at: new Date(r.created_at).getTime(),
+  }));
 }
 
-export function writeGrants(next: SeatGrant[]) {
-  try {
-    window.localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    /* storage unavailable */
-  }
-  window.dispatchEvent(new CustomEvent(SEAT_ACCESS_EVENT));
-  return next;
+const notify = () => window.dispatchEvent(new CustomEvent(SEAT_ACCESS_EVENT));
+
+export async function addGrant(g: Omit<SeatGrant, "at">) {
+  const { data: { user } } = await supabase.auth.getUser();
+  const { error } = await db.from("seat_grants").insert({
+    target_id: g.id, kind: g.kind, tier: g.tier, active: g.active, created_by: user?.id ?? null,
+  });
+  if (error) throw error;
+  notify();
 }
 
-/** 23-seat mode is unlocked when at least one grant is switched on */
-export function isSeat23Unlocked(grants = readGrants()) {
-  return grants.some((g) => g.active);
+export async function setGrantActive(id: string, kind: SeatGrant["kind"], active: boolean) {
+  const { error } = await db.from("seat_grants").update({ active }).eq("target_id", id).eq("kind", kind);
+  if (error) throw error;
+  notify();
 }
 
-export function useSeatGrants() {
+export async function removeGrant(id: string, kind: SeatGrant["kind"]) {
+  const { error } = await db.from("seat_grants").delete().eq("target_id", id).eq("kind", kind);
+  if (error) throw error;
+  notify();
+}
+
+/** 23 seat unlocked when an active grant matches this room or the signed-in user */
+export function isSeat23Unlocked(grants: SeatGrant[], roomId?: string, userId?: string | null) {
+  return grants.some(
+    (g) => g.active && ((g.kind === "room" && g.id === roomId) || (g.kind === "user" && !!userId && g.id === userId)),
+  );
+}
+
+export function useSeatGrants(roomId?: string) {
   const [grants, setGrants] = useState<SeatGrant[]>([]);
+  const [userId, setUserId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const sync = () => setGrants(readGrants());
-    sync();
-    window.addEventListener(SEAT_ACCESS_EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener(SEAT_ACCESS_EVENT, sync);
-      window.removeEventListener("storage", sync);
-    };
+  const reload = useCallback(async () => {
+    try {
+      setGrants(await fetchGrants());
+    } catch {
+      /* keep previous */
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const save = (next: SeatGrant[]) => setGrants(writeGrants(next));
-  return { grants, save, unlocked: isSeat23Unlocked(grants) };
+  useEffect(() => {
+    reload();
+    supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null));
+    window.addEventListener(SEAT_ACCESS_EVENT, reload);
+    return () => window.removeEventListener(SEAT_ACCESS_EVENT, reload);
+  }, [reload]);
+
+  return { grants, loading, reload, unlocked: isSeat23Unlocked(grants, roomId, userId) };
 }

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { useSeatGrants, type SeatGrant, SVIP_SEAT_MODE } from "@/lib/seat-access";
+import { useSeatGrants, type SeatGrant, SVIP_SEAT_MODE, addGrant, setGrantActive, removeGrant } from "@/lib/seat-access";
 
 export const Route = createFileRoute("/_authenticated/owner/seat-access")({
   head: () => ({
@@ -27,22 +27,24 @@ export const Route = createFileRoute("/_authenticated/owner/seat-access")({
 const TIERS: SeatGrant["tier"][] = ["SVIP", "Prime", "Official"];
 
 function SeatAccessPage() {
-  const { grants, save, unlocked } = useSeatGrants();
+  const { grants } = useSeatGrants();
+  const unlocked = grants.some((g) => g.active);
+  const fail = (e: any) => toast.error(e?.message?.includes("row-level") ? "Only owner accounts can change 23 seat access" : (e?.message ?? "Failed"));
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<SeatGrant["kind"]>("room");
   const [tier, setTier] = useState<SeatGrant["tier"]>("SVIP");
 
-  const add = () => {
+  const add = async () => {
     const id = query.trim();
     if (!id) return toast.error("Enter a room or user ID");
     if (grants.some((g) => g.id === id && g.kind === kind)) return toast.error("Already in the list");
-    save([{ id, kind, tier, active: true, at: Date.now() }, ...grants]);
+    try { await addGrant({ id, kind, tier, active: true }); } catch (e) { return fail(e); }
     setQuery("");
     toast.success(`${SVIP_SEAT_MODE} seat mode unlocked for ${id}`);
   };
 
-  const toggle = (id: string, active: boolean) => {
-    save(grants.map((g) => (g.id === id ? { ...g, active } : g)));
+  const toggle = async (id: string, kind: SeatGrant["kind"], active: boolean) => {
+    try { await setGrantActive(id, kind, active); } catch (e) { return fail(e); }
     toast.success(active ? `23 seat on for ${id}` : `23 seat off for ${id}`);
   };
 
@@ -111,11 +113,11 @@ function SeatAccessPage() {
                   {g.kind === "room" ? "Room" : "User"} · {g.tier} · {new Date(g.at).toLocaleDateString()}
                 </div>
               </div>
-              <Switch checked={g.active} onCheckedChange={(v) => toggle(g.id, v)} />
+              <Switch checked={g.active} onCheckedChange={(v) => toggle(g.id, g.kind, v)} />
               <Button
                 size="icon"
                 variant="ghost"
-                onClick={() => { save(grants.filter((x) => !(x.id === g.id && x.kind === g.kind))); toast.success("Removed"); }}
+                onClick={async () => { try { await removeGrant(g.id, g.kind); toast.success("Removed"); } catch (e) { fail(e); } }}
               >
                 <Trash2 className="h-4 w-4 text-destructive" />
               </Button>

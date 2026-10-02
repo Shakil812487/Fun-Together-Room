@@ -206,7 +206,7 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 import {
   Settings2, Flag, Minimize2, Info,
   Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
-  ShieldCheck, Crown, UserX, ListX,
+  ShieldCheck, Crown, UserX, ListX, Music,
 } from "lucide-react";
 
 type Tile = {
@@ -256,6 +256,7 @@ function PremiumTile({
 
 const MORE_ITEMS: Tile[] = [
   { id: "settings", label: "Settings", icon: Settings2, from: "#7c5cff", to: "#3b1e8f", glow: "#7c5cffaa" },
+  { id: "music", label: "Music", icon: Music, from: "#e879f9", to: "#6b1a8a", glow: "#e879f9aa" },
   { id: "minimize", label: "Minimize", icon: Minimize2, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa" },
   { id: "info", label: "Room Info", icon: Info, from: "#f472b6", to: "#7a1745", glow: "#f472b6aa" },
   { id: "report", label: "Report", icon: Flag, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },

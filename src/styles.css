@@ -172,3 +172,8 @@
 
 }
 
+
+@keyframes eq-bounce {
+  from { height: 6px; }
+  to { height: 100%; }
+}
