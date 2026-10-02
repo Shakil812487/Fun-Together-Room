@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Sheet } from "@/components/room-dock";
 import { ROOM_THEMES, useRoomConfig, type RoomTheme } from "@/lib/room-config";
 import { SEAT_MODES, SVIP_SEAT_MODE, useSeatGrants } from "@/lib/seat-access";
+import { DEFAULT_ROOM_ID } from "@/lib/seat-skins";
 
 const TITLES: Record<string, string> = {
   profile: "Room Profile",
@@ -98,7 +99,7 @@ export function RoomSettingDetailSheet({
   id, onBack, onClose,
 }: { id: string; onBack: () => void; onClose: () => void }) {
   const { config, update } = useRoomConfig();
-  const { unlocked: unlocked23 } = useSeatGrants();
+  const { unlocked: unlocked23 } = useSeatGrants(DEFAULT_ROOM_ID);
   const [name, setName] = useState(config.name);
   const [announcement, setAnnouncement] = useState(config.announcement);
   const [pin, setPin] = useState(config.pin ?? "");
