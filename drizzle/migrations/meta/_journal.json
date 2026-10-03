@@ -8,6 +8,13 @@
       "when": 1790950112858,
       "tag": "0000_seat_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791017584734,
+      "tag": "0001_seat_grants_senior_officials",
+      "breakpoints": true
     }
   ]
 }

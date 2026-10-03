@@ -709,6 +709,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_manage_seat_grants: { Args: { _uid: string }; Returns: boolean }
       create_family: {
         Args: {
           _avatar_url: string
