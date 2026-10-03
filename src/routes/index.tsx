@@ -180,6 +180,7 @@ function VoiceRoom() {
   const [rankingOpen, setRankingOpen] = useState(false);
   const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
+  const [musicMinimized, setMusicMinimized] = useState(false);
   const [settingDetail, setSettingDetail] = useState<string | null>(null);
   const { config: roomConfig } = useRoomConfig();
   const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
@@ -462,13 +463,19 @@ function VoiceRoom() {
           onSend={() => setSheet(null)}
         />
       )}
-      <RoomMusicPlayer open={musicOpen} onClose={() => setMusicOpen(false)} />
+      <RoomMusicPlayer
+        open={musicOpen}
+        minimized={musicMinimized}
+        onMinimize={() => { setMusicOpen(false); setMusicMinimized(true); }}
+        onRestore={() => { setMusicMinimized(false); setMusicOpen(true); }}
+        onClose={() => { setMusicOpen(false); setMusicMinimized(false); }}
+      />
       {sheet === "more" && (
         <MoreSheet
           onClose={() => setSheet(null)}
           onAction={(id) => {
             if (id === "settings") setSheet("settings");
-            if (id === "music") setMusicOpen(true);
+            if (id === "music") { setMusicMinimized(false); setMusicOpen(true); }
           }}
         />
       )}

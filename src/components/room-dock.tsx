@@ -204,7 +204,7 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 
 /* ---------- More sheet ---------- */
 import {
-  Settings2, Flag, Minimize2, Info,
+  Settings2, Flag, Info,
   Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
   ShieldCheck, Crown, UserX, ListX, Music,
 } from "lucide-react";
@@ -225,8 +225,8 @@ function PremiumTile({
   return (
     <button
       onClick={onClick}
-      className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-left backdrop-blur-sm transition-all duration-200 hover:border-white/25 hover:bg-white/[0.09] active:scale-[0.96] ${
-        layout === "grid" ? "flex flex-col items-center gap-2 py-4" : "flex items-center gap-3"
+      className={`group relative min-w-0 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:from-white/[0.14] active:translate-y-0 active:scale-[0.97] ${
+        layout === "grid" ? "flex min-h-28 flex-col items-center justify-center gap-2.5 py-4" : "grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-3"
       }`}
     >
       <span
@@ -234,18 +234,18 @@ function PremiumTile({
         style={{ background: `radial-gradient(60% 100% at 50% 100%, ${item.glow}, transparent 70%)` }}
       />
       <span
-        className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full ring-1 ring-inset ring-white/25 transition-transform duration-200 group-hover:scale-110"
+        className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1 ring-inset ring-white/30 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
         style={{
           backgroundImage: `linear-gradient(140deg, ${item.from}, ${item.to})`,
           boxShadow: `0 6px 18px -6px ${item.glow}`,
         }}
       >
-        <span className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/35 to-transparent opacity-70" />
+        <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-b from-white/35 to-transparent opacity-70" />
         <item.icon className="relative h-5 w-5 text-white drop-shadow" />
       </span>
       <span
-        className={`relative text-[11.5px] font-semibold leading-tight text-white/85 ${
-          layout === "grid" ? "text-center" : ""
+        className={`relative min-w-0 text-xs font-semibold leading-tight text-white/90 ${
+          layout === "grid" ? "text-center" : "truncate"
         }`}
       >
         {item.label}
@@ -257,7 +257,6 @@ function PremiumTile({
 const MORE_ITEMS: Tile[] = [
   { id: "settings", label: "Settings", icon: Settings2, from: "#7c5cff", to: "#3b1e8f", glow: "#7c5cffaa" },
   { id: "music", label: "Music", icon: Music, from: "#e879f9", to: "#6b1a8a", glow: "#e879f9aa" },
-  { id: "minimize", label: "Minimize", icon: Minimize2, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa" },
   { id: "info", label: "Room Info", icon: Info, from: "#f472b6", to: "#7a1745", glow: "#f472b6aa" },
   { id: "report", label: "Report", icon: Flag, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },
 ];
@@ -265,7 +264,7 @@ const MORE_ITEMS: Tile[] = [
 export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction?: (id: string) => void }) {
   return (
     <Sheet title="More" onClose={onClose}>
-      <div className="grid grid-cols-3 gap-3 pb-2">
+      <div className="grid grid-cols-2 gap-3 pb-2">
         {MORE_ITEMS.map((it) => (
           <PremiumTile
             key={it.id}
