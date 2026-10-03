@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  Music4, Play, Pause, SkipBack, SkipForward, Upload, Volume2, VolumeX, Repeat, Shuffle, Trash2, X,
+  ChevronDown, Disc3, Minimize2, Music4, Play, Pause, SkipBack, SkipForward, Upload, Volume2, VolumeX, Repeat, Shuffle, Trash2, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
 
 type Track = { id: string; name: string; url: string; duration?: number };
 
@@ -31,7 +32,19 @@ function Visualizer({ playing }: { playing: boolean }) {
 }
 
 /** Room music player. Stays mounted so songs keep playing when the sheet is closed. */
-export function RoomMusicPlayer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function RoomMusicPlayer({
+  open,
+  minimized,
+  onMinimize,
+  onRestore,
+  onClose,
+}: {
+  open: boolean;
+  minimized: boolean;
+  onMinimize: () => void;
+  onRestore: () => void;
+  onClose: () => void;
+}) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -43,6 +56,7 @@ export function RoomMusicPlayer({ open, onClose }: { open: boolean; onClose: () 
   const [muted, setMuted] = useState(false);
   const [loop, setLoop] = useState(false);
   const [shuffle, setShuffle] = useState(false);
+  const [exitMenuOpen, setExitMenuOpen] = useState(false);
   const current = tracks[index];
 
   useEffect(() => {
@@ -74,6 +88,21 @@ export function RoomMusicPlayer({ open, onClose }: { open: boolean; onClose: () 
     if (!tracks.length) return;
     playAt(shuffle ? Math.floor(Math.random() * tracks.length) : (index + dir + tracks.length) % tracks.length);
   };
+  const minimize = () => {
+    setExitMenuOpen(false);
+    onMinimize();
+  };
+  const closePlayer = () => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+    setPlaying(false);
+    setTime(0);
+    setExitMenuOpen(false);
+    onClose();
+  };
   const btn = (on = false) =>
     `grid h-9 w-9 place-items-center rounded-full transition active:scale-90 ${on ? "bg-fuchsia-500/40 text-white" : "text-white/70 hover:bg-white/10"}`;
 
@@ -91,8 +120,23 @@ export function RoomMusicPlayer({ open, onClose }: { open: boolean; onClose: () 
       />
       <input ref={fileRef} type="file" accept="audio/*" multiple className="hidden"
         onChange={(e) => { load(e.target.files); e.target.value = ""; }} />
+      {minimized && current && (
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={onRestore}
+          aria-label="Open music player"
+          className="group fixed bottom-24 right-4 z-40 h-14 w-14 rounded-full border border-primary/50 bg-background/85 p-0 shadow-lg backdrop-blur-xl hover:bg-background"
+        >
+          <span className={`absolute inset-1 grid place-items-center rounded-full bg-gradient-to-br from-primary via-accent to-primary text-primary-foreground shadow-inner motion-reduce:animate-none ${playing ? "animate-spin [animation-duration:5s]" : ""}`}>
+            <Disc3 className="h-7 w-7" />
+          </span>
+          <span className="absolute inset-[21px] rounded-full bg-background ring-1 ring-primary/50" />
+          {playing && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-background bg-emerald-400 shadow" />}
+        </Button>
+      )}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50" onClick={onClose}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50" onClick={minimize}>
           <div
             className="w-full max-w-md rounded-t-3xl border-t border-white/10 bg-[#140b26]/95 p-4 pb-6 text-white backdrop-blur-xl"
             onClick={(e) => e.stopPropagation()}
@@ -100,11 +144,33 @@ export function RoomMusicPlayer({ open, onClose }: { open: boolean; onClose: () 
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-base font-semibold">Music</h3>
               <div className="flex items-center gap-2">
-                <button onClick={() => fileRef.current?.click()}
-                  className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-600 px-3 py-1.5 text-xs font-semibold">
+                <Button onClick={() => fileRef.current?.click()}
+                  className="h-8 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-600 px-3 text-xs font-semibold">
                   <Upload className="h-3.5 w-3.5" /> Add songs
-                </button>
-                <button onClick={onClose} aria-label="Close" className={btn()}><X className="h-4 w-4" /></button>
+                </Button>
+                <div className="relative">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => setExitMenuOpen((value) => !value)}
+                    aria-label="Music player options"
+                    aria-expanded={exitMenuOpen}
+                    className="h-9 w-9 rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                  {exitMenuOpen && (
+                    <div className="absolute right-0 top-11 z-20 w-36 overflow-hidden rounded-xl border border-white/15 bg-background/95 p-1.5 text-foreground shadow-xl backdrop-blur-xl animate-scale-in">
+                      <Button variant="ghost" className="h-9 w-full justify-start gap-2 px-2.5 text-xs" onClick={minimize}>
+                        <Minimize2 className="h-4 w-4 text-cyan-400" /> Minimize
+                      </Button>
+                      <Button variant="ghost" className="h-9 w-full justify-start gap-2 px-2.5 text-xs text-destructive hover:text-destructive" onClick={closePlayer}>
+                        <X className="h-4 w-4" /> Close
+                      </Button>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
