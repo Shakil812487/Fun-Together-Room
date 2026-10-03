@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ChevronDown, Disc3, Minimize2, Music4, Play, Pause, SkipBack, SkipForward, Upload, Volume2, VolumeX, Repeat, Shuffle, Trash2, X,
+  Disc3, Minimize2, Music4, Play, Pause, SkipBack, SkipForward, Upload, Volume2, VolumeX, Repeat, Shuffle, Trash2, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Slider } from "@/components/ui/slider";
