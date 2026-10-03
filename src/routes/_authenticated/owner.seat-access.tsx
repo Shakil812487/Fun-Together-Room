@@ -29,7 +29,7 @@ const TIERS: SeatGrant["tier"][] = ["SVIP", "Prime", "Official"];
 function SeatAccessPage() {
   const { grants } = useSeatGrants();
   const unlocked = grants.some((g) => g.active);
-  const fail = (e: any) => toast.error(e?.message?.includes("row-level") ? "Only owner accounts can change 23 seat access" : (e?.message ?? "Failed"));
+  const fail = (e: any) => toast.error(e?.message?.includes("row-level") ? "Only the Owner and verified senior officials can change 23 seat access" : (e?.message ?? "Failed"));
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<SeatGrant["kind"]>("room");
   const [tier, setTier] = useState<SeatGrant["tier"]>("SVIP");
