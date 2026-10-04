@@ -480,6 +480,27 @@ export type Database = {
         }
         Relationships: []
       }
+      name_styles: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          style: string
+          target_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          style: string
+          target_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          style?: string
+          target_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
