@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard, Users, Crown, Building2, Coins, ShieldCheck, Home,
   Mic2, Gift, Receipt, Megaphone, Ban, ScrollText, LifeBuoy, BarChart3, Settings,
-  Globe2, UserCog, Wallet, EyeOff, Smartphone, Ghost, ToggleLeft, Armchair,
+  Globe2, UserCog, Wallet, EyeOff, Smartphone, Ghost, ToggleLeft, Armchair, Sparkles,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -25,6 +25,7 @@ const groups: { label: string; items: Item[] }[] = [
       { title: "Users", url: "/owner/users", icon: Users },
       { title: "Roles & Staff", url: "/owner/staff", icon: UserCog },
       { title: "Hosts", url: "/owner/hosts", icon: Mic2 },
+      { title: "Stylish User Name Text", url: "/owner/stylish-names", icon: Sparkles },
       { title: "Country Managers", url: "/owner/countries", icon: Globe2 },
     ],
   },

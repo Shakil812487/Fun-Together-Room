@@ -18,6 +18,7 @@ import { Route as AuthenticatedOwnerIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedOwnerUsersRouteImport } from './routes/_authenticated/owner.users'
 import { Route as AuthenticatedOwnerTransactionsRouteImport } from './routes/_authenticated/owner.transactions'
 import { Route as AuthenticatedOwnerSupportRouteImport } from './routes/_authenticated/owner.support'
+import { Route as AuthenticatedOwnerStylishNamesRouteImport } from './routes/_authenticated/owner.stylish-names'
 import { Route as AuthenticatedOwnerStaffRouteImport } from './routes/_authenticated/owner.staff'
 import { Route as AuthenticatedOwnerSettingsRouteImport } from './routes/_authenticated/owner.settings'
 import { Route as AuthenticatedOwnerSecurityRouteImport } from './routes/_authenticated/owner.security'
@@ -83,6 +84,12 @@ const AuthenticatedOwnerSupportRoute =
   AuthenticatedOwnerSupportRouteImport.update({
     id: '/support',
     path: '/support',
+    getParentRoute: () => AuthenticatedOwnerRoute,
+  } as any)
+const AuthenticatedOwnerStylishNamesRoute =
+  AuthenticatedOwnerStylishNamesRouteImport.update({
+    id: '/stylish-names',
+    path: '/stylish-names',
     getParentRoute: () => AuthenticatedOwnerRoute,
   } as any)
 const AuthenticatedOwnerStaffRoute = AuthenticatedOwnerStaffRouteImport.update({
@@ -223,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
   '/owner/staff': typeof AuthenticatedOwnerStaffRoute
+  '/owner/stylish-names': typeof AuthenticatedOwnerStylishNamesRoute
   '/owner/support': typeof AuthenticatedOwnerSupportRoute
   '/owner/transactions': typeof AuthenticatedOwnerTransactionsRoute
   '/owner/users': typeof AuthenticatedOwnerUsersRoute
@@ -252,6 +260,7 @@ export interface FileRoutesByTo {
   '/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/owner/settings': typeof AuthenticatedOwnerSettingsRoute
   '/owner/staff': typeof AuthenticatedOwnerStaffRoute
+  '/owner/stylish-names': typeof AuthenticatedOwnerStylishNamesRoute
   '/owner/support': typeof AuthenticatedOwnerSupportRoute
   '/owner/transactions': typeof AuthenticatedOwnerTransactionsRoute
   '/owner/users': typeof AuthenticatedOwnerUsersRoute
@@ -284,6 +293,7 @@ export interface FileRoutesById {
   '/_authenticated/owner/security': typeof AuthenticatedOwnerSecurityRoute
   '/_authenticated/owner/settings': typeof AuthenticatedOwnerSettingsRoute
   '/_authenticated/owner/staff': typeof AuthenticatedOwnerStaffRoute
+  '/_authenticated/owner/stylish-names': typeof AuthenticatedOwnerStylishNamesRoute
   '/_authenticated/owner/support': typeof AuthenticatedOwnerSupportRoute
   '/_authenticated/owner/transactions': typeof AuthenticatedOwnerTransactionsRoute
   '/_authenticated/owner/users': typeof AuthenticatedOwnerUsersRoute
@@ -316,6 +326,7 @@ export interface FileRouteTypes {
     | '/owner/security'
     | '/owner/settings'
     | '/owner/staff'
+    | '/owner/stylish-names'
     | '/owner/support'
     | '/owner/transactions'
     | '/owner/users'
@@ -345,6 +356,7 @@ export interface FileRouteTypes {
     | '/owner/security'
     | '/owner/settings'
     | '/owner/staff'
+    | '/owner/stylish-names'
     | '/owner/support'
     | '/owner/transactions'
     | '/owner/users'
@@ -376,6 +388,7 @@ export interface FileRouteTypes {
     | '/_authenticated/owner/security'
     | '/_authenticated/owner/settings'
     | '/_authenticated/owner/staff'
+    | '/_authenticated/owner/stylish-names'
     | '/_authenticated/owner/support'
     | '/_authenticated/owner/transactions'
     | '/_authenticated/owner/users'
@@ -452,6 +465,13 @@ declare module '@tanstack/react-router' {
       path: '/support'
       fullPath: '/owner/support'
       preLoaderRoute: typeof AuthenticatedOwnerSupportRouteImport
+      parentRoute: typeof AuthenticatedOwnerRoute
+    }
+    '/_authenticated/owner/stylish-names': {
+      id: '/_authenticated/owner/stylish-names'
+      path: '/stylish-names'
+      fullPath: '/owner/stylish-names'
+      preLoaderRoute: typeof AuthenticatedOwnerStylishNamesRouteImport
       parentRoute: typeof AuthenticatedOwnerRoute
     }
     '/_authenticated/owner/staff': {
@@ -618,6 +638,7 @@ interface AuthenticatedOwnerRouteChildren {
   AuthenticatedOwnerSecurityRoute: typeof AuthenticatedOwnerSecurityRoute
   AuthenticatedOwnerSettingsRoute: typeof AuthenticatedOwnerSettingsRoute
   AuthenticatedOwnerStaffRoute: typeof AuthenticatedOwnerStaffRoute
+  AuthenticatedOwnerStylishNamesRoute: typeof AuthenticatedOwnerStylishNamesRoute
   AuthenticatedOwnerSupportRoute: typeof AuthenticatedOwnerSupportRoute
   AuthenticatedOwnerTransactionsRoute: typeof AuthenticatedOwnerTransactionsRoute
   AuthenticatedOwnerUsersRoute: typeof AuthenticatedOwnerUsersRoute
@@ -645,6 +666,7 @@ const AuthenticatedOwnerRouteChildren: AuthenticatedOwnerRouteChildren = {
   AuthenticatedOwnerSecurityRoute: AuthenticatedOwnerSecurityRoute,
   AuthenticatedOwnerSettingsRoute: AuthenticatedOwnerSettingsRoute,
   AuthenticatedOwnerStaffRoute: AuthenticatedOwnerStaffRoute,
+  AuthenticatedOwnerStylishNamesRoute: AuthenticatedOwnerStylishNamesRoute,
   AuthenticatedOwnerSupportRoute: AuthenticatedOwnerSupportRoute,
   AuthenticatedOwnerTransactionsRoute: AuthenticatedOwnerTransactionsRoute,
   AuthenticatedOwnerUsersRoute: AuthenticatedOwnerUsersRoute,
