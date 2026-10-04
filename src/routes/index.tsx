@@ -18,6 +18,8 @@ import {
   type FloatEmoji,
 } from "@/components/room-dock";
 import { RoomMusicPlayer } from "@/components/room-music";
+import { StylishName } from "@/components/stylish-name";
+import { useNameStyles } from "@/lib/name-styles";
 
 
 
@@ -540,6 +542,7 @@ function SeatSlot({
                     "h-[72px] w-[72px]";
   const speaking = seat.user?.speaking;
   const { enabled: skinOn, skin } = useSeatSkin(DEFAULT_ROOM_ID);
+  const { styleFor } = useNameStyles();
   const isTop = variant === "purple";
   const throneSrc = skinOn ? (isTop ? skin.top : skin.normal) : undefined;
   const throneCss = skinOn ? (isTop ? skin.topCss : skin.normalCss) : undefined;
@@ -592,7 +595,7 @@ function SeatSlot({
 
       {seat.user ? (
         <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
-          <span className={`truncate ${size === "sm" ? "max-w-[44px]" : "max-w-[60px]"}`}>{seat.user.name}</span>
+          <span className={`truncate ${size === "sm" ? "max-w-[44px]" : "max-w-[60px]"}`}><StylishName name={seat.user.name} styleId={styleFor(seat.user.name)} /></span>
         </div>
       ) : mine ? (
         <div className={`${size === "sm" ? "text-[9px]" : "text-[11px]"} font-semibold text-emerald-200 drop-shadow leading-tight`}>You</div>
