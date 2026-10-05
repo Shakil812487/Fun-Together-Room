@@ -211,9 +211,9 @@
   animation: ns-flow 4.2s linear infinite;
 }
 .stylish-name--rainbow {
-  background-size: 100% 100%, 125% 100%;
-  animation-name: ns-rainbow-flow;
-  animation-duration: 5.2s;
+  background-size: 100% 100%, 100% 100%;
+  background-position: 0 0, 0 50%;
+  animation: none;
 }
 .stylish-name::before {
   content: attr(data-text);
@@ -257,10 +257,6 @@
 @keyframes ns-flow {
   from { background-position: 0 0, 0% 50%; }
   to { background-position: 0 0, 165% 50%; }
-}
-@keyframes ns-rainbow-flow {
-  from { background-position: 0 0, 0% 50%; }
-  to { background-position: 0 0, 125% 50%; }
 }
 @keyframes ns-sweep { from { background-position: 175% 0; } to { background-position: -75% 0; } }
 @keyframes ns-fire-sweep { from { background-position: 190% 0; } to { background-position: -90% 0; } }
