@@ -182,37 +182,84 @@
 .stylish-name {
   position: relative;
   display: inline-block;
+  isolation: isolate;
   font-weight: 900;
-  letter-spacing: 0.02em;
-  background-image: var(--ns-grad);
-  background-size: 300% 100%;
+  letter-spacing: 0.025em;
+  background-image:
+    linear-gradient(180deg,
+      transparent 0 8%,
+      rgb(255 255 255 / 0.42) 10%,
+      transparent 19% 43%,
+      rgb(0 0 0 / 0.5) 46%,
+      rgb(255 255 255 / 0.92) 49%,
+      rgb(255 255 255 / 0.25) 53%,
+      transparent 57% 78%,
+      rgb(0 0 0 / 0.46) 86%,
+      rgb(255 255 255 / 0.28) 94%,
+      transparent 100%),
+    var(--ns-grad);
+  background-size: 100% 100%, 165% 100%;
+  background-blend-mode: hard-light, normal;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: ns-flow 3s linear infinite;
-  filter: drop-shadow(0 0 4px color-mix(in oklab, var(--ns-glow) 70%, transparent));
+  -webkit-text-stroke: 0.35px var(--ns-edge);
+  text-shadow:
+    0 1px 0 var(--ns-edge),
+    1px 0 0 var(--ns-edge),
+    0 -1px 0 color-mix(in oklab, var(--ns-highlight) 48%, transparent);
+  animation: ns-flow 4.2s linear infinite;
 }
-.stylish-name--fire {
-  animation: ns-flow 2.2s linear infinite, ns-flicker 1.4s ease-in-out infinite;
+.stylish-name--rainbow {
+  background-size: 100% 100%, 100% 100%;
+  background-position: 0 0, 0 50%;
+  animation: none;
 }
-.stylish-name--fire::after {
+.stylish-name::before {
   content: attr(data-text);
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, transparent 35%, rgba(255, 240, 180, 0.95) 50%, transparent 65%);
-  background-size: 250% 100%;
+  z-index: -1;
+  color: var(--ns-edge);
+  -webkit-text-stroke: 1.2px var(--ns-edge);
+  pointer-events: none;
+}
+.stylish-name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(105deg,
+    transparent 0 42%,
+    color-mix(in oklab, var(--ns-highlight) 25%, transparent) 45%,
+    var(--ns-highlight) 49%,
+    color-mix(in oklab, var(--ns-highlight) 35%, transparent) 52%,
+    transparent 56% 100%);
+  background-size: 260% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: ns-sweep 1.8s linear infinite;
+  -webkit-text-stroke: 0;
+  animation: ns-sweep 2.8s ease-in-out infinite;
   pointer-events: none;
 }
-@keyframes ns-flow { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
-@keyframes ns-sweep { from { background-position: 150% 0; } to { background-position: -100% 0; } }
-@keyframes ns-flicker {
-  0%, 100% { filter: drop-shadow(0 0 3px var(--ns-glow)) drop-shadow(0 -1px 6px color-mix(in oklab, var(--ns-glow) 60%, transparent)); }
-  50% { filter: drop-shadow(0 0 7px var(--ns-glow)) drop-shadow(0 -3px 10px color-mix(in oklab, var(--ns-glow) 80%, transparent)); }
+.stylish-name--fire::after {
+  background-image: linear-gradient(100deg,
+    transparent 0 34%,
+    color-mix(in oklab, var(--ns-highlight) 18%, transparent) 39%,
+    var(--ns-highlight) 45%,
+    #ffb21c 48%,
+    var(--ns-highlight) 51%,
+    color-mix(in oklab, var(--ns-highlight) 22%, transparent) 56%,
+    transparent 62% 100%);
+  background-size: 300% 100%;
+  animation: ns-fire-sweep 2.1s linear infinite;
 }
+@keyframes ns-flow {
+  from { background-position: 0 0, 0% 50%; }
+  to { background-position: 0 0, 165% 50%; }
+}
+@keyframes ns-sweep { from { background-position: 175% 0; } to { background-position: -75% 0; } }
+@keyframes ns-fire-sweep { from { background-position: 190% 0; } to { background-position: -90% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .stylish-name, .stylish-name--fire, .stylish-name--fire::after { animation: none; }
+  .stylish-name, .stylish-name::after, .stylish-name--fire::after { animation: none; }
 }

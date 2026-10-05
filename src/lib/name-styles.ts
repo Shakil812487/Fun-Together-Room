@@ -1,22 +1,29 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
-export type NameStyle = { id: string; label: string; colors: string[]; fire?: boolean };
+export type NameStyle = {
+  id: string;
+  label: string;
+  colors: string[];
+  edge: string;
+  highlight: string;
+  fire?: boolean;
+};
 
 /** 12 animated nickname styles */
 export const NAME_STYLES: NameStyle[] = [
-  { id: "lava", label: "Blazing Lava", colors: ["#5a0000", "#c1121f", "#ff4d00", "#ffd166", "#c1121f", "#5a0000"], fire: true },
-  { id: "rainbow", label: "Rainbow", colors: ["#ff3b3b", "#ff9f1c", "#ffe600", "#2ee86b", "#1ec8ff", "#8b5cff", "#ff4fd8", "#ff3b3b"] },
-  { id: "blue", label: "Electric Blue", colors: ["#03256c", "#1768ff", "#5ee7ff", "#ffffff", "#1768ff", "#03256c"], fire: true },
-  { id: "purple", label: "Royal Purple", colors: ["#2d0057", "#8a2be2", "#e07bff", "#ffffff", "#8a2be2", "#2d0057"] },
-  { id: "bronze", label: "Bronze Fire", colors: ["#4a2511", "#a0522d", "#e3a869", "#fff1c9", "#a0522d", "#4a2511"], fire: true },
-  { id: "gold", label: "Imperial Gold", colors: ["#7a5200", "#d4a017", "#fff3b0", "#ffd700", "#7a5200"] },
-  { id: "emerald", label: "Emerald", colors: ["#00391f", "#00b36b", "#7dffb2", "#ffffff", "#00b36b", "#00391f"] },
-  { id: "pink", label: "Rose Neon", colors: ["#7a0040", "#ff2d95", "#ffb3d9", "#ffffff", "#ff2d95", "#7a0040"] },
-  { id: "sunset", label: "Sunset", colors: ["#ff0054", "#ff5400", "#ffbd00", "#ff5400", "#ff0054"] },
-  { id: "galaxy", label: "Galaxy", colors: ["#1a0b5e", "#5b2bff", "#ff4fd8", "#2ec5ff", "#5b2bff", "#1a0b5e"] },
-  { id: "ice", label: "Arctic Ice", colors: ["#0b4f6c", "#7fdbff", "#ffffff", "#b8f2ff", "#0b4f6c"] },
-  { id: "chrome", label: "Platinum", colors: ["#3a3a3a", "#bfbfbf", "#ffffff", "#8c8c8c", "#3a3a3a"] },
+  { id: "lava", label: "Blazing Lava", colors: ["#260000", "#720006", "#d0180b", "#ff6a16", "#fff2a6", "#ff3b0a", "#7d0005", "#260000"], edge: "#2a0000", highlight: "#fff4b0", fire: true },
+  { id: "rainbow", label: "Rainbow", colors: ["#ff1f2d", "#ff6b00", "#ffd600", "#a8f000", "#00c853", "#00d9d9", "#1685ff", "#3247d5", "#7b32d9", "#e02cda", "#ff3d87", "#ff1f2d"], edge: "#28134f", highlight: "#ffffff" },
+  { id: "blue", label: "Electric Blue", colors: ["#011842", "#0646a5", "#148cff", "#d9fbff", "#39d8ff", "#0a63dc", "#011842"], edge: "#001335", highlight: "#e9fdff", fire: true },
+  { id: "purple", label: "Royal Purple", colors: ["#210034", "#521082", "#9a37db", "#f5d7ff", "#c764f2", "#6f1aac", "#210034"], edge: "#1c002d", highlight: "#f9e7ff" },
+  { id: "bronze", label: "Bronze Fire", colors: ["#2b1208", "#6e3215", "#b5662e", "#ffe0a3", "#d58a49", "#7b3d1b", "#2b1208"], edge: "#251006", highlight: "#fff0c2", fire: true },
+  { id: "gold", label: "Imperial Gold", colors: ["#463000", "#9b6800", "#e5af19", "#fff8ba", "#f4c735", "#a66d00", "#463000"], edge: "#3a2700", highlight: "#fffbd7" },
+  { id: "emerald", label: "Emerald", colors: ["#00291b", "#006b48", "#00b977", "#d9ffe9", "#38df96", "#08734f", "#00291b"], edge: "#00241a", highlight: "#e8fff1" },
+  { id: "pink", label: "Rose Neon", colors: ["#4d0828", "#9d2753", "#e85f8f", "#ffe1ea", "#f596b6", "#ae365f", "#4d0828"], edge: "#3d061f", highlight: "#fff0f5" },
+  { id: "sunset", label: "Sunset", colors: ["#5a0828", "#c21f3f", "#ff5935", "#ffe28a", "#ff9b21", "#dd3150", "#5a0828"], edge: "#48051e", highlight: "#fff2be" },
+  { id: "galaxy", label: "Galaxy", colors: ["#12073e", "#39208f", "#8153e9", "#f4dcff", "#db4fc4", "#299dd7", "#39208f", "#12073e"], edge: "#10052f", highlight: "#f5eaff" },
+  { id: "ice", label: "Arctic Ice", colors: ["#063149", "#167ca1", "#69d4e8", "#ffffff", "#c9f8ff", "#4baec7", "#063149"], edge: "#052b3e", highlight: "#ffffff" },
+  { id: "chrome", label: "Platinum", colors: ["#20242a", "#656d76", "#c5cbd1", "#ffffff", "#8c949d", "#e9edf0", "#4a5058", "#20242a"], edge: "#16191d", highlight: "#ffffff" },
 ];
 
 export const NAME_STYLE_EVENT = "ft-name-style-change";
