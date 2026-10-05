@@ -11,7 +11,7 @@ export function StylishName({ name, styleId, className = "" }: { name: string; s
     "--ns-highlight": s.highlight,
   } as CSSProperties;
   return (
-    <span className={`stylish-name ${s.fire ? "stylish-name--fire" : ""} ${className}`} style={style} data-text={name}>
+    <span className={`stylish-name stylish-name--${s.id} ${s.fire ? "stylish-name--fire" : ""} ${className}`} style={style} data-text={name}>
       {name}
     </span>
   );

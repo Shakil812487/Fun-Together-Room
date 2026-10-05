@@ -198,7 +198,7 @@
       rgb(255 255 255 / 0.28) 94%,
       transparent 100%),
     var(--ns-grad);
-  background-size: 100% 100%, 320% 100%;
+  background-size: 100% 100%, 165% 100%;
   background-blend-mode: hard-light, normal;
   -webkit-background-clip: text;
   background-clip: text;
@@ -209,6 +209,11 @@
     1px 0 0 var(--ns-edge),
     0 -1px 0 color-mix(in oklab, var(--ns-highlight) 48%, transparent);
   animation: ns-flow 4.2s linear infinite;
+}
+.stylish-name--rainbow {
+  background-size: 100% 100%, 125% 100%;
+  animation-name: ns-rainbow-flow;
+  animation-duration: 5.2s;
 }
 .stylish-name::before {
   content: attr(data-text);
@@ -251,7 +256,11 @@
 }
 @keyframes ns-flow {
   from { background-position: 0 0, 0% 50%; }
-  to { background-position: 0 0, 320% 50%; }
+  to { background-position: 0 0, 165% 50%; }
+}
+@keyframes ns-rainbow-flow {
+  from { background-position: 0 0, 0% 50%; }
+  to { background-position: 0 0, 125% 50%; }
 }
 @keyframes ns-sweep { from { background-position: 175% 0; } to { background-position: -75% 0; } }
 @keyframes ns-fire-sweep { from { background-position: 190% 0; } to { background-position: -90% 0; } }
