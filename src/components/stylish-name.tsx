@@ -7,7 +7,7 @@ export function StylishName({ name, styleId, className = "" }: { name: string; s
   if (!s) return <span className={className}>{name}</span>;
   const style = {
     "--ns-grad": `linear-gradient(90deg, ${s.colors.join(", ")})`,
-    "--ns-edge": s.edge,
+    "--ns-glow": s.glow,
     "--ns-highlight": s.highlight,
   } as CSSProperties;
   return (
