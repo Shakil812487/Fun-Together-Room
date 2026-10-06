@@ -5,25 +5,25 @@ export type NameStyle = {
   id: string;
   label: string;
   colors: string[];
-  edge: string;
+  glow: string;
   highlight: string;
   fire?: boolean;
 };
 
-/** 12 animated nickname styles */
+/** 12 vibrant animated nickname styles (first color = last color for a seamless loop) */
 export const NAME_STYLES: NameStyle[] = [
-  { id: "lava", label: "Blazing Lava", colors: ["#260000", "#720006", "#d0180b", "#ff6a16", "#fff2a6", "#ff3b0a", "#7d0005", "#260000"], edge: "#2a0000", highlight: "#fff4b0", fire: true },
-  { id: "rainbow", label: "Rainbow", colors: ["#ff1f2d", "#ff6b00", "#ffd600", "#a8f000", "#00c853", "#00d9d9", "#1685ff", "#3247d5", "#7b32d9", "#e02cda", "#ff3d87", "#ff1f2d"], edge: "#28134f", highlight: "#ffffff" },
-  { id: "blue", label: "Electric Blue", colors: ["#011842", "#0646a5", "#148cff", "#d9fbff", "#39d8ff", "#0a63dc", "#011842"], edge: "#001335", highlight: "#e9fdff", fire: true },
-  { id: "purple", label: "Royal Purple", colors: ["#210034", "#521082", "#9a37db", "#f5d7ff", "#c764f2", "#6f1aac", "#210034"], edge: "#1c002d", highlight: "#f9e7ff" },
-  { id: "bronze", label: "Bronze Fire", colors: ["#2b1208", "#6e3215", "#b5662e", "#ffe0a3", "#d58a49", "#7b3d1b", "#2b1208"], edge: "#251006", highlight: "#fff0c2", fire: true },
-  { id: "gold", label: "Imperial Gold", colors: ["#463000", "#9b6800", "#e5af19", "#fff8ba", "#f4c735", "#a66d00", "#463000"], edge: "#3a2700", highlight: "#fffbd7" },
-  { id: "emerald", label: "Emerald", colors: ["#00291b", "#006b48", "#00b977", "#d9ffe9", "#38df96", "#08734f", "#00291b"], edge: "#00241a", highlight: "#e8fff1" },
-  { id: "pink", label: "Rose Neon", colors: ["#4d0828", "#9d2753", "#e85f8f", "#ffe1ea", "#f596b6", "#ae365f", "#4d0828"], edge: "#3d061f", highlight: "#fff0f5" },
-  { id: "sunset", label: "Sunset", colors: ["#5a0828", "#c21f3f", "#ff5935", "#ffe28a", "#ff9b21", "#dd3150", "#5a0828"], edge: "#48051e", highlight: "#fff2be" },
-  { id: "galaxy", label: "Galaxy", colors: ["#12073e", "#39208f", "#8153e9", "#f4dcff", "#db4fc4", "#299dd7", "#39208f", "#12073e"], edge: "#10052f", highlight: "#f5eaff" },
-  { id: "ice", label: "Arctic Ice", colors: ["#063149", "#167ca1", "#69d4e8", "#ffffff", "#c9f8ff", "#4baec7", "#063149"], edge: "#052b3e", highlight: "#ffffff" },
-  { id: "chrome", label: "Platinum", colors: ["#20242a", "#656d76", "#c5cbd1", "#ffffff", "#8c949d", "#e9edf0", "#4a5058", "#20242a"], edge: "#16191d", highlight: "#ffffff" },
+  { id: "lava", label: "Blazing Lava", colors: ["#FF0033", "#FF5E00", "#FFD700", "#FFF6B0", "#FF5E00", "#FF0033"], glow: "#FF3A1A", highlight: "#FFFBE0", fire: true },
+  { id: "rainbow", label: "Rainbow", colors: ["#FF0033", "#FF5E00", "#FFD700", "#A8FF00", "#00FF95", "#00E5FF", "#1E7BFF", "#7B2CFF", "#FF2BD6", "#FF3D87", "#FF0033"], glow: "#FF4FD8", highlight: "#FFFFFF" },
+  { id: "blue", label: "Electric Blue", colors: ["#00C6FF", "#0072FF", "#7DF9FF", "#FFFFFF", "#00C6FF"], glow: "#1FA8FF", highlight: "#FFFFFF", fire: true },
+  { id: "purple", label: "Royal Purple", colors: ["#B026FF", "#FF2BD6", "#F0C8FF", "#7B2CFF", "#B026FF"], glow: "#C040FF", highlight: "#FFF0FF" },
+  { id: "bronze", label: "Bronze Fire", colors: ["#FF7A18", "#FFB347", "#FFE6B8", "#E08A3C", "#FF7A18"], glow: "#FF8A2A", highlight: "#FFF4D6", fire: true },
+  { id: "gold", label: "Imperial Gold", colors: ["#FFD700", "#FFF7B0", "#FFB300", "#FFE55C", "#FFD700"], glow: "#FFC400", highlight: "#FFFFF0" },
+  { id: "emerald", label: "Emerald", colors: ["#00FF95", "#00E0FF", "#C8FFE4", "#00D46F", "#00FF95"], glow: "#00FF9C", highlight: "#F0FFF8" },
+  { id: "pink", label: "Rose Neon", colors: ["#FF2E93", "#FF8AC4", "#FFE0F0", "#FF4FA8", "#FF2E93"], glow: "#FF3FA0", highlight: "#FFF5FA" },
+  { id: "sunset", label: "Sunset", colors: ["#FF0033", "#FF5E00", "#FFD700", "#FF2BD6", "#FF0033"], glow: "#FF3B6B", highlight: "#FFF6E0", fire: true },
+  { id: "galaxy", label: "Galaxy", colors: ["#7B2CFF", "#FF2BD6", "#00E5FF", "#B026FF", "#7B2CFF"], glow: "#A64DFF", highlight: "#F8F0FF" },
+  { id: "ice", label: "Arctic Ice", colors: ["#7DF9FF", "#FFFFFF", "#00C6FF", "#BFF6FF", "#7DF9FF"], glow: "#6AE8FF", highlight: "#FFFFFF" },
+  { id: "chrome", label: "Platinum", colors: ["#E6E9ED", "#FFFFFF", "#9AA3AD", "#FFFFFF", "#E6E9ED"], glow: "#CFE3FF", highlight: "#FFFFFF" },
 ];
 
 export const NAME_STYLE_EVENT = "ft-name-style-change";
