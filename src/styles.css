@@ -239,3 +239,68 @@
 @media (prefers-reduced-motion: reduce) {
   .stylish-name, .stylish-name::after { animation: none; }
 }
+
+/* ===== Blazing Lava — 1:1 match of the reference recording (no flames) =====
+   Heavy Roboto Black letters, deep maroon satin body, bright red-orange
+   reflections drifting right-to-left, tiny white glints and faint gold
+   glitter specks. Zero blur, zero glow — exactly like the reference. */
+.stylish-name.stylish-name--lava {
+  font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  filter: none;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  background-image:
+    radial-gradient(ellipse 3% 16% at 22% 34%, rgb(255 228 218 / 0.95), transparent 75%),
+    radial-gradient(ellipse 2.5% 14% at 71% 62%, rgb(255 236 226 / 0.9), transparent 75%),
+    radial-gradient(ellipse 7% 60% at 8% 62%, #ff6a34, transparent 72%),
+    radial-gradient(ellipse 5% 75% at 27% 45%, #ee2a1a, transparent 72%),
+    radial-gradient(ellipse 6% 65% at 45% 55%, #ff4e22, transparent 72%),
+    radial-gradient(ellipse 4% 80% at 63% 40%, #ff7a3c, transparent 70%),
+    radial-gradient(ellipse 7% 70% at 82% 58%, #e5231a, transparent 72%),
+    radial-gradient(ellipse 4% 70% at 95% 45%, #ff5a2a, transparent 72%),
+    linear-gradient(180deg, #7a0606 0%, #600000 40%, #6c0204 68%, #4a0000 100%);
+  background-size: 200% 100%, 200% 100%, 200% 100%, 200% 100%, 200% 100%, 200% 100%, 200% 100%, 200% 100%, 100% 100%;
+  background-repeat: repeat-x;
+  background-blend-mode: normal;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ns-lava-drift 2.84s linear infinite;
+}
+@keyframes ns-lava-drift {
+  from { background-position: 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0 0; }
+  to { background-position: 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 0 0; }
+}
+/* faint glitter specks floating around the letters */
+.stylish-name.stylish-name--lava::after {
+  content: "";
+  position: absolute;
+  inset: -0.45em -0.25em;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff4b8 0 1px, transparent 1.5px),
+    radial-gradient(circle at 34% 8%, #ffffff 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 58% 14%, #ffe58a 0 1px, transparent 1.5px),
+    radial-gradient(circle at 80% 6%, #ffffff 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 92% 30%, #fff4b8 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 6% 82%, #ffffff 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 46% 92%, #ffe58a 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 72% 88%, #ffffff 0 0.8px, transparent 1.3px);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: transparent;
+  pointer-events: none;
+  animation: ns-lava-glitter 2.84s ease-in-out infinite;
+}
+@keyframes ns-lava-glitter {
+  0%, 100% { opacity: 0.15; transform: translateY(1px); }
+  35% { opacity: 0.85; transform: translateY(0); }
+  60% { opacity: 0.5; transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stylish-name.stylish-name--lava,
+  .stylish-name.stylish-name--lava::after { animation: none; }
+}
