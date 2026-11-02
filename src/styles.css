@@ -273,34 +273,3 @@
   from { background-position: 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0 0; }
   to { background-position: 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 0 0; }
 }
-/* faint glitter specks floating around the letters */
-.stylish-name.stylish-name--lava::after {
-  content: "";
-  position: absolute;
-  inset: -0.45em -0.25em;
-  background-image:
-    radial-gradient(circle at 12% 18%, #fff4b8 0 1px, transparent 1.5px),
-    radial-gradient(circle at 34% 8%, #ffffff 0 0.8px, transparent 1.3px),
-    radial-gradient(circle at 58% 14%, #ffe58a 0 1px, transparent 1.5px),
-    radial-gradient(circle at 80% 6%, #ffffff 0 0.8px, transparent 1.3px),
-    radial-gradient(circle at 92% 30%, #fff4b8 0 0.9px, transparent 1.4px),
-    radial-gradient(circle at 6% 82%, #ffffff 0 0.8px, transparent 1.3px),
-    radial-gradient(circle at 46% 92%, #ffe58a 0 0.9px, transparent 1.4px),
-    radial-gradient(circle at 72% 88%, #ffffff 0 0.8px, transparent 1.3px);
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  color: transparent;
-  pointer-events: none;
-  animation: ns-lava-glitter 2.84s ease-in-out infinite;
-}
-@keyframes ns-lava-glitter {
-  0%, 100% { opacity: 0.15; transform: translateY(1px); }
-  35% { opacity: 0.85; transform: translateY(0); }
-  60% { opacity: 0.5; transform: translateY(-1px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stylish-name.stylish-name--lava,
-  .stylish-name.stylish-name--lava::after { animation: none; }
-}
