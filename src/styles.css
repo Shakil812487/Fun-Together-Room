@@ -196,9 +196,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter:
-    drop-shadow(0 0 0.5px var(--ns-glow))
-    drop-shadow(0 0 5px color-mix(in oklab, var(--ns-glow) 65%, transparent));
   animation: ns-wave 3s linear infinite;
 }
 .stylish-name::after {
@@ -206,11 +203,9 @@
   position: absolute;
   inset: 0;
   background-image: linear-gradient(105deg,
-    transparent 0 40%,
-    color-mix(in oklab, var(--ns-highlight) 35%, transparent) 46%,
-    var(--ns-highlight) 50%,
-    color-mix(in oklab, var(--ns-highlight) 35%, transparent) 54%,
-    transparent 60% 100%);
+    transparent 0 44%,
+    var(--ns-highlight) 46% 52%,
+    transparent 54% 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -221,12 +216,11 @@
 .stylish-name--fire { animation-duration: 2s; }
 .stylish-name--fire::after {
   background-image: linear-gradient(100deg,
-    transparent 0 36%,
-    color-mix(in oklab, #FFD700 45%, transparent) 42%,
-    var(--ns-highlight) 48%,
-    #FFD700 51%,
-    color-mix(in oklab, #FF5E00 40%, transparent) 56%,
-    transparent 62% 100%);
+    transparent 0 40%,
+    #FFD700 43% 47%,
+    var(--ns-highlight) 48% 50%,
+    #FF5E00 51% 55%,
+    transparent 58% 100%);
   background-size: 280% 100%;
   animation: ns-sweep 1.8s linear infinite;
 }
