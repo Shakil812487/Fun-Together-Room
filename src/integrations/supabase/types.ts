@@ -756,6 +756,7 @@ export type Database = {
         Returns: boolean
       }
       is_owner_like: { Args: { _uid: string }; Returns: boolean }
+      is_owner_or_admin: { Args: never; Returns: boolean }
       is_staff: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
