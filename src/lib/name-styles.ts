@@ -13,7 +13,7 @@ export type NameStyle = {
 /** 12 vibrant animated nickname styles (first color = last color for a seamless loop) */
 export const NAME_STYLES: NameStyle[] = [
   { id: "lava", label: "Blazing Lava", colors: ["#FF0033", "#FF5E00", "#FFD700", "#FFF6B0", "#FF5E00", "#FF0033"], glow: "#FF3A1A", highlight: "#FFFBE0", fire: true },
-  { id: "rainbow", label: "Rainbow", colors: ["#FF0033", "#FF5E00", "#FFD700", "#A8FF00", "#00FF95", "#00E5FF", "#1E7BFF", "#7B2CFF", "#FF2BD6", "#FF3D87", "#FF0033"], glow: "#FF4FD8", highlight: "#FFFFFF" },
+  { id: "rainbow", label: "Rainbow", colors: ["#FF0033", "#FF6600", "#FFD700", "#C8FF00", "#39FF14", "#00FFA3", "#00E5FF", "#0091FF", "#2B5BFF", "#7B2CFF", "#B026FF", "#FF2BD6", "#FF6EC7", "#FF0033"], glow: "#FF4FD8", highlight: "#FFFFFF" },
   { id: "blue", label: "Electric Blue", colors: ["#00C6FF", "#0072FF", "#7DF9FF", "#FFFFFF", "#00C6FF"], glow: "#1FA8FF", highlight: "#FFFFFF", fire: true },
   { id: "purple", label: "Royal Purple", colors: ["#B026FF", "#FF2BD6", "#F0C8FF", "#7B2CFF", "#B026FF"], glow: "#C040FF", highlight: "#FFF0FF" },
   { id: "bronze", label: "Bronze Fire", colors: ["#FF7A18", "#FFB347", "#FFE6B8", "#E08A3C", "#FF7A18"], glow: "#FF8A2A", highlight: "#FFF4D6", fire: true },
