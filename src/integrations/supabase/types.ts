@@ -531,6 +531,42 @@ export type Database = {
         }
         Relationships: []
       }
+      room_video_states: {
+        Row: {
+          channel_title: string | null
+          is_playing: boolean
+          position_seconds: number
+          room_id: string
+          synced_at: string
+          thumbnail_url: string | null
+          title: string
+          updated_by: string | null
+          video_id: string
+        }
+        Insert: {
+          channel_title?: string | null
+          is_playing?: boolean
+          position_seconds?: number
+          room_id: string
+          synced_at?: string
+          thumbnail_url?: string | null
+          title: string
+          updated_by?: string | null
+          video_id: string
+        }
+        Update: {
+          channel_title?: string | null
+          is_playing?: boolean
+          position_seconds?: number
+          room_id?: string
+          synced_at?: string
+          thumbnail_url?: string | null
+          title?: string
+          updated_by?: string | null
+          video_id?: string
+        }
+        Relationships: []
+      }
       rooms: {
         Row: {
           agency_id: string | null
