@@ -18,6 +18,7 @@ import {
   type FloatEmoji,
 } from "@/components/room-dock";
 import { RoomMusicPlayer } from "@/components/room-music";
+import { RoomVideoPlayer } from "@/components/room-video-player";
 import { StylishName } from "@/components/stylish-name";
 import { useNameStyles } from "@/lib/name-styles";
 
@@ -183,6 +184,7 @@ function VoiceRoom() {
   const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicMinimized, setMusicMinimized] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
   const [settingDetail, setSettingDetail] = useState<string | null>(null);
   const { config: roomConfig } = useRoomConfig();
   const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
@@ -472,12 +474,14 @@ function VoiceRoom() {
         onRestore={() => { setMusicMinimized(false); setMusicOpen(true); }}
         onClose={() => { setMusicOpen(false); setMusicMinimized(false); }}
       />
+      <RoomVideoPlayer open={videoOpen} onClose={() => setVideoOpen(false)} />
       {sheet === "more" && (
         <MoreSheet
           onClose={() => setSheet(null)}
           onAction={(id) => {
             if (id === "settings") setSheet("settings");
             if (id === "music") { setMusicMinimized(false); setMusicOpen(true); }
+            if (id === "youtube") setVideoOpen(true);
           }}
         />
       )}
