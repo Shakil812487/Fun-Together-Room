@@ -204,10 +204,11 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 
 /* ---------- More sheet ---------- */
 import {
-  Settings2, Flag, Info,
+  Settings2, Flag, Info, Youtube,
   Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
   ShieldCheck, Crown, UserX, ListX, Music,
 } from "lucide-react";
+import youtubeLogo from "@/assets/youtube-player-logo.webp.asset.json";
 
 type Tile = {
   id: string;
@@ -216,6 +217,7 @@ type Tile = {
   from: string;
   to: string;
   glow: string;
+  image?: string;
 };
 
 /* Premium gradient tile shared by both grids */
@@ -241,7 +243,11 @@ function PremiumTile({
         }}
       >
         <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-b from-white/35 to-transparent opacity-70" />
-        <item.icon className="relative h-5 w-5 text-white drop-shadow" />
+        {item.image ? (
+          <img src={item.image} alt="" className="relative h-7 w-7 object-contain drop-shadow" />
+        ) : (
+          <item.icon className="relative h-5 w-5 text-white drop-shadow" />
+        )}
       </span>
       <span
         className={`relative min-w-0 text-xs font-semibold leading-tight text-white/90 ${
@@ -257,6 +263,7 @@ function PremiumTile({
 const MORE_ITEMS: Tile[] = [
   { id: "settings", label: "Settings", icon: Settings2, from: "#7c5cff", to: "#3b1e8f", glow: "#7c5cffaa" },
   { id: "music", label: "Music", icon: Music, from: "#e879f9", to: "#6b1a8a", glow: "#e879f9aa" },
+  { id: "youtube", label: "YouTube", icon: Youtube, image: youtubeLogo.url, from: "#fb7185", to: "#7a1230", glow: "#fb7185aa" },
   { id: "info", label: "Room Info", icon: Info, from: "#f472b6", to: "#7a1745", glow: "#f472b6aa" },
   { id: "report", label: "Report", icon: Flag, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },
 ];
