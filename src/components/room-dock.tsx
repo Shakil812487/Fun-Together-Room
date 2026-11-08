@@ -204,11 +204,11 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 
 /* ---------- More sheet ---------- */
 import {
-  Settings2, Flag, Info, Youtube,
-  Image as ImgIcon, Type, Megaphone, Armchair, Lock, Palette,
-  ShieldCheck, Crown, UserX, ListX, Music,
+  Settings2, Youtube, Coins, Swords, Dices, Music, ShoppingBag,
+  Sparkles, Shirt, Brush,
 } from "lucide-react";
 import youtubeLogo from "@/assets/youtube-player-logo.webp.asset.json";
+import { Button } from "@/components/ui/button";
 
 type Tile = {
   id: string;
@@ -218,6 +218,7 @@ type Tile = {
   to: string;
   glow: string;
   image?: string;
+  available?: boolean;
 };
 
 /* Premium gradient tile shared by both grids */
@@ -225,24 +226,28 @@ function PremiumTile({
   item, onClick, layout = "grid",
 }: { item: Tile; onClick: () => void; layout?: "grid" | "row" }) {
   return (
-    <button
+    <Button
+      type="button"
+      variant="ghost"
       onClick={onClick}
-      className={`group relative min-w-0 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_28px_rgba(0,0,0,0.2)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:from-white/[0.14] active:translate-y-0 active:scale-[0.97] ${
-        layout === "grid" ? "flex min-h-28 flex-col items-center justify-center gap-2.5 py-4" : "grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-3"
-      }`}
+      disabled={item.available === false}
+      aria-label={item.available === false ? `${item.label}, coming soon` : item.label}
+      className={`group relative h-auto min-w-0 overflow-hidden border border-white/10 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-2 text-left text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_18px_rgba(0,0,0,0.18)] backdrop-blur-md transition-all duration-200 hover:border-white/25 hover:from-white/[0.14] disabled:cursor-not-allowed disabled:opacity-55 ${
+         layout === "grid" ? "flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-lg" : "grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg"
+       }`}
     >
       <span
-        className="pointer-events-none absolute inset-x-0 -top-10 h-20 opacity-40 blur-2xl transition-opacity duration-300 group-hover:opacity-80"
+        className="pointer-events-none absolute inset-x-0 -top-10 h-20 opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
         style={{ background: `radial-gradient(60% 100% at 50% 100%, ${item.glow}, transparent 70%)` }}
       />
       <span
-        className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1 ring-inset ring-white/30 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
+        className="relative grid h-10 w-10 shrink-0 place-items-center rounded-lg ring-1 ring-inset ring-white/30 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
         style={{
           backgroundImage: `linear-gradient(140deg, ${item.from}, ${item.to})`,
           boxShadow: `0 6px 18px -6px ${item.glow}`,
         }}
       >
-        <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-b from-white/35 to-transparent opacity-70" />
+        <span className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-b from-white/35 to-transparent opacity-70" />
         {item.image ? (
           <img src={item.image} alt="" className="relative h-7 w-7 object-contain drop-shadow" />
         ) : (
@@ -250,35 +255,58 @@ function PremiumTile({
         )}
       </span>
       <span
-        className={`relative min-w-0 text-xs font-semibold leading-tight text-white/90 ${
+        className={`relative min-w-0 text-[10px] font-semibold leading-tight text-white/90 ${
           layout === "grid" ? "text-center" : "truncate"
         }`}
       >
         {item.label}
       </span>
-    </button>
+      {item.available === false && <span className="relative text-[8px] font-semibold uppercase text-white/45">Soon</span>}
+    </Button>
   );
 }
 
-const MORE_ITEMS: Tile[] = [
-  { id: "settings", label: "Settings", icon: Settings2, from: "#7c5cff", to: "#3b1e8f", glow: "#7c5cffaa" },
+const PARTY_ITEMS: Tile[] = [
+  { id: "lucky-bag", label: "Lucky Bag", icon: Coins, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa", available: false },
+  { id: "pk", label: "PK", icon: Swords, from: "#fb7185", to: "#7a1230", glow: "#fb7185aa", available: false },
+  { id: "youtube", label: "Video / Music", icon: Youtube, image: youtubeLogo.url, from: "#fb7185", to: "#7a1230", glow: "#fb7185aa" },
+  { id: "ludo", label: "Ludo", icon: Dices, from: "#34d399", to: "#0b5340", glow: "#34d399aa", available: false },
+];
+
+const TOOL_ITEMS: Tile[] = [
   { id: "music", label: "Music", icon: Music, from: "#e879f9", to: "#6b1a8a", glow: "#e879f9aa" },
-  { id: "youtube", label: "YouTube", icon: Youtube, image: youtubeLogo.url, from: "#fb7185", to: "#7a1230", glow: "#fb7185aa" },
-  { id: "info", label: "Room Info", icon: Info, from: "#f472b6", to: "#7a1745", glow: "#f472b6aa" },
-  { id: "report", label: "Report", icon: Flag, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },
+  { id: "store", label: "Store", icon: ShoppingBag, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa", available: false },
+  { id: "effect", label: "Effect", icon: Sparkles, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa", available: false },
+  { id: "items", label: "My Items", icon: Shirt, from: "#a78bfa", to: "#3b1e8f", glow: "#a78bfaaa", available: false },
+  { id: "clean-chat", label: "Clean Chat", icon: Brush, from: "#38bdf8", to: "#0b3c63", glow: "#38bdf8aa", available: false },
+  { id: "settings", label: "Room Settings", icon: Settings2, from: "#7c5cff", to: "#3b1e8f", glow: "#7c5cffaa" },
 ];
 
 export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction?: (id: string) => void }) {
+  const activate = (id: string) => {
+    onAction?.(id);
+    if (id !== "settings") onClose();
+  };
+
   return (
     <Sheet title="More" onClose={onClose}>
-      <div className="grid grid-cols-2 gap-3 pb-2">
-        {MORE_ITEMS.map((it) => (
-          <PremiumTile
-            key={it.id}
-            item={it}
-            onClick={() => { onAction?.(it.id); if (it.id !== "settings") onClose(); }}
-          />
-        ))}
+      <div className="space-y-4 pb-2">
+        <section aria-label="Party Game">
+          <h4 className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase text-white/55">
+            <span className="h-px flex-1 bg-white/10" />Party Game<span className="h-px flex-1 bg-white/10" />
+          </h4>
+          <div className="grid grid-cols-4 gap-2">
+            {PARTY_ITEMS.map((item) => <PremiumTile key={item.id} item={item} onClick={() => activate(item.id)} />)}
+          </div>
+        </section>
+        <section aria-label="Tools">
+          <h4 className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase text-white/55">
+            <span className="h-px flex-1 bg-white/10" />Tools<span className="h-px flex-1 bg-white/10" />
+          </h4>
+          <div className="grid grid-cols-4 gap-2">
+            {TOOL_ITEMS.map((item) => <PremiumTile key={item.id} item={item} onClick={() => activate(item.id)} />)}
+          </div>
+        </section>
       </div>
     </Sheet>
   );
@@ -286,7 +314,7 @@ export function MoreSheet({ onClose, onAction }: { onClose: () => void; onAction
 
 /* ---------- Room Settings grid ---------- */
 const SETTINGS_ITEMS: Tile[] = [
-  { id: "profile", label: "Room Profile", icon: ImgIcon, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa" },
+  { id: "profile", label: "Room Profile", icon: ImageIcon, from: "#22d3ee", to: "#0b4f63", glow: "#22d3eeaa" },
   { id: "name", label: "Room Name", icon: Type, from: "#e879f9", to: "#5b1a6b", glow: "#e879f9aa" },
   { id: "announcement", label: "Room Announcement", icon: Megaphone, from: "#fbbf24", to: "#7a4a05", glow: "#fbbf24aa" },
   { id: "seats", label: "Number Of Seat", icon: Armchair, from: "#34d399", to: "#0b5340", glow: "#34d399aa" },
