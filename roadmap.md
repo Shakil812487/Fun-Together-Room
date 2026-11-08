@@ -1,0 +1,3 @@
+- [ ] Replace YouTube modal with inline room video and preserve room interactions.
+- [ ] Rework More grid into Party Game and Tools sections with truthful tile actions.
+- [ ] Verify responsive room flow and inspect current build diagnostics.
