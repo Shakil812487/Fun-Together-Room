@@ -205,7 +205,8 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
 /* ---------- More sheet ---------- */
 import {
   Settings2, Youtube, Coins, Swords, Dices, Music, ShoppingBag,
-  Sparkles, Shirt, Brush,
+  Sparkles, Shirt, Brush, Type, Megaphone, Armchair, Lock, Palette,
+  ShieldCheck, Crown, UserX, ListX,
 } from "lucide-react";
 import youtubeLogo from "@/assets/youtube-player-logo.webp.asset.json";
 import { Button } from "@/components/ui/button";

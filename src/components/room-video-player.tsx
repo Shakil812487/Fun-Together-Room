@@ -57,10 +57,10 @@ export function RoomVideoPlayer({ open, onClose }: { open: boolean; onClose: () 
   };
 
   return (
-    <section aria-label="YouTube room player" className="mb-2 overflow-hidden rounded-lg border border-rose-300/25 bg-card/90 text-card-foreground shadow-lg shadow-black/30">
+    <section aria-label="YouTube room player" className="mb-2 overflow-hidden rounded-lg border border-cyan-400/30 bg-gradient-to-b from-blue-950/90 to-slate-950/90 text-card-foreground shadow-lg shadow-cyan-950/50">
       <header className="flex min-h-11 items-center gap-2 border-b border-border/70 bg-black/20 px-2.5">
         <img src={youtubeLogo.url} alt="" className="h-7 w-7 shrink-0 object-contain" />
-        <h2 className="min-w-0 flex-1 text-xs font-bold">Video room</h2>
+        <h2 className="min-w-0 flex-1 text-xs font-bold text-cyan-100">Blue Theater</h2>
         <Button
           type="button"
           variant="ghost"
@@ -92,7 +92,7 @@ export function RoomVideoPlayer({ open, onClose }: { open: boolean; onClose: () 
         >
           {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
         </Button>
-        <Button type="button" variant="ghost" size="icon" aria-label="Close video room" title="Close video room" onClick={close} className="h-8 w-8 text-rose-200 hover:text-rose-100">
+        <Button type="button" variant="ghost" size="icon" aria-label="Close video room" title="Close video room" onClick={close} className="h-8 w-8 text-cyan-200 hover:text-cyan-100">
           <X className="h-4 w-4" />
         </Button>
       </header>

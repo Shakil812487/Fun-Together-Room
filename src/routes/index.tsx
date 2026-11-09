@@ -321,15 +321,21 @@ function VoiceRoom() {
 
 
 
+        {videoOpen && (
+          <div className="mt-3">
+            <RoomVideoPlayer open={videoOpen} onClose={() => setVideoOpen(false)} />
+          </div>
+        )}
+
         {/* Top row: Super | Owner | Super */}
-        <div className="mt-5 grid grid-cols-3 place-items-center gap-3">
+        <div className={`${videoOpen ? "mt-1 gap-1" : "mt-5 gap-3"} grid grid-cols-3 place-items-center`}>
           {[-1, 0, -2].map((n) => {
             const seat = SEATS.find((s) => s.n === n)!;
             return (
               <SeatSlot
                 key={n}
                 seat={seat}
-                size="md"
+                size={videoOpen ? "xs" : "md"}
                 variant="purple"
                 selected={selectedSeat === n}
                 mine={mySeat === n}
@@ -342,14 +348,14 @@ function VoiceRoom() {
         </div>
 
         {/* Bottom: 20 seats — 5 columns × 4 rows */}
-        <div className="mt-4 grid grid-cols-5 gap-x-2 gap-y-3 place-items-center">
+        <div className={`grid place-items-center ${videoOpen ? "mt-2 grid-cols-10 gap-x-0.5 gap-y-1 rounded-lg border border-cyan-400/20 bg-blue-950/40 p-1.5" : "mt-4 grid-cols-5 gap-x-2 gap-y-3"}`}>
           {Array.from({ length: roomConfig.seatCount }, (_, i) => i + 1).map((n) => {
             const seat = SEATS.find((s) => s.n === n)!;
             return (
               <SeatSlot
                 key={n}
                 seat={seat}
-                size="sm"
+                size={videoOpen ? "xs" : "sm"}
                 variant="blue"
                 selected={selectedSeat === n}
                 mine={mySeat === n}
@@ -474,7 +480,6 @@ function VoiceRoom() {
         onRestore={() => { setMusicMinimized(false); setMusicOpen(true); }}
         onClose={() => { setMusicOpen(false); setMusicMinimized(false); }}
       />
-      <RoomVideoPlayer open={videoOpen} onClose={() => setVideoOpen(false)} />
       {sheet === "more" && (
         <MoreSheet
           onClose={() => setSheet(null)}
@@ -532,7 +537,7 @@ function SeatSlot({
   seat, size = "md", variant = "blue", selected, onSelect, mine = false, myMuted = true,
 }: {
   seat: Seat;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   variant?: "purple" | "blue";
   selected: boolean;
   onSelect: () => void;
@@ -543,8 +548,10 @@ function SeatSlot({
   const dim =
     size === "lg" ? "h-20 w-20" :
     size === "sm" ? "h-14 w-14" :
+    size === "xs" ? "h-10 w-10" :
                     "h-[72px] w-[72px]";
   const speaking = seat.user?.speaking;
+  const small = size === "sm" || size === "xs";
   const { enabled: skinOn, skin } = useSeatSkin(DEFAULT_ROOM_ID);
   const { styleFor } = useNameStyles();
   const isTop = variant === "purple";
@@ -573,19 +580,19 @@ function SeatSlot({
               />
             ) : (
               <span className="grid h-[86%] w-[86%] place-items-center rounded-full bg-white/10 backdrop-blur-md ring-1 ring-inset ring-white/15">
-                <Armchair className={`${size === "sm" ? "h-4 w-4" : "h-5 w-5"} text-white/45 blur-[0.6px]`} />
+                <Armchair className={`${small ? "h-4 w-4" : "h-5 w-5"} text-white/45 blur-[0.6px]`} />
               </span>
             )}
           </div>
         ) : (
           <div className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}>
-            <span className={size === "sm" ? "text-[14px]" : "text-[18px]"}>{mine ? "Y" : seat.user?.name[0]}</span>
+            <span className={small ? "text-[14px]" : "text-[18px]"}>{mine ? "Y" : seat.user?.name[0]}</span>
           </div>
         )}
         {seat.user && (
           <div
             className={`absolute -bottom-0 -right-0 grid ${
-              size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
+              small ? "h-3.5 w-3.5" : "h-4 w-4"
             } place-items-center rounded-full ${
               seat.user.muted ? "bg-muted" : "bg-emerald-500"
             }`}
@@ -598,11 +605,11 @@ function SeatSlot({
 
 
       {seat.user ? (
-        <div className={`flex items-center gap-1 ${size === "sm" ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
-          <span className={`truncate ${size === "sm" ? "max-w-[44px]" : "max-w-[60px]"}`}><StylishName name={seat.user.name} styleId={styleFor(seat.user.name)} /></span>
+        <div className={`flex items-center gap-1 ${small ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
+          <span className={`truncate ${size === "xs" ? "max-w-[34px]" : small ? "max-w-[44px]" : "max-w-[60px]"}`}><StylishName name={seat.user.name} styleId={styleFor(seat.user.name)} /></span>
         </div>
       ) : mine ? (
-        <div className={`${size === "sm" ? "text-[9px]" : "text-[11px]"} font-semibold text-emerald-200 drop-shadow leading-tight`}>You</div>
+        <div className={`${small ? "text-[9px]" : "text-[11px]"} font-semibold text-emerald-200 drop-shadow leading-tight`}>You</div>
       ) : null}
     </div>
   );
