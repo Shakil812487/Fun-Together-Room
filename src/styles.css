@@ -267,3 +267,39 @@
   from { background-position: 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0% 0, 0 0; }
   to { background-position: 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 200% 0, 0 0; }
 }
+
+/* Premium More-grid tiles */
+.premium-tile {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02)),
+    radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--tile-glow) 35%, transparent), transparent 70%),
+    oklch(0.18 0.05 270 / 0.85);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -2px 6px rgba(0,0,0,0.35),
+    0 0 0 1px color-mix(in oklab, var(--tile-glow) 45%, rgba(255,255,255,0.12)),
+    0 10px 22px -12px var(--tile-glow);
+}
+.premium-tile__sheen {
+  pointer-events: none;
+  position: absolute;
+  inset: -40% auto -40% -60%;
+  width: 45%;
+  transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+  animation: premium-sheen 3.6s ease-in-out infinite;
+}
+@keyframes premium-sheen {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+.premium-orb { animation: premium-float 3.2s ease-in-out infinite; }
+@keyframes premium-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-tile__sheen, .premium-orb { animation: none; }
+}

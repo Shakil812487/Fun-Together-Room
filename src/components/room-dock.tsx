@@ -12,7 +12,7 @@ export const dockIcons = { iconMic, iconSpeaker, iconEmoji, iconInbox, iconChat,
 
 /* ---------- Neon icon button ---------- */
 export function NeonIconButton({
-  src, label, onClick, dim = false, size = 44,
+  src, label, onClick, dim = false, size = 38,
 }: { src: string; label: string; onClick?: () => void; dim?: boolean; size?: number }) {
   return (
     <button
@@ -209,7 +209,7 @@ import {
   ShieldCheck, Crown, UserX, ListX,
 } from "lucide-react";
 import youtubeLogo from "@/assets/youtube-player-logo.webp.asset.json";
-import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 type Tile = {
   id: string;
@@ -222,48 +222,44 @@ type Tile = {
   available?: boolean;
 };
 
-/* Premium gradient tile shared by both grids */
+/* Premium 3D glossy tile shared by both grids */
 function PremiumTile({
   item, onClick, layout = "grid",
 }: { item: Tile; onClick: () => void; layout?: "grid" | "row" }) {
+  const soon = item.available === false;
   return (
-    <Button
+    <button
       type="button"
-      variant="ghost"
-      onClick={onClick}
-      disabled={item.available === false}
-      aria-label={item.available === false ? `${item.label}, coming soon` : item.label}
-      className={`group relative h-auto min-w-0 overflow-hidden border border-white/10 bg-gradient-to-br from-white/[0.09] to-white/[0.025] p-2 text-left text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_18px_rgba(0,0,0,0.18)] backdrop-blur-md transition-all duration-200 hover:border-white/25 hover:from-white/[0.14] disabled:cursor-not-allowed disabled:opacity-55 ${
-         layout === "grid" ? "flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-lg" : "grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg"
-       }`}
+      onClick={() => (soon ? toast(`${item.label} is coming soon`) : onClick())}
+      aria-label={soon ? `${item.label}, coming soon` : item.label}
+      className={`premium-tile group relative min-w-0 overflow-hidden p-2 text-white transition-transform duration-200 active:scale-95 ${
+        layout === "grid" ? "flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-2xl" : "grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl text-left"
+      }`}
+      style={{ ["--tile-glow" as string]: item.glow }}
     >
+      <span className="premium-tile__sheen" aria-hidden />
       <span
-        className="pointer-events-none absolute inset-x-0 -top-10 h-20 opacity-30 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
-        style={{ background: `radial-gradient(60% 100% at 50% 100%, ${item.glow}, transparent 70%)` }}
-      />
-      <span
-        className="relative grid h-10 w-10 shrink-0 place-items-center rounded-lg ring-1 ring-inset ring-white/30 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3"
+        className="premium-orb relative grid h-12 w-12 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
         style={{
-          backgroundImage: `linear-gradient(140deg, ${item.from}, ${item.to})`,
-          boxShadow: `0 6px 18px -6px ${item.glow}`,
+          backgroundImage: `radial-gradient(circle at 32% 26%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 26%), radial-gradient(circle at 50% 120%, ${item.to} 10%, transparent 70%), linear-gradient(160deg, ${item.from}, ${item.to})`,
+          boxShadow: `0 10px 18px -8px ${item.glow}, inset 0 -6px 10px rgba(0,0,0,0.35), inset 0 2px 3px rgba(255,255,255,0.55), 0 0 0 2px rgba(255,255,255,0.12), 0 0 0 3px ${item.glow}`,
         }}
       >
-        <span className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-b from-white/35 to-transparent opacity-70" />
         {item.image ? (
-          <img src={item.image} alt="" className="relative h-7 w-7 object-contain drop-shadow" />
+          <img src={item.image} alt="" className="relative h-9 w-9 object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.5)]" />
         ) : (
-          <item.icon className="relative h-5 w-5 text-white drop-shadow" />
+          <item.icon className="relative h-6 w-6 text-white drop-shadow-[0_2px_3px_rgba(0,0,0,0.55)]" />
         )}
       </span>
-      <span
-        className={`relative min-w-0 text-[10px] font-semibold leading-tight text-white/90 ${
-          layout === "grid" ? "text-center" : "truncate"
-        }`}
-      >
+      <span className={`relative min-w-0 text-[10px] font-bold leading-tight tracking-wide text-white/95 ${layout === "grid" ? "text-center" : "truncate"}`}>
         {item.label}
       </span>
-      {item.available === false && <span className="relative text-[8px] font-semibold uppercase text-white/45">Soon</span>}
-    </Button>
+      {soon && (
+        <span className="absolute right-1 top-1 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 px-1.5 py-px text-[7px] font-black uppercase tracking-wider text-amber-950 shadow-[0_0_8px_rgba(251,191,36,0.6)]">
+          Soon
+        </span>
+      )}
+    </button>
   );
 }
 

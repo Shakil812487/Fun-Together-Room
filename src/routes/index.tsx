@@ -420,14 +420,14 @@ function VoiceRoom() {
 
       {/* Bottom dock */}
       <nav className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-3">
+        <div className="mx-auto flex max-w-md items-center justify-between gap-1 px-2">
           {/* Not seated → pill composer; seated → neon chat icon */}
           {mySeat === null ? (
             <button
               onClick={() => setSheet("chat")}
-              className="flex h-11 flex-1 items-center justify-between gap-2 rounded-full bg-white/[0.06] border border-white/10 pl-4 pr-2 text-[13px] text-white/55 backdrop-blur-md"
+              className="flex h-10 min-w-0 flex-1 items-center justify-between gap-1 rounded-full bg-white/[0.06] border border-white/10 pl-4 pr-2 text-[13px] text-white/55 backdrop-blur-md"
             >
-              <span>Say something...</span>
+              <span className="truncate">Say something...</span>
               <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10">
                 <Smile className="h-4 w-4 text-white/70" />
               </span>
