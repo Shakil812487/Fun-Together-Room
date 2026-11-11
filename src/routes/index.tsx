@@ -348,7 +348,7 @@ function VoiceRoom() {
         </div>
 
         {/* Bottom: 20 seats — 5 columns × 4 rows */}
-        <div className={`grid place-items-center ${videoOpen ? "mt-2 grid-cols-10 gap-x-0.5 gap-y-1 rounded-lg border border-cyan-400/20 bg-blue-950/40 p-1.5" : "mt-4 grid-cols-5 gap-x-2 gap-y-3"}`}>
+        <div className={`grid place-items-center ${videoOpen ? "mt-2 grid-cols-5 gap-x-1 gap-y-1.5 rounded-xl border border-cyan-400/25 bg-gradient-to-b from-blue-950/50 to-slate-950/40 p-2 shadow-inner shadow-cyan-950/40" : "mt-4 grid-cols-5 gap-x-2 gap-y-3"}`}>
           {Array.from({ length: roomConfig.seatCount }, (_, i) => i + 1).map((n) => {
             const seat = SEATS.find((s) => s.n === n)!;
             return (

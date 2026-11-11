@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Play, RefreshCw, Volume2, VolumeX, X, Youtube } from "lucide-react";
+import { Link2, Play, RefreshCw, Volume2, VolumeX, X, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import youtubeLogo from "@/assets/youtube-player-logo.webp.asset.json";
 
@@ -34,6 +34,7 @@ export function RoomVideoPlayer({ open, onClose }: { open: boolean; onClose: () 
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [muted, setMuted] = useState(false);
+  const [editing, setEditing] = useState(true);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   if (!open) return null;
@@ -48,6 +49,7 @@ export function RoomVideoPlayer({ open, onClose }: { open: boolean; onClose: () 
     }
     setError("");
     setVideoId(id);
+    setEditing(false);
   };
 
   const close = () => {
@@ -61,6 +63,11 @@ export function RoomVideoPlayer({ open, onClose }: { open: boolean; onClose: () 
       <header className="flex min-h-11 items-center gap-2 border-b border-border/70 bg-black/20 px-2.5">
         <img src={youtubeLogo.url} alt="" className="h-7 w-7 shrink-0 object-contain" />
         <h2 className="min-w-0 flex-1 text-xs font-bold text-cyan-100">Blue Theater</h2>
+        {videoId && (
+          <Button type="button" variant="ghost" size="icon" aria-label="Change video" title="Change video" onClick={() => setEditing((v) => !v)} className="h-8 w-8 text-cyan-200">
+            <Link2 className="h-4 w-4" />
+          </Button>
+        )}
         <Button
           type="button"
           variant="ghost"
@@ -98,7 +105,7 @@ export function RoomVideoPlayer({ open, onClose }: { open: boolean; onClose: () 
       </header>
 
       <div className="space-y-2 p-2">
-        <form onSubmit={playVideo} className="flex gap-2">
+        {(editing || !videoId) && (<form onSubmit={playVideo} className="flex gap-2">
           <input
             value={input}
             onChange={(event) => { setInput(event.target.value); setError(""); }}
@@ -110,10 +117,10 @@ export function RoomVideoPlayer({ open, onClose }: { open: boolean; onClose: () 
             {videoId ? <Youtube className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             Play
           </Button>
-        </form>
+        </form>)}
         {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
 
-        <div className="aspect-video overflow-hidden rounded-md border border-border/70 bg-muted">
+        <div className="aspect-video overflow-hidden rounded-md border border-cyan-400/30 bg-muted shadow-[0_0_18px_-4px] shadow-cyan-500/40">
           {videoId ? (
             <iframe
               key={`${videoId}-${refreshKey}`}
