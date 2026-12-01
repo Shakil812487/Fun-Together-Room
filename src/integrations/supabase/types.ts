@@ -27,6 +27,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           commission_rate?: number | null
@@ -64,6 +65,7 @@ export type Database = {
           scope_country: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           body: string
@@ -96,6 +98,7 @@ export type Database = {
           id: string
           meta: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -127,6 +130,7 @@ export type Database = {
           reason: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ban_type?: string
           banned_by?: string | null
@@ -160,6 +164,7 @@ export type Database = {
           price_usd: number
           sort_order: number | null
         }
+        ComputedFields: never
         Insert: {
           bonus_coins?: number | null
           coins: number
@@ -194,6 +199,7 @@ export type Database = {
           is_active: boolean
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           ban_type?: string
           banned_by?: string | null
@@ -228,6 +234,7 @@ export type Database = {
           owner_id: string
           tag: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           badge_color?: string
@@ -256,6 +263,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           family_id: string
           id?: string
@@ -288,6 +296,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           enabled?: boolean
@@ -315,6 +324,7 @@ export type Database = {
           is_active: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           cost_coins?: number
@@ -350,6 +360,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alias_avatar_url?: string | null
           alias_name?: string | null
@@ -388,6 +399,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           id?: string
@@ -430,6 +442,7 @@ export type Database = {
           started_at: string
           target_user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           ended_at?: string | null
@@ -460,6 +473,7 @@ export type Database = {
           room_id: string | null
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           entered_at?: string
@@ -487,6 +501,7 @@ export type Database = {
           style: string
           target_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -511,6 +526,7 @@ export type Database = {
           is_official: boolean
           stealth_mode: boolean
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -543,6 +559,7 @@ export type Database = {
           updated_by: string | null
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           channel_title?: string | null
           is_playing?: boolean
@@ -584,6 +601,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agency_id?: string | null
           country?: string | null
@@ -637,6 +655,7 @@ export type Database = {
           tier: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -671,6 +690,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           body: string
@@ -707,6 +727,7 @@ export type Database = {
           type: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_coins?: number
           amount_usd?: number | null
@@ -741,6 +762,7 @@ export type Database = {
           scope_country: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -777,7 +799,7 @@ export type Database = {
         Returns: string
       }
       get_my_roles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           role: Database["public"]["Enums"]["app_role"]
           scope_agency_id: string
@@ -792,7 +814,7 @@ export type Database = {
         Returns: boolean
       }
       is_owner_like: { Args: { _uid: string }; Returns: boolean }
-      is_owner_or_admin: { Args: never; Returns: boolean }
+      is_owner_or_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_staff: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
