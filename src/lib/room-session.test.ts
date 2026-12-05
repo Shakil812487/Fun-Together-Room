@@ -1,4 +1,5 @@
-import { describe, expect, it } from "bun:test";
+import { strict as assert } from "node:assert";
+import { describe, it } from "node:test";
 import {
   claimMicSeatInSnapshot,
   createEmptyRoomSnapshot,
@@ -26,8 +27,8 @@ describe("room session rules", () => {
     joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-a", 100);
     joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-b", 200);
 
-    expect(snapshot.members).toHaveLength(1);
-    expect(Object.keys(snapshot.members[0]?.tabs ?? {})).toHaveLength(2);
+    assert.equal(snapshot.members.length, 1);
+    assert.equal(Object.keys(snapshot.members[0]?.tabs ?? {}).length, 2);
   });
 
   it("does not allow a second user to claim an occupied seat", () => {
@@ -35,9 +36,9 @@ describe("room session rules", () => {
     joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-a", 100);
     joinRoomMemberInSnapshot(snapshot, identity("user-b"), "tab-b", 100);
 
-    expect(claimMicSeatInSnapshot(snapshot, "user-a", 2, true)).toBe(true);
-    expect(claimMicSeatInSnapshot(snapshot, "user-b", 2, true)).toBe(false);
-    expect(snapshot.members.find((member) => member.id === "user-a")?.seat).toBe(2);
+    assert.equal(claimMicSeatInSnapshot(snapshot, "user-a", 2, true), true);
+    assert.equal(claimMicSeatInSnapshot(snapshot, "user-b", 2, true), false);
+    assert.equal(snapshot.members.find((member) => member.id === "user-a")?.seat, 2);
   });
 
   it("releases a departing user's seat without deleting gift history", () => {
@@ -47,7 +48,7 @@ describe("room session rules", () => {
     claimMicSeatInSnapshot(snapshot, "sender", 5, true);
     snapshot.balances.sender = 100;
 
-    expect(sendGiftInSnapshot(snapshot, {
+    assert.equal(sendGiftInSnapshot(snapshot, {
       id: "gift-1",
       senderId: "sender",
       receiverId: "receiver",
@@ -55,13 +56,13 @@ describe("room session rules", () => {
       giftName: "Rose",
       giftIcon: "🌹",
       amount: 10,
-    }, 200)).toBe(true);
+    }, 200), true);
     leaveRoomMemberInSnapshot(snapshot, "sender", "tab-a");
 
-    expect(snapshot.members.some((member) => member.id === "sender")).toBe(false);
-    expect(snapshot.giftTransactions).toHaveLength(1);
-    expect(snapshot.balances.sender).toBe(90);
-    expect(snapshot.giftEarnings.receiver).toBe(10);
+    assert.equal(snapshot.members.some((member) => member.id === "sender"), false);
+    assert.equal(snapshot.giftTransactions.length, 1);
+    assert.equal(snapshot.balances.sender, 90);
+    assert.equal(snapshot.giftEarnings.receiver, 10);
   });
 
   it("does not execute the same gift transaction twice", () => {
@@ -79,9 +80,9 @@ describe("room session rules", () => {
       amount: 10,
     };
 
-    expect(sendGiftInSnapshot(snapshot, transaction, 200)).toBe(true);
-    expect(sendGiftInSnapshot(snapshot, transaction, 201)).toBe(false);
-    expect(snapshot.giftTransactions).toHaveLength(1);
-    expect(snapshot.balances.sender).toBe(90);
+    assert.equal(sendGiftInSnapshot(snapshot, transaction, 200), true);
+    assert.equal(sendGiftInSnapshot(snapshot, transaction, 201), false);
+    assert.equal(snapshot.giftTransactions.length, 1);
+    assert.equal(snapshot.balances.sender, 90);
   });
 });
