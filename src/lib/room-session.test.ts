@@ -5,6 +5,7 @@ import {
   createEmptyRoomSnapshot,
   joinRoomMemberInSnapshot,
   leaveRoomMemberInSnapshot,
+  setMemberMicInSnapshot,
   sendGiftInSnapshot,
   type RoomIdentity,
 } from "./room-session";
@@ -39,6 +40,31 @@ describe("room session rules", () => {
     assert.equal(claimMicSeatInSnapshot(snapshot, "user-a", 2, true), true);
     assert.equal(claimMicSeatInSnapshot(snapshot, "user-b", 2, true), false);
     assert.equal(snapshot.members.find((member) => member.id === "user-a")?.seat, 2);
+  });
+
+  it("keeps seat and microphone state when a second tab rejoins", () => {
+    const snapshot = createEmptyRoomSnapshot();
+    joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-a", 100);
+    assert.equal(claimMicSeatInSnapshot(snapshot, "user-a", 7, true), true);
+    assert.equal(setMemberMicInSnapshot(snapshot, "user-a", false), true);
+
+    joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-b", 200);
+
+    assert.equal(snapshot.members.length, 1);
+    assert.equal(snapshot.members[0]?.seat, 7);
+    assert.equal(snapshot.members[0]?.micMuted, false);
+    assert.equal(leaveRoomMemberInSnapshot(snapshot, "user-a", "tab-a"), true);
+    assert.equal(snapshot.members[0]?.seat, 7);
+    assert.equal(leaveRoomMemberInSnapshot(snapshot, "user-a", "tab-b"), true);
+    assert.equal(snapshot.members.length, 0);
+  });
+
+  it("rejects a seat claim when permission is denied", () => {
+    const snapshot = createEmptyRoomSnapshot();
+    joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-a", 100);
+
+    assert.equal(claimMicSeatInSnapshot(snapshot, "user-a", 3, false), false);
+    assert.equal(snapshot.members[0]?.seat, null);
   });
 
   it("releases a departing user's seat without deleting gift history", () => {

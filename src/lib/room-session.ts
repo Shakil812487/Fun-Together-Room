@@ -206,15 +206,18 @@ function normalizeSnapshot(input: unknown): RoomSnapshot {
 }
 
 export function readRoomSnapshot(roomId: string): RoomSnapshot {
-  const volatile = volatileSnapshots.get(roomId);
-  if (volatile) return normalizeSnapshot(volatile);
-  if (typeof window === "undefined") return createEmptyRoomSnapshot();
-  try {
-    const saved = window.localStorage.getItem(storageKey(roomId));
-    return saved ? normalizeSnapshot(JSON.parse(saved)) : createEmptyRoomSnapshot();
-  } catch {
-    return createEmptyRoomSnapshot();
+  if (typeof window !== "undefined") {
+    try {
+      const saved = window.localStorage.getItem(storageKey(roomId));
+      const snapshot = saved ? normalizeSnapshot(JSON.parse(saved)) : createEmptyRoomSnapshot();
+      volatileSnapshots.set(roomId, snapshot);
+      return snapshot;
+    } catch {
+      // Fall back to the in-memory snapshot when browser storage is unavailable.
+    }
   }
+  const volatile = volatileSnapshots.get(roomId);
+  return volatile ? normalizeSnapshot(volatile) : createEmptyRoomSnapshot();
 }
 
 function publishRoomSnapshot(roomId: string, snapshot: RoomSnapshot) {
@@ -375,6 +378,11 @@ export function releaseMicSeatInSnapshot(snapshot: RoomSnapshot, userId: string)
   return true;
 }
 
+export function releaseRoomMicSeat(roomId: string, userId: string) {
+  commitRoomChange(roomId, (snapshot) => releaseMicSeatInSnapshot(snapshot, userId));
+  return readRoomSnapshot(roomId);
+}
+
 export function setMemberMicInSnapshot(snapshot: RoomSnapshot, userId: string, muted: boolean) {
   const member = snapshot.members.find((entry) => entry.id === userId);
   if (!member || member.seat === null || member.micMuted === muted) return false;
@@ -385,6 +393,18 @@ export function setMemberMicInSnapshot(snapshot: RoomSnapshot, userId: string, m
 
 export function setRoomMemberMic(roomId: string, userId: string, muted: boolean) {
   commitRoomChange(roomId, (snapshot) => setMemberMicInSnapshot(snapshot, userId, muted));
+  return readRoomSnapshot(roomId);
+}
+
+export function setMemberSpeakingInSnapshot(snapshot: RoomSnapshot, userId: string, speaking: boolean) {
+  const member = snapshot.members.find((entry) => entry.id === userId);
+  if (!member || member.seat === null || member.micMuted || member.speaking === speaking) return false;
+  member.speaking = speaking;
+  return true;
+}
+
+export function setRoomMemberSpeaking(roomId: string, userId: string, speaking: boolean) {
+  commitRoomChange(roomId, (snapshot) => setMemberSpeakingInSnapshot(snapshot, userId, speaking));
   return readRoomSnapshot(roomId);
 }
 

@@ -1,5 +1,5 @@
-- [ ] Replace YouTube modal with inline room video and preserve room interactions.
-- [ ] Rework More grid into Party Game and Tools sections with truthful tile actions.
-- [ ] Verify responsive room flow and inspect current build diagnostics.
-- [ ] Add local room join, member presence, seat/mic status, chat, gift history, and user actions.
-- [ ] Keep the room usable without backend changes; disclose that cross-device voice and real-time sync remain unavailable.
+- [x] Keep YouTube playback inline in the room so other room controls remain available.
+- [x] Separate More actions into Party Game and Tools with clear unavailable states.
+- [ ] Connect local join, member list, seat/mic status, chat, gifts, and profile actions to the room screen.
+- [ ] Verify join, seat, chat, gifts, leave, and responsive states in the preview.
+- [ ] Keep room state browser-local until the user's own backend is connected; disclose cross-device and live voice limits.
