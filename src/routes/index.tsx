@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import {
   Share2, Power, Trophy, Users, Mic, MicOff,
   Gift, Crown, Smile,
-  X, Plus, ChevronRight, Coins, Armchair, Lock, Megaphone,
+  X, Plus, ChevronRight, Coins, Armchair, Lock, Megaphone, LogIn,
 } from "lucide-react";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
@@ -21,6 +21,30 @@ import { RoomMusicPlayer } from "@/components/room-music";
 import { RoomVideoPlayer } from "@/components/room-video-player";
 import { StylishName } from "@/components/stylish-name";
 import { useNameStyles } from "@/lib/name-styles";
+import { RoomMembersSheet, RoomMemberProfileSheet } from "@/components/room-members-panel";
+import {
+  STARTING_DEMO_COINS,
+  addRoomReport,
+  appendRoomMessage,
+  claimMicSeat,
+  createEmptyRoomSnapshot,
+  getLocalRoomIdentity,
+  getRoomTabId,
+  heartbeatRoomMember,
+  joinRoomMember,
+  leaveRoomMember,
+  readRoomSnapshot,
+  releaseRoomMicSeat,
+  sendRoomDirectMessage,
+  sendRoomGift,
+  setRoomMemberMic,
+  subscribeRoomSnapshot,
+  toggleRoomBlock,
+  type RoomIdentity,
+  type RoomMember,
+  type RoomSnapshot,
+} from "@/lib/room-session";
+import { toast } from "sonner";
 
 
 
@@ -99,7 +123,7 @@ type Seat = {
   n: number; // 0 = owner; -1, -2 = supers; 1..20 = numbered seats
   role: "owner" | "super" | "seat";
   label: string; // display label under empty seat
-  user?: { name: string; muted: boolean; speaking?: boolean; level: number };
+  user?: RoomMember;
 };
 
 type GiftItem = {
@@ -173,24 +197,54 @@ const TIER_RING: Record<GiftItem["tier"], string> = {
 // ============ Page ============
 function VoiceRoom() {
   const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
-  const [mySeat, setMySeat] = useState<number | null>(null);
-  const [muted, setMuted] = useState(true);
   const [giftOpen, setGiftOpen] = useState(false);
   const [giftCat, setGiftCat] = useState<GiftItem["category"]>("popular");
   const [selectedGift, setSelectedGift] = useState<string>("rose");
   const [qty, setQty] = useState(1);
-  const [coins, setCoins] = useState(86420);
   const [rankingOpen, setRankingOpen] = useState(false);
-  const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | null>(null);
+  const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | "members" | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicMinimized, setMusicMinimized] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const [settingDetail, setSettingDetail] = useState<string | null>(null);
   const { config: roomConfig } = useRoomConfig();
   const [emojis, setEmojis] = useState<FloatEmoji[]>([]);
+  const [roomSnapshot, setRoomSnapshot] = useState<RoomSnapshot>(() => createEmptyRoomSnapshot());
+  const [identity, setIdentity] = useState<RoomIdentity | null>(null);
+  const [joined, setJoined] = useState(false);
+  const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
+  const tabIdRef = useRef<string | null>(null);
+  const joinedRef = useRef(false);
   const { soundOn, toggleSound } = useSoundOutput();
   const ping = useLivePing();
   const { data: myFamily } = useMyFamily();
+  const roomId = String(DEFAULT_ROOM_ID);
+
+  useEffect(() => {
+    const localIdentity = getLocalRoomIdentity();
+    const tabId = getRoomTabId();
+    tabIdRef.current = tabId;
+    setIdentity(localIdentity);
+    joinedRef.current = true;
+    setJoined(true);
+    setRoomSnapshot(joinRoomMember(roomId, localIdentity, tabId));
+
+    const sync = () => setRoomSnapshot(readRoomSnapshot(roomId));
+    const unsubscribe = subscribeRoomSnapshot(roomId, sync);
+    const heartbeat = window.setInterval(() => {
+      if (!joinedRef.current) return;
+      setRoomSnapshot(heartbeatRoomMember(roomId, localIdentity.id, tabId));
+    }, 15_000);
+
+    return () => {
+      window.clearInterval(heartbeat);
+      unsubscribe();
+      if (joinedRef.current) {
+        joinedRef.current = false;
+        leaveRoomMember(roomId, localIdentity.id, tabId);
+      }
+    };
+  }, [roomId]);
 
   const fireEmoji = (char: string) => {
     const id = Date.now() + Math.random();
@@ -200,36 +254,102 @@ function VoiceRoom() {
 
 
 
-  const occupiedSeats = SEATS.filter((s) => s.user);
-  const targetSeat = selectedSeat !== null ? SEATS.find((s) => s.n === selectedSeat) ?? null : null;
+  const myMember = identity ? roomSnapshot.members.find((member) => member.id === identity.id) ?? null : null;
+  const mySeat = myMember?.seat ?? null;
+  const muted = myMember?.micMuted ?? true;
+  const roomSeats = SEATS
+    .filter((seat) => seat.role !== "seat" || seat.n <= roomConfig.seatCount)
+    .map((seat) => ({
+      ...seat,
+      user: roomSnapshot.members.find((member) => member.seat === seat.n),
+    }));
+  const occupiedSeats = roomSeats.filter((seat) => seat.user);
+  const targetSeat = selectedSeat !== null ? roomSeats.find((s) => s.n === selectedSeat) ?? null : null;
   const visibleGifts = GIFTS.filter((g) => g.category === giftCat);
-  const activeGift = GIFTS.find((g) => g.id === selectedGift)!;
-  const totalCost = activeGift.price * qty;
+  const activeGift = GIFTS.find((g) => g.id === selectedGift);
+  const totalCost = (activeGift?.price ?? 0) * qty;
+  const coins = identity ? roomSnapshot.balances[identity.id] ?? STARTING_DEMO_COINS : STARTING_DEMO_COINS;
+  const selectedMember = selectedMemberId
+    ? roomSnapshot.members.find((member) => member.id === selectedMemberId) ?? null
+    : null;
+
+  const handleJoinRoom = () => {
+    if (!identity || !tabIdRef.current) return;
+    joinedRef.current = true;
+    setJoined(true);
+    setRoomSnapshot(joinRoomMember(roomId, identity, tabIdRef.current));
+    toast.success("You joined the room");
+  };
+
+  const handleLeaveRoom = () => {
+    if (!identity || !tabIdRef.current || !joinedRef.current) return;
+    joinedRef.current = false;
+    setJoined(false);
+    setRoomSnapshot(leaveRoomMember(roomId, identity.id, tabIdRef.current));
+    toast.success("You left the room");
+  };
 
   const openGiftFor = (n?: number) => {
     if (typeof n === "number") setSelectedSeat(n);
     setGiftOpen(true);
   };
 
-  // Join / leave a seat. Mic control only appears once seated.
   const handleSeatClick = (n: number) => {
     setSelectedSeat(n);
-    const seat = SEATS.find((s) => s.n === n);
-    if (!seat || seat.user) return;
+    const seat = roomSeats.find((s) => s.n === n);
+    if (!seat || seat.role !== "seat") return;
+    if (seat.user && seat.user.id !== identity?.id) {
+      setSelectedMemberId(seat.user.id);
+      return;
+    }
+    if (!joined || !identity) {
+      toast.error("Join the room before taking a seat");
+      return;
+    }
     if (mySeat === n) {
-      setMySeat(null);
-      setMuted(true);
+      setRoomSnapshot(releaseRoomMicSeat(roomId, identity.id));
     } else {
-      setMySeat(n);
-      setMuted(true);
+      const result = claimMicSeat(roomId, identity.id, n, n <= roomConfig.seatCount);
+      setRoomSnapshot(result.snapshot);
+      if (!result.accepted) toast.error("This seat is unavailable");
     }
   };
 
+  const handleMicToggle = () => {
+    if (!identity || mySeat === null || !joined) return;
+    setRoomSnapshot(setRoomMemberMic(roomId, identity.id, !muted));
+  };
+
+  const handleChatSend = (message: { text?: string; image?: string }) => {
+    if (!identity) return false;
+    const result = appendRoomMessage(roomId, identity.id, {
+      kind: message.image ? "image" : "text",
+      ...(message.text ? { text: message.text } : {}),
+      ...(message.image ? { imageUrl: message.image } : {}),
+    });
+    setRoomSnapshot(result.snapshot);
+    if (!result.accepted) toast.error("Your message could not be sent");
+    return result.accepted;
+  };
 
   const handleSend = () => {
-    if (totalCost > coins) return;
-    setCoins((c) => c - totalCost);
+    if (!identity || !joined || !activeGift || !targetSeat?.user || totalCost > coins) return;
+    const result = sendRoomGift(roomId, {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+      senderId: identity.id,
+      receiverId: targetSeat.user.id,
+      giftId: activeGift.id,
+      giftName: activeGift.name,
+      giftIcon: activeGift.icon,
+      amount: totalCost,
+    });
+    setRoomSnapshot(result.snapshot);
+    if (!result.accepted) {
+      toast.error("Choose another member and check your balance");
+      return;
+    }
     setGiftOpen(false);
+    toast.success(`${activeGift.name} sent`);
   };
 
   return (
@@ -275,17 +395,39 @@ function VoiceRoom() {
               </div>
               <div className="flex items-center gap-1 text-[10px] text-white/80">
                 <span>ID:10000000</span>
-                <Users className="h-2.5 w-2.5" />
-                <span className="text-emerald-300 font-semibold">{occupiedSeats.length}</span>
+                <button
+                  type="button"
+                  aria-label={`View ${roomSnapshot.members.length} room members`}
+                  onClick={() => setSheet("members")}
+                  className="inline-flex items-center gap-1 rounded-full px-1 py-0.5 text-emerald-300 transition hover:bg-white/10"
+                >
+                  <Users className="h-2.5 w-2.5" />
+                  <span className="font-semibold tabular-nums">{roomSnapshot.members.length}</span>
+                </button>
               </div>
             </div>
           </div>
 
           <div className="ml-auto flex items-center gap-1.5">
-            <IconBtn><Share2 className="h-4 w-4" /></IconBtn>
-            <IconBtn><Power className="h-4 w-4 text-rose-300" /></IconBtn>
+            <IconBtn label="Share room"><Share2 className="h-4 w-4" /></IconBtn>
+            <IconBtn
+              label={joined ? "Leave room" : "Join room"}
+              onClick={joined ? handleLeaveRoom : handleJoinRoom}
+            >
+              {joined ? <Power className="h-4 w-4 text-rose-300" /> : <LogIn className="h-4 w-4 text-emerald-300" />}
+            </IconBtn>
           </div>
         </header>
+
+        {!joined && (
+          <button
+            type="button"
+            onClick={handleJoinRoom}
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-300/25 bg-cyan-400/10 px-3 py-2 text-[12px] font-semibold text-cyan-100"
+          >
+            <LogIn className="h-4 w-4" /> Rejoin room
+          </button>
+        )}
 
         {/* Ranking menubar — premium trophy pill + live ping */}
         <div className="mt-2 flex items-center gap-1.5">
@@ -330,7 +472,8 @@ function VoiceRoom() {
         {/* Top row: Super | Owner | Super */}
         <div className={`${videoOpen ? "mt-1 gap-1" : "mt-5 gap-3"} grid grid-cols-3 place-items-center`}>
           {[-1, 0, -2].map((n) => {
-            const seat = SEATS.find((s) => s.n === n)!;
+            const seat = roomSeats.find((s) => s.n === n);
+            if (!seat) return null;
             return (
               <SeatSlot
                 key={n}
@@ -349,19 +492,18 @@ function VoiceRoom() {
 
         {/* Bottom: 20 seats — 5 columns × 4 rows */}
         <div className={`grid place-items-center ${videoOpen ? "mt-2 grid-cols-5 gap-x-1 gap-y-1.5 rounded-xl border border-cyan-400/25 bg-gradient-to-b from-blue-950/50 to-slate-950/40 p-2 shadow-inner shadow-cyan-950/40" : "mt-4 grid-cols-5 gap-x-2 gap-y-3"}`}>
-          {Array.from({ length: roomConfig.seatCount }, (_, i) => i + 1).map((n) => {
-            const seat = SEATS.find((s) => s.n === n)!;
+          {roomSeats.filter((seat) => seat.role === "seat").map((seat) => {
             return (
               <SeatSlot
-                key={n}
+                key={seat.n}
                 seat={seat}
                 size={videoOpen ? "xs" : "sm"}
                 variant="blue"
-                selected={selectedSeat === n}
-                mine={mySeat === n}
+                selected={selectedSeat === seat.n}
+                mine={mySeat === seat.n}
                 myMuted={muted}
-                onSelect={() => handleSeatClick(n)}
-                onGift={() => openGiftFor(n)}
+                onSelect={() => handleSeatClick(seat.n)}
+                onGift={() => openGiftFor(seat.n)}
               />
             );
           })}
@@ -403,9 +545,26 @@ function VoiceRoom() {
 
 
             {/* Chat / Notices */}
-            <ChatBubble level={24} name="Aria" color="text-pink" msg="Hi everyone 👋" />
-            <ChatBubble level={17} name="Kairo" color="text-cyan" vip msg="Let's start the music 🎶" />
-            <ChatBubble level={9}  name="Noor" color="text-amber-200" msg="Thanks for the gift 💖" />
+            {roomSnapshot.messages.length > 0 ? (
+              roomSnapshot.messages.slice(-3).map((message) => (
+                <ChatBubble
+                  key={message.id}
+                  level={message.level}
+                  name={message.displayName}
+                  color="text-cyan-200"
+                  vip={roomSnapshot.members.find((member) => member.id === message.userId)?.badge === "VIP" || roomSnapshot.members.find((member) => member.id === message.userId)?.badge === "SVIP"}
+                  msg={message.text ?? (message.imageUrl ? "Shared a photo" : "")}
+                  imageUrl={message.imageUrl}
+                  onClick={() => setSelectedMemberId(message.userId)}
+                />
+              ))
+            ) : (
+              <>
+                <ChatBubble level={24} name="Aria" color="text-pink" msg="Hi everyone 👋" />
+                <ChatBubble level={17} name="Kairo" color="text-cyan" vip msg="Let's start the music 🎶" />
+                <ChatBubble level={9} name="Noor" color="text-amber-200" msg="Thanks for the gift 💖" />
+              </>
+            )}
           </div>
 
           {/* Event banner column */}
@@ -447,11 +606,11 @@ function VoiceRoom() {
 
           {/* Mic mute/unmute — only visible when seated, placed beside speaker */}
           {mySeat !== null && (
-            <NeonIconButton
+              <NeonIconButton
               src={dockIcons.iconMic.url}
               label={muted ? "Unmute microphone" : "Mute microphone"}
               dim={muted}
-              onClick={() => setMuted((m) => !m)}
+                onClick={handleMicToggle}
             />
           )}
 
@@ -470,7 +629,63 @@ function VoiceRoom() {
       {sheet === "chat" && (
         <RoomChatSheet
           onClose={() => setSheet(null)}
-          onSend={() => setSheet(null)}
+          onSend={handleChatSend}
+        />
+      )}
+      {sheet === "members" && (
+        <RoomMembersSheet
+          members={roomSnapshot.members}
+          onClose={() => setSheet(null)}
+          onSelect={(memberId) => {
+            setSelectedMemberId(memberId);
+            setSheet(null);
+          }}
+        />
+      )}
+      {selectedMember && identity && (
+        <RoomMemberProfileSheet
+          member={selectedMember}
+          isMe={selectedMember.id === identity.id}
+          isBlocked={(roomSnapshot.blockedByUser[identity.id] ?? []).includes(selectedMember.id)}
+          canMessage={selectedMember.id !== identity.id
+            && !(roomSnapshot.blockedByUser[identity.id] ?? []).includes(selectedMember.id)
+            && !(roomSnapshot.blockedByUser[selectedMember.id] ?? []).includes(identity.id)
+            && selectedMember.directMessagePermission !== "closed"
+            && (selectedMember.directMessagePermission !== "followers"
+              || (roomSnapshot.followedByUser[selectedMember.id] ?? []).includes(identity.id))}
+          onClose={() => setSelectedMemberId(null)}
+          onCopyId={() => {
+            void navigator.clipboard.writeText(selectedMember.publicId)
+              .then(() => toast.success("User ID copied"))
+              .catch(() => toast.error("Could not copy the user ID"));
+          }}
+          onToggleBlock={() => {
+            setRoomSnapshot(toggleRoomBlock(roomId, identity.id, selectedMember.id));
+            toast.success((roomSnapshot.blockedByUser[identity.id] ?? []).includes(selectedMember.id) ? "User unblocked" : "User blocked");
+          }}
+          onReport={(reason) => {
+            const before = roomSnapshot.reports.length;
+            const updated = addRoomReport(roomId, {
+              reporterId: identity.id,
+              targetId: selectedMember.id,
+              reason: reason.trim(),
+            });
+            setRoomSnapshot(updated);
+            const accepted = updated.reports.length > before;
+            if (accepted) toast.success("Report submitted");
+            return accepted;
+          }}
+          onSendMessage={(text) => {
+            const result = sendRoomDirectMessage(roomId, identity.id, selectedMember.id, text);
+            setRoomSnapshot(result.snapshot);
+            if (result.accepted) toast.success("Private message sent");
+            else toast.error("Private message could not be sent");
+            return result.accepted;
+          }}
+          onLeaveSeat={() => {
+            setRoomSnapshot(releaseRoomMicSeat(roomId, identity.id));
+            setSelectedMemberId(null);
+          }}
         />
       )}
       <RoomMusicPlayer
