@@ -554,7 +554,7 @@ function VoiceRoom() {
                   color="text-cyan-200"
                   vip={roomSnapshot.members.find((member) => member.id === message.userId)?.badge === "VIP" || roomSnapshot.members.find((member) => member.id === message.userId)?.badge === "SVIP"}
                   msg={message.text ?? (message.imageUrl ? "Shared a photo" : "")}
-                  imageUrl={message.imageUrl}
+                  {...(message.imageUrl ? { imageUrl: message.imageUrl } : {})}
                   onClick={() => setSelectedMemberId(message.userId)}
                 />
               ))
@@ -801,7 +801,7 @@ function SeatSlot({
           </div>
         ) : (
           <div className={`relative ${dim} rounded-full overflow-hidden bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold transition-transform group-hover:scale-105`}>
-            <span className={small ? "text-[14px]" : "text-[18px]"}>{mine ? "Y" : seat.user?.name[0]}</span>
+            <span className={small ? "text-[14px]" : "text-[18px]"}>{mine ? "Y" : seat.user?.displayName[0]}</span>
           </div>
         )}
         {seat.user && (
@@ -809,10 +809,10 @@ function SeatSlot({
             className={`absolute -bottom-0 -right-0 grid ${
               small ? "h-3.5 w-3.5" : "h-4 w-4"
             } place-items-center rounded-full ${
-              seat.user.muted ? "bg-muted" : "bg-emerald-500"
+              seat.user.micMuted ? "bg-muted" : "bg-emerald-500"
             }`}
           >
-            {seat.user.muted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
+            {seat.user.micMuted ? <MicOff className="h-2 w-2" /> : <Mic className="h-2 w-2" />}
           </div>
         )}
       </button>
@@ -821,7 +821,7 @@ function SeatSlot({
 
       {seat.user ? (
         <div className={`flex items-center gap-1 ${small ? "text-[9px]" : "text-[11px]"} font-medium text-white/95 drop-shadow leading-tight`}>
-          <span className={`truncate ${size === "xs" ? "max-w-[34px]" : small ? "max-w-[44px]" : "max-w-[60px]"}`}><StylishName name={seat.user.name} styleId={styleFor(seat.user.name)} /></span>
+          <span className={`truncate ${size === "xs" ? "max-w-[34px]" : small ? "max-w-[44px]" : "max-w-[60px]"}`}><StylishName name={seat.user.displayName} styleId={styleFor(seat.user.displayName)} /></span>
         </div>
       ) : mine ? (
         <div className={`${small ? "text-[9px]" : "text-[11px]"} font-semibold text-emerald-200 drop-shadow leading-tight`}>You</div>
@@ -959,9 +959,14 @@ function RankingModal({ onClose }: { onClose: () => void }) {
   );
 }
 
-function IconBtn({ children }: { children: React.ReactNode }) {
+function IconBtn({ children, label, onClick }: { children: React.ReactNode; label: string; onClick?: () => void }) {
   return (
-    <button className="grid h-9 w-9 place-items-center rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-white/90">
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="grid h-9 w-9 place-items-center rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-white/90"
+    >
       {children}
     </button>
   );
@@ -1031,16 +1036,37 @@ function EventCarousel() {
   );
 }
 
-function ChatBubble({ name, msg, level: _level, color, vip }: { name: string; msg: string; level: number; color: string; vip?: boolean }) {
+function ChatBubble({ name, msg, level: _level, color, vip, imageUrl, onClick }: {
+  name: string;
+  msg: string;
+  level: number;
+  color: string;
+  vip?: boolean;
+  imageUrl?: string;
+  onClick?: () => void;
+}) {
+  const content = (
+    <>
+      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px]">
+        {vip && <span className="rounded bg-gradient-to-r from-amber-300 to-orange-500 px-1 py-0.5 text-[9px] font-black text-black">VIP</span>}
+        <span className={`font-bold ${color}`}>{name}:</span>
+        <span className="min-w-0 break-words text-white/90">{msg}</span>
+      </div>
+      {imageUrl && <img src={imageUrl} alt={`Photo shared by ${name}`} className="mt-2 max-h-32 max-w-full rounded-lg object-cover" />}
+    </>
+  );
+
   return (
     <div className="flex">
-      <div className="inline-flex max-w-full rounded-2xl bg-black/35 backdrop-blur-md border border-white/10 px-2.5 py-1.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px]">
-          {vip && <span className="rounded bg-gradient-to-r from-amber-300 to-orange-500 px-1 py-0.5 text-[9px] font-black text-black">VIP</span>}
-          <span className={`font-bold ${color}`}>{name}:</span>
-          <span className="min-w-0 break-words text-white/90">{msg}</span>
+      {onClick ? (
+        <button type="button" onClick={onClick} className="inline-flex max-w-full flex-col rounded-2xl border border-white/10 bg-black/35 px-2.5 py-1.5 text-left backdrop-blur-md">
+          {content}
+        </button>
+      ) : (
+        <div className="inline-flex max-w-full flex-col rounded-2xl border border-white/10 bg-black/35 px-2.5 py-1.5">
+          {content}
         </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -1117,9 +1143,9 @@ function GiftSheet({
                   }`}
                 >
                   <div className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 text-[10px] font-bold">
-                    {s.user!.name[0]}
+                    {s.user!.displayName[0]}
                   </div>
-                  <span className="pr-2 text-[11px] font-medium text-white/90">{s.user!.name}</span>
+                  <span className="pr-2 text-[11px] font-medium text-white/90">{s.user!.displayName}</span>
                 </button>
               );
             })}
