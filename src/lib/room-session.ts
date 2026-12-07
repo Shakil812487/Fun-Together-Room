@@ -510,19 +510,28 @@ export function addRoomReport(roomId: string, report: Omit<RoomReport, "id" | "c
 
 export function sendRoomDirectMessage(roomId: string, senderId: string, receiverId: string, text: string) {
   const cleanText = text.trim();
-  const accepted = commitRoomChange(roomId, (snapshot) => {
-    const sender = snapshot.members.find((member) => member.id === senderId);
-    const receiver = snapshot.members.find((member) => member.id === receiverId);
-    if (!cleanText || !sender || !receiver || senderId === receiverId) return false;
-    if ((snapshot.blockedByUser[senderId] ?? []).includes(receiverId) || (snapshot.blockedByUser[receiverId] ?? []).includes(senderId)) return false;
-    if (receiver.directMessagePermission === "closed") return false;
-    if (receiver.directMessagePermission === "followers" && !(snapshot.followedByUser[receiverId] ?? []).includes(senderId)) return false;
-    snapshot.directMessages = [...snapshot.directMessages, {
-      id: makeId(), senderId, receiverId, text: cleanText, createdAt: Date.now(),
-    }];
-    return true;
-  });
+  const accepted = commitRoomChange(roomId, (snapshot) => sendDirectMessageInSnapshot(snapshot, senderId, receiverId, cleanText, Date.now()));
   return { accepted, snapshot: readRoomSnapshot(roomId) };
+}
+
+export function sendDirectMessageInSnapshot(
+  snapshot: RoomSnapshot,
+  senderId: string,
+  receiverId: string,
+  text: string,
+  now: number,
+) {
+  const cleanText = text.trim();
+  const sender = snapshot.members.find((member) => member.id === senderId);
+  const receiver = snapshot.members.find((member) => member.id === receiverId);
+  if (!cleanText || !sender || !receiver || senderId === receiverId) return false;
+  if ((snapshot.blockedByUser[senderId] ?? []).includes(receiverId) || (snapshot.blockedByUser[receiverId] ?? []).includes(senderId)) return false;
+  if (receiver.directMessagePermission === "closed") return false;
+  if (receiver.directMessagePermission === "followers" && !(snapshot.followedByUser[senderId] ?? []).includes(receiverId)) return false;
+  snapshot.directMessages = [...snapshot.directMessages, {
+    id: makeId(), senderId, receiverId, text: cleanText, createdAt: now,
+  }];
+  return true;
 }
 
 export function moderateRoomMemberInSnapshot(snapshot: RoomSnapshot, actorId: string, targetId: string) {
@@ -533,8 +542,12 @@ export function moderateRoomMemberInSnapshot(snapshot: RoomSnapshot, actorId: st
   target.seat = null;
   target.micMuted = true;
   target.speaking = false;
-  target.chatMuted = true;
   return true;
+}
+
+export function moderateRoomMember(roomId: string, actorId: string, targetId: string) {
+  const accepted = commitRoomChange(roomId, (snapshot) => moderateRoomMemberInSnapshot(snapshot, actorId, targetId));
+  return { accepted, snapshot: readRoomSnapshot(roomId) };
 }
 
 export function updateRoomMemberProfile(roomId: string, userId: string, patch: Partial<Pick<RoomIdentity, "displayName" | "level" | "badge" | "avatarUrl" | "role">>) {

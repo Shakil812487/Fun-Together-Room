@@ -5,8 +5,11 @@ import {
   createEmptyRoomSnapshot,
   joinRoomMemberInSnapshot,
   leaveRoomMemberInSnapshot,
+  moderateRoomMemberInSnapshot,
+  sendDirectMessageInSnapshot,
   setMemberMicInSnapshot,
   sendGiftInSnapshot,
+  toggleFollowInSnapshot,
   type RoomIdentity,
 } from "./room-session";
 
@@ -110,5 +113,39 @@ describe("room session rules", () => {
     assert.equal(sendGiftInSnapshot(snapshot, transaction, 201), false);
     assert.equal(snapshot.giftTransactions.length, 1);
     assert.equal(snapshot.balances.sender, 90);
+  });
+
+  it("allows followers-only private messages only when the sender follows the recipient", () => {
+    const snapshot = createEmptyRoomSnapshot();
+    joinRoomMemberInSnapshot(snapshot, identity("sender"), "tab-a", 100);
+    joinRoomMemberInSnapshot(snapshot, identity("receiver"), "tab-b", 100);
+    const receiver = snapshot.members.find((member) => member.id === "receiver");
+    assert.ok(receiver);
+    receiver.directMessagePermission = "followers";
+
+    assert.equal(sendDirectMessageInSnapshot(snapshot, "sender", "receiver", "Hello", 200), false);
+    assert.equal(toggleFollowInSnapshot(snapshot, "sender", "receiver"), true);
+    assert.equal(sendDirectMessageInSnapshot(snapshot, "sender", "receiver", "Hello", 201), true);
+    assert.equal(snapshot.directMessages[0]?.text, "Hello");
+    assert.equal(toggleFollowInSnapshot(snapshot, "sender", "receiver"), true);
+    assert.equal(sendDirectMessageInSnapshot(snapshot, "sender", "receiver", "Again", 202), false);
+  });
+
+  it("lets hosts and moderators remove another member from the mic without muting chat", () => {
+    const snapshot = createEmptyRoomSnapshot();
+    joinRoomMemberInSnapshot(snapshot, { ...identity("host"), role: "host" }, "tab-a", 100);
+    joinRoomMemberInSnapshot(snapshot, identity("member"), "tab-b", 100);
+    const target = snapshot.members.find((member) => member.id === "member");
+    assert.ok(target);
+    target.seat = 4;
+    target.micMuted = false;
+    target.speaking = true;
+
+    assert.equal(moderateRoomMemberInSnapshot(snapshot, "member", "host"), false);
+    assert.equal(moderateRoomMemberInSnapshot(snapshot, "host", "member"), true);
+    assert.equal(target.seat, null);
+    assert.equal(target.micMuted, true);
+    assert.equal(target.speaking, false);
+    assert.equal(target.chatMuted, false);
   });
 });
