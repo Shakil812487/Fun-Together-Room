@@ -72,6 +72,10 @@ export function RoomMemberProfileSheet({
   onReport,
   onSendMessage,
   onLeaveSeat,
+  isFollowing,
+  onToggleFollow,
+  canModerate,
+  onModerate,
 }: {
   member: RoomMember;
   isMe: boolean;
@@ -83,6 +87,10 @@ export function RoomMemberProfileSheet({
   onReport: (reason: string) => boolean;
   onSendMessage: (text: string) => boolean;
   onLeaveSeat: () => void;
+  isFollowing: boolean;
+  onToggleFollow: () => void;
+  canModerate: boolean;
+  onModerate: () => void;
 }) {
   const [message, setMessage] = useState("");
   const [reportReason, setReportReason] = useState("");
@@ -132,6 +140,25 @@ export function RoomMemberProfileSheet({
 
         {!isMe && (
           <>
+            <button
+              type="button"
+              onClick={onToggleFollow}
+              className={`flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[12px] font-semibold ${isFollowing ? "border-emerald-300/25 bg-emerald-400/10 text-emerald-100" : "border-cyan-300/20 bg-cyan-400/10 text-cyan-100"}`}
+            >
+              {isFollowing ? <BadgeCheck className="h-4 w-4" /> : <UserRound className="h-4 w-4" />}
+              {isFollowing ? "Following" : "Follow user"}
+            </button>
+
+            {canModerate && member.seat !== null && (
+              <button
+                type="button"
+                onClick={onModerate}
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-amber-300/20 bg-amber-400/10 px-3 py-2.5 text-[12px] font-semibold text-amber-100"
+              >
+                <MicOff className="h-4 w-4" /> Remove from mic
+              </button>
+            )}
+
             <section className="space-y-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
               <div className="flex items-center justify-between gap-2">
                 <h4 className="flex items-center gap-2 text-[12px] font-semibold text-white">

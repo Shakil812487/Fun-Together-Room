@@ -29,7 +29,7 @@ export type RoomMessage = {
   userId: string;
   displayName: string;
   level: number;
-  kind: "text" | "emoji" | "image" | "gift";
+  kind: "text" | "emoji" | "sticker" | "image" | "gift";
   text?: string;
   imageUrl?: string;
   giftIcon?: string;
@@ -60,6 +60,8 @@ export type DirectMessage = {
   id: string;
   senderId: string;
   receiverId: string;
+  senderName?: string;
+  receiverName?: string;
   text: string;
   createdAt: number;
 };
@@ -529,7 +531,13 @@ export function sendDirectMessageInSnapshot(
   if (receiver.directMessagePermission === "closed") return false;
   if (receiver.directMessagePermission === "followers" && !(snapshot.followedByUser[senderId] ?? []).includes(receiverId)) return false;
   snapshot.directMessages = [...snapshot.directMessages, {
-    id: makeId(), senderId, receiverId, text: cleanText, createdAt: now,
+    id: makeId(),
+    senderId,
+    receiverId,
+    senderName: sender.displayName,
+    receiverName: receiver.displayName,
+    text: cleanText,
+    createdAt: now,
   }];
   return true;
 }

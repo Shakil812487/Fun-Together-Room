@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   claimMicSeatInSnapshot,
   createEmptyRoomSnapshot,
+  appendRoomMessageInSnapshot,
   joinRoomMemberInSnapshot,
   leaveRoomMemberInSnapshot,
   moderateRoomMemberInSnapshot,
@@ -129,6 +130,15 @@ describe("room session rules", () => {
     assert.equal(snapshot.directMessages[0]?.text, "Hello");
     assert.equal(toggleFollowInSnapshot(snapshot, "sender", "receiver"), true);
     assert.equal(sendDirectMessageInSnapshot(snapshot, "sender", "receiver", "Again", 202), false);
+  });
+
+  it("stores room emoji and sticker messages for same-origin room updates", () => {
+    const snapshot = createEmptyRoomSnapshot();
+    joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-a", 100);
+
+    assert.equal(appendRoomMessageInSnapshot(snapshot, "user-a", { kind: "emoji", text: "💖" }, 200), true);
+    assert.equal(appendRoomMessageInSnapshot(snapshot, "user-a", { kind: "sticker", text: "🐉" }, 201), true);
+    assert.deepEqual(snapshot.messages.map((message) => [message.kind, message.text]), [["emoji", "💖"], ["sticker", "🐉"]]);
   });
 
   it("lets hosts and moderators remove another member from the mic without muting chat", () => {

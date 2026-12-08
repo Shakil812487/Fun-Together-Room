@@ -6,6 +6,7 @@ import iconEmoji from "@/assets/icon-emoji.png.asset.json";
 import iconInbox from "@/assets/icon-inbox.png.asset.json";
 import iconChat from "@/assets/icon-chat.png.asset.json";
 import iconMoreImg from "@/assets/icon-more.png";
+import type { DirectMessage, RoomIdentity, RoomMember } from "@/lib/room-session";
 
 const iconMore = { url: iconMoreImg };
 export const dockIcons = { iconMic, iconSpeaker, iconEmoji, iconInbox, iconChat, iconMore };
@@ -72,20 +73,40 @@ export function EmojiLayer({ items }: { items: FloatEmoji[] }) {
 }
 
 const EMOJIS = ["😀","😂","😍","🥰","😎","🤩","😭","😡","👍","👏","🔥","💖","🎉","🌹","🍻","💎","🐉","⚡","🎁","💃","🕺","🙏","😴","🤝"];
+const STICKERS = ["🐉", "👑", "🎉", "💎", "🦋", "🎆", "🌟", "💝"];
 
-export function EmojiSheet({ onPick, onClose }: { onPick: (c: string) => void; onClose: () => void }) {
+export function EmojiSheet({ onPick, onClose }: { onPick: (c: string, kind: "emoji" | "sticker") => void; onClose: () => void }) {
   return (
-    <Sheet title="Emoji" onClose={onClose}>
-      <div className="grid grid-cols-6 gap-2 pb-2">
-        {EMOJIS.map((c) => (
-          <button
-            key={c}
-            onClick={() => onPick(c)}
-            className="grid h-12 place-items-center rounded-xl bg-white/5 text-2xl transition-transform hover:bg-white/10 active:scale-90"
-          >
-            <span className="animate-[gift-bob_2.6s_ease-in-out_infinite]">{c}</span>
-          </button>
-        ))}
+    <Sheet title="Emoji & Stickers" onClose={onClose}>
+      <div className="space-y-4 pb-2">
+        <section>
+          <h4 className="mb-2 text-[10px] font-bold uppercase tracking-wider text-white/50">Emoji</h4>
+          <div className="grid grid-cols-6 gap-2">
+            {EMOJIS.map((c) => (
+              <button
+                key={c}
+                onClick={() => onPick(c, "emoji")}
+                className="grid h-12 place-items-center rounded-xl bg-white/5 text-2xl transition-transform hover:bg-white/10 active:scale-90"
+              >
+                <span className="animate-[gift-bob_2.6s_ease-in-out_infinite]">{c}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <section>
+          <h4 className="mb-2 text-[10px] font-bold uppercase tracking-wider text-white/50">Stickers</h4>
+          <div className="grid grid-cols-4 gap-2">
+            {STICKERS.map((c) => (
+              <button
+                key={c}
+                onClick={() => onPick(c, "sticker")}
+                className="grid h-14 place-items-center rounded-xl border border-cyan-200/10 bg-gradient-to-br from-cyan-400/10 to-blue-500/10 text-3xl transition-transform hover:border-cyan-200/30 active:scale-90"
+              >
+                <span className="animate-[gift-bob_2.6s_ease-in-out_infinite]">{c}</span>
+              </button>
+            ))}
+          </div>
+        </section>
       </div>
     </Sheet>
   );
@@ -114,26 +135,54 @@ export function Sheet({
 }
 
 /* ---------- Private inbox ---------- */
-type PM = { from: "me" | "them"; text: string };
-const THREADS = [
-  { id: "aria", name: "Aria", avatar: "🌸", last: "See you in the room!" },
-  { id: "kairo", name: "Kairo", avatar: "🎧", last: "Send me the gift list" },
-  { id: "noor", name: "Noor", avatar: "💎", last: "Thanks for the gift 💖" },
-];
-
-export function InboxSheet({ onClose }: { onClose: () => void }) {
+export function InboxSheet({
+  identity,
+  members,
+  messages,
+  onSend,
+  onClose,
+}: {
+  identity: RoomIdentity | null;
+  members: RoomMember[];
+  messages: DirectMessage[];
+  onSend: (receiverId: string, text: string) => boolean;
+  onClose: () => void;
+}) {
   const [open, setOpen] = useState<string | null>(null);
-  const [msgs, setMsgs] = useState<Record<string, PM[]>>({
-    aria: [{ from: "them", text: "See you in the room!" }],
-    kairo: [{ from: "them", text: "Send me the gift list" }],
-    noor: [{ from: "them", text: "Thanks for the gift 💖" }],
-  });
   const [text, setText] = useState("");
-  const thread = THREADS.find((t) => t.id === open);
+  const conversations = new Map<string, { id: string; name: string; lastAt: number; lastText: string }>();
+  if (identity) {
+    for (const message of messages) {
+      if (message.senderId !== identity.id && message.receiverId !== identity.id) continue;
+      const peerId = message.senderId === identity.id ? message.receiverId : message.senderId;
+      const peerName = message.senderId === identity.id
+        ? message.receiverName
+        : message.senderName;
+      const member = members.find((entry) => entry.id === peerId);
+      const existing = conversations.get(peerId);
+      if (!existing || message.createdAt >= existing.lastAt) {
+        conversations.set(peerId, {
+          id: peerId,
+          name: member?.displayName ?? peerName ?? peerId,
+          lastAt: message.createdAt,
+          lastText: message.text,
+        });
+      }
+    }
+  }
+  const threadList = [...conversations.values()].sort((a, b) => b.lastAt - a.lastAt);
+  const thread = threadList.find((item) => item.id === open);
+  const conversation = identity && open
+    ? messages
+      .filter((message) =>
+        (message.senderId === identity.id && message.receiverId === open)
+        || (message.senderId === open && message.receiverId === identity.id),
+      )
+      .sort((a, b) => a.createdAt - b.createdAt)
+    : [];
 
   const send = () => {
-    if (!text.trim() || !open) return;
-    setMsgs((m) => ({ ...m, [open]: [...(m[open] ?? []), { from: "me", text: text.trim() }] }));
+    if (!text.trim() || !open || !onSend(open, text.trim())) return;
     setText("");
   };
 
@@ -149,38 +198,47 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
         ) : undefined
       }
     >
-      {!thread ? (
-        <div className="space-y-2">
-          {THREADS.map((t) => (
+      {!identity ? (
+        <p className="py-8 text-center text-[12px] text-white/50">Room profile is loading.</p>
+      ) : !thread ? (
+        threadList.length > 0 ? (
+          <div className="space-y-2">
+          {threadList.map((item) => (
             <button
-              key={t.id}
-              onClick={() => setOpen(t.id)}
+              key={item.id}
+              onClick={() => setOpen(item.id)}
               className="flex w-full items-center gap-3 rounded-2xl bg-white/5 p-3 text-left active:scale-[0.99]"
             >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-xl">{t.avatar}</span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold">{t.name}</span>
-                <span className="block truncate text-[11px] text-white/55">
-                  {msgs[t.id]?.at(-1)?.text ?? t.last}
-                </span>
+              <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white/10 text-sm font-bold">
+                {members.find((member) => member.id === item.id)?.avatarUrl
+                  ? <img src={members.find((member) => member.id === item.id)?.avatarUrl ?? ""} alt="" className="h-full w-full object-cover" />
+                  : item.name.slice(0, 1).toUpperCase()}
               </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-semibold">{item.name}</span>
+                <span className="block truncate text-[11px] text-white/55">{item.lastText}</span>
+              </span>
+              <span className="shrink-0 text-[9px] text-white/35">{new Date(item.lastAt).toLocaleDateString()}</span>
             </button>
           ))}
-          <p className="pt-1 text-center text-[11px] text-white/40">
-            Room stays live while you chat privately.
-          </p>
-        </div>
+          </div>
+        ) : (
+          <p className="py-8 text-center text-[12px] text-white/45">No private conversations yet. Open a member profile to message them.</p>
+        )
       ) : (
         <div className="flex flex-col gap-2">
-          <div className="flex min-h-[30vh] flex-col gap-2">
-            {(msgs[thread.id] ?? []).map((m, i) => (
+          <div className="flex min-h-[30vh] flex-col gap-2 overflow-y-auto">
+            {conversation.map((message) => (
               <div
-                key={i}
-                className={`max-w-[75%] rounded-2xl px-3 py-2 text-[13px] ${
-                  m.from === "me" ? "self-end bg-primary/70" : "self-start bg-white/10"
+                key={message.id}
+                className={`max-w-[82%] rounded-2xl px-3 py-2 text-[13px] ${
+                  message.senderId === identity?.id ? "self-end bg-primary/70" : "self-start bg-white/10"
                 }`}
               >
-                {m.text}
+                {message.text}
+                <span className="mt-1 block text-right text-[9px] text-white/45">
+                  {new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                </span>
               </div>
             ))}
           </div>
@@ -189,10 +247,10 @@ export function InboxSheet({ onClose }: { onClose: () => void }) {
               value={text}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && send()}
-              placeholder="Message..."
+              placeholder={`Message ${thread.name}...`}
               className="h-11 flex-1 rounded-full bg-white/8 px-4 text-[13px] outline-none placeholder:text-white/40"
             />
-            <button onClick={send} className="grid h-11 w-11 place-items-center rounded-full bg-primary">
+            <button onClick={send} disabled={!text.trim()} aria-label="Send private message" className="grid h-11 w-11 place-items-center rounded-full bg-primary disabled:opacity-40">
               <Send className="h-4 w-4" />
             </button>
           </div>
