@@ -81,10 +81,11 @@ export type RoomSnapshot = {
   chatPermission: "everyone" | "seated" | "off";
 };
 
-export const STARTING_DEMO_COINS = 86_420;
+export const DEFAULT_ROOM_BALANCE = 0;
 export const ROOM_MEMBER_TIMEOUT_MS = 45_000;
 
 const STORAGE_PREFIX = "ft-room-session-v1:";
+const DEMO_BALANCE_CLEANUP_KEY = `${STORAGE_PREFIX}demo-balance-cleanup-v1`;
 const IDENTITY_KEY = "ft-room-local-identity-v1";
 const TAB_KEY = "ft-room-local-tab-v1";
 const volatileSnapshots = new Map<string, RoomSnapshot>();
@@ -117,6 +118,29 @@ export function createEmptyRoomSnapshot(): RoomSnapshot {
     directMessages: [],
     chatPermission: "everyone",
   };
+}
+
+function clearSavedDemoBalances() {
+  if (typeof window === "undefined") return;
+  try {
+    if (window.localStorage.getItem(DEMO_BALANCE_CLEANUP_KEY)) return;
+    for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
+      const key = window.localStorage.key(index);
+      if (!key?.startsWith(STORAGE_PREFIX) || key === DEMO_BALANCE_CLEANUP_KEY) continue;
+      try {
+        const saved: unknown = JSON.parse(window.localStorage.getItem(key) ?? "null");
+        if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+          (saved as Partial<RoomSnapshot>).balances = {};
+          window.localStorage.setItem(key, JSON.stringify(saved));
+        }
+      } catch {
+        // Ignore an invalid saved room snapshot and keep cleaning the other rooms.
+      }
+    }
+    window.localStorage.setItem(DEMO_BALANCE_CLEANUP_KEY, "done");
+  } catch {
+    // Room state remains usable when browser storage is unavailable.
+  }
 }
 
 export function getLocalRoomIdentity(): RoomIdentity {
@@ -210,6 +234,7 @@ function normalizeSnapshot(input: unknown): RoomSnapshot {
 export function readRoomSnapshot(roomId: string): RoomSnapshot {
   if (typeof window !== "undefined") {
     try {
+      clearSavedDemoBalances();
       const saved = window.localStorage.getItem(storageKey(roomId));
       const snapshot = saved ? normalizeSnapshot(JSON.parse(saved)) : createEmptyRoomSnapshot();
       volatileSnapshots.set(roomId, snapshot);
@@ -308,7 +333,7 @@ export function joinRoomMemberInSnapshot(snapshot: RoomSnapshot, identity: RoomI
       tabs: { [tabId]: now },
     }];
   }
-  if (snapshot.balances[identity.id] === undefined) snapshot.balances[identity.id] = STARTING_DEMO_COINS;
+  if (snapshot.balances[identity.id] === undefined) snapshot.balances[identity.id] = DEFAULT_ROOM_BALANCE;
   return snapshot;
 }
 
@@ -449,7 +474,7 @@ export function sendGiftInSnapshot(snapshot: RoomSnapshot, transaction: Omit<Gif
   const sender = snapshot.members.find((member) => member.id === transaction.senderId);
   const receiver = snapshot.members.find((member) => member.id === transaction.receiverId);
   if (!sender || !receiver || transaction.senderId === transaction.receiverId || transaction.amount <= 0) return false;
-  const balance = snapshot.balances[transaction.senderId] ?? STARTING_DEMO_COINS;
+  const balance = snapshot.balances[transaction.senderId] ?? DEFAULT_ROOM_BALANCE;
   if (balance < transaction.amount) return false;
   snapshot.balances[transaction.senderId] = balance - transaction.amount;
   snapshot.giftEarnings[transaction.receiverId] = (snapshot.giftEarnings[transaction.receiverId] ?? 0) + transaction.amount;

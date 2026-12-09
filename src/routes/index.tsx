@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useRef } from "react";
 import {
-  Share2, Power, Trophy, Users, Mic, MicOff,
+  Share2, Power, Users, Mic, MicOff,
   Gift, Crown, Smile,
-  X, Plus, ChevronRight, Coins, Armchair, Lock, Megaphone, LogIn,
+  X, Plus, Coins, Armchair, Lock, Megaphone, LogIn,
 } from "lucide-react";
 import roomBgLion from "@/assets/room-bg-lion.gif.asset.json";
 import trophyGold from "@/assets/trophy-gold.png.asset.json";
@@ -23,7 +23,7 @@ import { StylishName } from "@/components/stylish-name";
 import { useNameStyles } from "@/lib/name-styles";
 import { RoomMembersSheet, RoomMemberProfileSheet } from "@/components/room-members-panel";
 import {
-  STARTING_DEMO_COINS,
+  DEFAULT_ROOM_BALANCE,
   addRoomReport,
   appendRoomMessage,
   claimMicSeat,
@@ -33,12 +33,14 @@ import {
   heartbeatRoomMember,
   joinRoomMember,
   leaveRoomMember,
+  moderateRoomMember,
   readRoomSnapshot,
   releaseRoomMicSeat,
   sendRoomDirectMessage,
   sendRoomGift,
   setRoomMemberMic,
   subscribeRoomSnapshot,
+  toggleRoomFollow,
   toggleRoomBlock,
   type RoomIdentity,
   type RoomMember,
@@ -94,15 +96,6 @@ function SignalBars({ ping }: { ping: number }) {
     </span>
   );
 }
-
-// ============ Event cards (rotate one after another) ============
-const EVENT_CARDS = [
-  { id: "lucky",   emoji: "🎁", title: "Lucky Draw",      sub: "Win epic gifts every hour",   meta: "23:59", grad: "from-fuchsia-600/30 via-purple-700/30 to-amber-500/20", border: "border-fuchsia-300/30", metaColor: "text-amber-200" },
-  { id: "race",    emoji: "🏆", title: "Top Gifter Race", sub: "Climb the weekly leaderboard", meta: "2d 4h", grad: "from-amber-500/30 via-orange-600/30 to-rose-500/20",    border: "border-amber-300/30",  metaColor: "text-amber-100" },
-  { id: "777",     emoji: "🎰", title: "Lucky 777",       sub: "Super Win up to 100,000",     meta: "LIVE",  grad: "from-rose-600/30 via-red-700/30 to-amber-500/20",       border: "border-rose-300/30",   metaColor: "text-rose-200" },
-  { id: "daily",   emoji: "💎", title: "Daily Bonus",     sub: "Claim free gems every 24h",    meta: "Free", grad: "from-cyan-500/30 via-sky-700/30 to-fuchsia-500/20",    border: "border-cyan-300/30",   metaColor: "text-cyan-200" },
-  { id: "agency",  emoji: "👑", title: "Agency Battle",   sub: "Crown the strongest squad",   meta: "S04",   grad: "from-violet-600/30 via-indigo-700/30 to-fuchsia-500/20", border: "border-violet-300/30", metaColor: "text-violet-200" },
-];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -201,7 +194,6 @@ function VoiceRoom() {
   const [giftCat, setGiftCat] = useState<GiftItem["category"]>("popular");
   const [selectedGift, setSelectedGift] = useState<string>("rose");
   const [qty, setQty] = useState(1);
-  const [rankingOpen, setRankingOpen] = useState(false);
   const [sheet, setSheet] = useState<"emoji" | "inbox" | "chat" | "more" | "settings" | "members" | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicMinimized, setMusicMinimized] = useState(false);
@@ -268,7 +260,7 @@ function VoiceRoom() {
   const visibleGifts = GIFTS.filter((g) => g.category === giftCat);
   const activeGift = GIFTS.find((g) => g.id === selectedGift);
   const totalCost = (activeGift?.price ?? 0) * qty;
-  const coins = identity ? roomSnapshot.balances[identity.id] ?? STARTING_DEMO_COINS : STARTING_DEMO_COINS;
+  const coins = identity ? roomSnapshot.balances[identity.id] ?? DEFAULT_ROOM_BALANCE : DEFAULT_ROOM_BALANCE;
   const selectedMember = selectedMemberId
     ? roomSnapshot.members.find((member) => member.id === selectedMemberId) ?? null
     : null;
@@ -381,7 +373,7 @@ function VoiceRoom() {
               {roomConfig.photo ? (
                 <img src={roomConfig.photo} alt="Room" className="h-full w-full object-cover" />
               ) : (
-                <div>SHAKIL<br/>OFFICIAL</div>
+                <Crown className="h-5 w-5 text-amber-200" fill="currentColor" />
               )}
             </div>
             <div className="leading-tight">
@@ -394,7 +386,7 @@ function VoiceRoom() {
                   : <Crown className="h-3 w-3 text-amber-300" fill="currentColor" />}
               </div>
               <div className="flex items-center gap-1 text-[10px] text-white/80">
-                <span>ID:10000000</span>
+                <span>Room ID not connected</span>
                 <button
                   type="button"
                   aria-label={`View ${roomSnapshot.members.length} room members`}
@@ -429,27 +421,8 @@ function VoiceRoom() {
           </button>
         )}
 
-        {/* Ranking menubar — premium trophy pill + live ping */}
+        {/* Room connection status */}
         <div className="mt-2 flex items-center gap-1.5">
-          <button
-            onClick={() => setRankingOpen(true)}
-            className="group relative flex items-center gap-0.5 rounded-full pl-0.5 pr-1.5 py-[1px] active:scale-95 transition-transform"
-            style={{
-              background: "linear-gradient(135deg, rgba(120,60,10,0.55), rgba(60,30,5,0.55))",
-              border: "1px solid rgba(255,210,120,0.5)",
-              boxShadow: "0 0 8px rgba(255,190,80,0.3), inset 0 0 6px rgba(255,220,140,0.12)",
-              backdropFilter: "blur(8px)",
-            }}
-          >
-            <span className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-amber-300/0 via-amber-200/25 to-amber-300/0 opacity-60 animate-pulse" />
-            <span className="relative grid h-4 w-4 place-items-center">
-              <img src={trophyGold.url} alt="" className="h-4 w-4 object-contain drop-shadow-[0_0_4px_rgba(255,200,80,0.9)]" />
-            </span>
-            <span className="relative text-[8px] font-black tracking-wide bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent drop-shadow">
-              803M
-            </span>
-            <ChevronRight className="relative h-2.5 w-2.5 text-amber-200/80" />
-          </button>
           <div className="flex items-center gap-1 rounded-full bg-black/45 border border-white/10 px-1.5 py-[1px] backdrop-blur-md">
             <SignalBars ping={ping} />
             <span className={`text-[9px] font-bold tabular-nums ${pingColor(ping)}`}>{ping}ms</span>
@@ -509,9 +482,7 @@ function VoiceRoom() {
           })}
         </div>
 
-        {/* Message column (left) + event banner (right) — same row, like reference */}
-        <div className="mt-3 flex items-start gap-2">
-          <div className="min-w-0 flex-1 space-y-2">
+        <div className="mt-3 space-y-2">
             {/* Room announcement */}
             {roomConfig.announcement && (
               <div className="flex items-start gap-1.5 rounded-xl border border-amber-300/20 bg-black/45 px-2.5 py-1.5 backdrop-blur-md">
@@ -530,20 +501,6 @@ function VoiceRoom() {
               </p>
             </div>
 
-            {/* Entry effect banner (animated) */}
-            <div className="flex">
-              <div className="relative inline-flex max-w-full overflow-hidden rounded-full bg-gradient-to-r from-fuchsia-600/40 via-amber-400/30 to-purple-700/40 border border-amber-300/40 px-3 py-1.5">
-                <div className="relative flex min-w-0 items-center gap-2 text-[12px]">
-                  <Crown className="h-4 w-4 shrink-0 text-amber-300" fill="currentColor" />
-                  <span className="font-bold text-amber-100">VIP</span>
-                  <span className="truncate text-white/95">Noor entered with</span>
-                  <span className="font-bold text-rose-200">🐉</span>
-                </div>
-                <div className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 animate-[shimmer_2.5s_linear_infinite]" />
-              </div>
-            </div>
-
-
             {/* Chat / Notices */}
             {roomSnapshot.messages.length > 0 ? (
               roomSnapshot.messages.slice(-3).map((message) => (
@@ -559,17 +516,10 @@ function VoiceRoom() {
                 />
               ))
             ) : (
-              <>
-                <ChatBubble level={24} name="Aria" color="text-pink" msg="Hi everyone 👋" />
-                <ChatBubble level={17} name="Kairo" color="text-cyan" vip msg="Let's start the music 🎶" />
-                <ChatBubble level={9} name="Noor" color="text-amber-200" msg="Thanks for the gift 💖" />
-              </>
+              <p className="rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-[11px] text-white/45">
+                No room messages yet.
+              </p>
             )}
-          </div>
-
-          {/* Event banner column */}
-          <div className="shrink-0">
-            <EventCarousel />
           </div>
         </div>
 
@@ -653,6 +603,23 @@ function VoiceRoom() {
             && selectedMember.directMessagePermission !== "closed"
             && (selectedMember.directMessagePermission !== "followers"
               || (roomSnapshot.followedByUser[selectedMember.id] ?? []).includes(identity.id))}
+          isFollowing={(roomSnapshot.followedByUser[identity.id] ?? []).includes(selectedMember.id)}
+          onToggleFollow={() => {
+            const following = (roomSnapshot.followedByUser[identity.id] ?? []).includes(selectedMember.id);
+            setRoomSnapshot(toggleRoomFollow(roomId, identity.id, selectedMember.id));
+            toast.success(following ? "Unfollowed user" : "Following user");
+          }}
+          canModerate={selectedMember.id !== identity.id && (identity.role === "host" || identity.role === "moderator")}
+          onModerate={() => {
+            const result = moderateRoomMember(roomId, identity.id, selectedMember.id);
+            setRoomSnapshot(result.snapshot);
+            if (result.accepted) {
+              toast.success("User removed from the microphone");
+              setSelectedMemberId(null);
+            } else {
+              toast.error("You cannot remove this user from the microphone");
+            }
+          }}
           onClose={() => setSelectedMemberId(null)}
           onCopyId={() => {
             void navigator.clipboard.writeText(selectedMember.publicId)
@@ -742,7 +709,6 @@ function VoiceRoom() {
         />
       )}
 
-      {rankingOpen && <RankingModal onClose={() => setRankingOpen(false)} />}
     </div>
   );
 }
@@ -831,134 +797,6 @@ function SeatSlot({
 }
 
 
-// ============ Ranking Modal ============
-type RankPeriod = "daily" | "weekly" | "monthly";
-const RANK_DATA: Record<RankPeriod, { name: string; coins: number; avatar: string }[]> = {
-  daily: [
-    { name: "Aria",    coins: 128_400, avatar: "A" },
-    { name: "Kairo",   coins:  94_220, avatar: "K" },
-    { name: "Noor",    coins:  72_980, avatar: "N" },
-    { name: "Lina",    coins:  48_510, avatar: "L" },
-    { name: "Tara",    coins:  31_200, avatar: "T" },
-    { name: "Shakil",  coins:  22_140, avatar: "S" },
-    { name: "Rex",     coins:  18_900, avatar: "R" },
-    { name: "Mira",    coins:  12_640, avatar: "M" },
-  ],
-  weekly: [
-    { name: "Kairo",   coins: 812_300, avatar: "K" },
-    { name: "Aria",    coins: 744_120, avatar: "A" },
-    { name: "Shakil",  coins: 612_980, avatar: "S" },
-    { name: "Noor",    coins: 488_510, avatar: "N" },
-    { name: "Lina",    coins: 331_200, avatar: "L" },
-    { name: "Tara",    coins: 222_140, avatar: "T" },
-    { name: "Mira",    coins: 188_900, avatar: "M" },
-    { name: "Rex",     coins: 122_640, avatar: "R" },
-  ],
-  monthly: [
-    { name: "Shakil",  coins: 3_812_300, avatar: "S" },
-    { name: "Aria",    coins: 2_744_120, avatar: "A" },
-    { name: "Kairo",   coins: 2_612_980, avatar: "K" },
-    { name: "Noor",    coins: 1_988_510, avatar: "N" },
-    { name: "Mira",    coins: 1_331_200, avatar: "M" },
-    { name: "Tara",    coins:   922_140, avatar: "T" },
-    { name: "Lina",    coins:   788_900, avatar: "L" },
-    { name: "Rex",     coins:   422_640, avatar: "R" },
-  ],
-};
-
-function RankingModal({ onClose }: { onClose: () => void }) {
-  const [period, setPeriod] = useState<RankPeriod>("daily");
-  const list = RANK_DATA[period];
-  const top3 = list.slice(0, 3);
-  const rest = list.slice(3);
-  const fmt = (n: number) => n.toLocaleString();
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm" onClick={onClose}>
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-t-3xl border-t border-amber-300/30 bg-gradient-to-b from-[oklch(0.18_0.08_300)] via-[oklch(0.12_0.06_290)] to-[oklch(0.08_0.04_280)] max-h-[85vh] overflow-hidden flex flex-col"
-      >
-        {/* header */}
-        <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <div className="flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-amber-300" fill="currentColor" />
-            <span className="font-bold text-white">Coin Ranking</span>
-          </div>
-          <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full bg-white/10 border border-white/10">
-            <X className="h-4 w-4 text-white" />
-          </button>
-        </div>
-
-        {/* tabs */}
-        <div className="mx-4 mt-1 grid grid-cols-3 gap-1 rounded-full bg-black/40 border border-white/10 p-1">
-          {(["daily", "weekly", "monthly"] as RankPeriod[]).map((p) => (
-            <button
-              key={p}
-              onClick={() => setPeriod(p)}
-              className={`rounded-full py-1.5 text-[12px] font-bold capitalize transition-all ${
-                period === p
-                  ? "bg-gradient-to-r from-amber-400 to-amber-600 text-black shadow-[0_2px_10px_oklch(0.7_0.15_70/0.5)]"
-                  : "text-white/70"
-              }`}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
-
-        {/* top 3 podium */}
-        <div className="mt-4 flex items-end justify-center gap-3 px-4">
-          {[1, 0, 2].map((idx) => {
-            const u = top3[idx];
-            if (!u) return <div key={idx} className="w-20" />;
-            const rank = idx + 1;
-            const isFirst = rank === 1;
-            const ring = rank === 1 ? "from-amber-300 to-amber-600" : rank === 2 ? "from-slate-200 to-slate-500" : "from-orange-300 to-orange-600";
-            return (
-              <div key={idx} className="flex flex-col items-center">
-                <div className={`relative ${isFirst ? "h-16 w-16" : "h-12 w-12"}`}>
-                  <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${ring} p-[2px]`}>
-                    <div className="h-full w-full rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center font-bold text-white">
-                      {u.avatar}
-                    </div>
-                  </div>
-                  {isFirst && <Crown className="absolute -top-4 left-1/2 -translate-x-1/2 h-5 w-5 text-amber-300" fill="currentColor" />}
-                  <div className={`absolute -bottom-1 left-1/2 -translate-x-1/2 grid h-5 w-5 place-items-center rounded-full text-[10px] font-black bg-gradient-to-br ${ring} text-black border border-white/30`}>
-                    {rank}
-                  </div>
-                </div>
-                <div className="mt-2 text-[11px] font-semibold text-white truncate max-w-[72px]">{u.name}</div>
-                <div className="flex items-center gap-0.5 text-[10px] text-amber-300 font-bold">
-                  <Coins className="h-2.5 w-2.5" />
-                  {fmt(u.coins)}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* list */}
-        <div className="mt-4 flex-1 overflow-y-auto px-3 pb-6 space-y-1.5">
-          {rest.map((u, i) => (
-            <div key={u.name} className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-3 py-2">
-              <span className="w-6 text-center text-[12px] font-bold text-white/60">{i + 4}</span>
-              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-fuchsia-400 to-purple-700 grid place-items-center text-white font-bold text-[14px]">
-                {u.avatar}
-              </div>
-              <span className="flex-1 text-[13px] font-medium text-white truncate">{u.name}</span>
-              <div className="flex items-center gap-1 text-[12px] font-bold text-amber-300">
-                <Coins className="h-3 w-3" />
-                {fmt(u.coins)}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function IconBtn({ children, label, onClick }: { children: React.ReactNode; label: string; onClick?: () => void }) {
   return (
     <button
@@ -969,70 +807,6 @@ function IconBtn({ children, label, onClick }: { children: React.ReactNode; labe
     >
       {children}
     </button>
-  );
-}
-
-// ============ Swipeable box-banner carousel ============
-function EventCarousel() {
-  const [i, setI] = useState(0);
-  const scrollerRef = useRef<HTMLDivElement>(null);
-
-  // Auto advance
-  useEffect(() => {
-    const t = setInterval(() => {
-      setI((p) => {
-        const next = (p + 1) % EVENT_CARDS.length;
-        scrollerRef.current?.scrollTo({ left: next * scrollerRef.current.clientWidth, behavior: "smooth" });
-        return next;
-      });
-    }, 4000);
-    return () => clearInterval(t);
-  }, []);
-
-  // Track manual scroll
-  const onScroll = () => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const idx = Math.round(el.scrollLeft / el.clientWidth);
-    if (idx !== i) setI(idx);
-  };
-
-  return (
-    <div className="w-[88px]">
-      <div
-        ref={scrollerRef}
-        onScroll={onScroll}
-        className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none gap-2 scroll-smooth rounded-xl"
-        style={{ scrollSnapType: "x mandatory" }}
-      >
-        {EVENT_CARDS.map((c) => (
-          <div
-            key={c.id}
-            className={`snap-center shrink-0 w-[88px] h-[88px] relative overflow-hidden rounded-xl bg-gradient-to-br ${c.grad} border ${c.border} backdrop-blur-md`}
-          >
-            <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_25%,white,transparent_55%)]" />
-            <div className="relative flex h-full flex-col items-center justify-center gap-0.5 p-1.5">
-              <div className="text-[26px] leading-none drop-shadow">{c.emoji}</div>
-              <div className="text-[9px] font-black text-white text-center leading-tight line-clamp-2">{c.title}</div>
-              <div className={`rounded-full bg-black/45 border border-white/20 px-1.5 py-px text-[8px] font-mono font-bold ${c.metaColor}`}>{c.meta}</div>
-            </div>
-            <span className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent skew-x-12 animate-[shimmer_3.5s_linear_infinite]" />
-          </div>
-        ))}
-      </div>
-      <div className="mt-1 flex justify-center gap-0.5">
-        {EVENT_CARDS.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => {
-              scrollerRef.current?.scrollTo({ left: idx * (scrollerRef.current?.clientWidth ?? 0), behavior: "smooth" });
-              setI(idx);
-            }}
-            className={`h-1 rounded-full transition-all ${idx === i ? "w-2.5 bg-amber-300" : "w-1 bg-white/30"}`}
-          />
-        ))}
-      </div>
-    </div>
   );
 }
 

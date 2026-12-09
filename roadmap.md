@@ -1,5 +1,7 @@
 - [x] Keep YouTube playback inline in the room so other room controls remain available.
 - [x] Separate More actions into Party Game and Tools with clear unavailable states.
-- [ ] Connect local join, member list, seat/mic status, chat, gifts, and profile actions to the room screen.
-- [ ] Verify join, seat, chat, gifts, leave, and responsive states in the preview.
+- [ ] Finish profile actions: Follow/Unfollow and host/moderator mic removal.
+- [ ] Remove demo balances, sample messages, event cards, rankings, and fictional room members.
+- [ ] Keep 23-seat mode hidden until verified Prime/SVIP Lv.5+ eligibility and owner-delegated access can be read from the user's own backend.
+- [ ] Verify room join, seats, chat, gifts, leave, and responsive states in the preview.
 - [ ] Keep room state browser-local until the user's own backend is connected; disclose cross-device and live voice limits.

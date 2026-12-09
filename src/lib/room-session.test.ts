@@ -36,6 +36,24 @@ describe("room session rules", () => {
     assert.equal(Object.keys(snapshot.members[0]?.tabs ?? {}).length, 2);
   });
 
+  it("starts new room members with no demo coins and prevents unfunded gifts", () => {
+    const snapshot = createEmptyRoomSnapshot();
+    joinRoomMemberInSnapshot(snapshot, identity("sender"), "tab-a", 100);
+    joinRoomMemberInSnapshot(snapshot, identity("receiver"), "tab-b", 100);
+
+    assert.equal(snapshot.balances.sender, 0);
+    assert.equal(sendGiftInSnapshot(snapshot, {
+      id: "unfunded-gift",
+      senderId: "sender",
+      receiverId: "receiver",
+      giftId: "rose",
+      giftName: "Rose",
+      giftIcon: "🌹",
+      amount: 10,
+    }, 200), false);
+    assert.equal(snapshot.giftTransactions.length, 0);
+  });
+
   it("does not allow a second user to claim an occupied seat", () => {
     const snapshot = createEmptyRoomSnapshot();
     joinRoomMemberInSnapshot(snapshot, identity("user-a"), "tab-a", 100);
