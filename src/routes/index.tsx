@@ -523,8 +523,6 @@ function VoiceRoom() {
           </div>
         </div>
 
-      </div>
-
       {/* (floating right-side promos removed — moved below seats) */}
 
       {/* Bottom dock */}
